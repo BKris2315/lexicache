@@ -21,7 +21,7 @@ public final class MainActivity extends Activity {
     private static final String ROOT = "https://appassets.androidplatform.net/";
     private static final int OPEN = 1, SAVE = 2;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
-    private static final int LIGHT = 0xFFFFFEFA, DARK = 0xFF172722;
+    private static final int LIGHT = 0xFFFFFEFA;
     private WebView view;
     private FrameLayout root;
     private ValueCallback<Uri[]> chooser;
@@ -36,7 +36,7 @@ public final class MainActivity extends Activity {
         root.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                                                         ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
-        applyTheme(false);
+        applyBars(LIGHT, false);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             int left, top, right, bottom;
             if (Build.VERSION.SDK_INT >= 30) {
@@ -115,8 +115,7 @@ public final class MainActivity extends Activity {
     }
 
     /** Colors the system-bar area like the app header and keeps its icons readable. */
-    private void applyTheme(boolean dark) {
-        int color = dark ? DARK : LIGHT;
+    private void applyBars(int color, boolean dark) {
         root.setBackgroundColor(color);
         // Before Android 15 the bars are drawn by the system, so color them too. Android 15 ignores this.
         getWindow().setStatusBarColor(color);
@@ -137,8 +136,10 @@ public final class MainActivity extends Activity {
     }
 
     public final class Exporter {
-        @JavascriptInterface public void setTheme(String mode) {
-            runOnUiThread(() -> applyTheme("dark".equals(mode)));
+        @JavascriptInterface public void setBars(String hex, boolean dark) {
+            if (hex == null || !hex.matches("#[0-9a-fA-F]{6}")) return;
+            int color = 0xFF000000 | Integer.parseInt(hex.substring(1), 16);
+            runOnUiThread(() -> applyBars(color, dark));
         }
         @JavascriptInterface public void saveAsset(String path) {
             if (path != null && path.matches("(packs|sources)/[a-zA-Z0-9_.-]+") && !path.contains(".."))

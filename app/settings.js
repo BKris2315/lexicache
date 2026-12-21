@@ -44,10 +44,22 @@ function remotePanel(){
     <p id="download-result" role="status"></p></section>`
 }
 
+function appearancePanel(){
+  const mode=themeMode(), palette=document.documentElement.dataset.palette
+  const modes={system:"System",light:"Light",dark:"Dark"}
+  return `<section class="appearance"><h2>Appearance</h2>
+    <p>Choose light or dark, or follow the system setting. The color applies to buttons, links and highlights.</p>
+    <div class="row" role="group" aria-label="Theme mode">${Object.entries(modes).map(([id,label])=>
+      `<button data-mode="${id}" aria-pressed="${mode===id}">${label}</button>`).join("")}</div>
+    <div class="row" role="group" aria-label="Accent color">${Object.entries(palettes).map(([id,[label,color]])=>
+      `<button data-accent="${id}" aria-pressed="${palette===id}"><span class="swatch" style="background:${color}"></span>${label}</button>`).join("")}</div>
+  </section>`
+}
+
 function showSettings(){
   const installed=additions.map((p,i)=>`<div class="row resource"><span>${escapeText(p.name)} · ${p.kind}</span>
       <div class="row"><button data-export="${i}">Save JSON</button><button data-extra="${i}">Remove</button></div></div>`).join("")
-  article.innerHTML=`<h2>Settings · Language packs</h2>
+  article.innerHTML=`<h2>Settings</h2>${appearancePanel()}<h2>Language packs</h2>
     <p role="status">${escapeText(message)}</p>
     <p>Translations and grammar are built in. Install extra material here or browse the bundled files for all four languages.</p>
     <button class="library-link" data-page="Packs">Browse offline packs →</button>

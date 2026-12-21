@@ -1,9 +1,22 @@
 "use strict"
 const $ = selector => document.querySelector(selector)
-function applyTheme(mode){
-  document.documentElement.dataset.theme=mode
+// Mode is "system", "light" or "dark". Older versions stored only light or dark.
+const darkQuery=matchMedia("(prefers-color-scheme: dark)")
+// Swatch colors match each palette's light accent in style.css.
+const palettes={green:["Green","#185947"],blue:["Blue","#1d4f91"],purple:["Purple","#5b3f8c"],rose:["Rose","#9a2f4f"],amber:["Amber","#8a5a12"],slate:["Slate","#37474f"]}
+const themeMode=()=>["light","dark"].includes(localStorage.theme)?localStorage.theme:"system"
+function applyTheme(){
+  const root=document.documentElement
+  const preference=themeMode()
+  const mode=preference==="system"?(darkQuery.matches?"dark":"light"):preference
+  root.dataset.theme=mode
+  root.dataset.palette=Object.hasOwn(palettes,localStorage.palette)?localStorage.palette:"green"
   const dark=mode==="dark"
-  window.LexiCacheAndroid?.setTheme(mode)
+  // The Android host colors the system-bar area like the header.
+  const [r,g,b]=getComputedStyle($("header")).backgroundColor.match(/\d+/g).map(Number)
+  const hex="#"+[r,g,b].map(n=>n.toString(16).padStart(2,"0")).join("")
+  $('meta[name="theme-color"]')?.setAttribute("content",hex)
+  window.LexiCacheAndroid?.setBars(hex,dark)
   const button=$("#theme")
   button.setAttribute("aria-pressed",String(dark))
   button.title=dark?"Switch to light theme":"Switch to dark theme"
@@ -11,8 +24,13 @@ function applyTheme(mode){
     '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>':
     '<svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>'
 }
-applyTheme(localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))
-$("#theme").onclick=()=>applyTheme(localStorage.theme=document.documentElement.dataset.theme==="dark"?"light":"dark")
+applyTheme()
+darkQuery.addEventListener("change",applyTheme)
+$("#theme").onclick=()=>{
+  localStorage.theme=document.documentElement.dataset.theme==="dark"?"light":"dark"
+  applyTheme()
+  if(page==="Settings")render()
+}
 const languages = {es:"Spanish",en:"English",de:"German",hu:"Hungarian"}
 const icons = {
   Dictionary:"M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21",
@@ -271,6 +289,15 @@ document.addEventListener("click",async event=>{
     const reverse=lookupTerms(d.translation,input.value)
     setPair(d.translation,target.value && reverse.has(d.origin)?d.origin:"")
     window.scrollTo(0,0)
+  }else if(d.mode){
+    if(d.mode==="system")delete localStorage.theme
+    else localStorage.theme=d.mode
+    applyTheme()
+    render()
+  }else if(d.accent){
+    localStorage.palette=d.accent
+    applyTheme()
+    render()
   }else if(d.synonym){
     page="Dictionary"
     input.value=button.textContent
