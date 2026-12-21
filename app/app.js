@@ -38,6 +38,7 @@ const icons = {
   Grammar:"M4 19V5Q4 3 7 3H20V17H7Q2 17 5 21H20M9 8H16M9 12H14",
   Saved:"M6 3H18V21L12 17L6 21Z",
   Cards:"M8 3H20V17H8ZM4 7V21H16",
+  Translate:"M3 5H12M7.5 3V5M5 9C6.5 11.5 8.5 13 11 14M10 5C9 9 6.5 12.5 3 14.5M13 21L17 11L21 21M14.3 18H19.7",
   Packs:"M12 3V15M7 10L12 15L17 10M4 16V21H20V16"
 }
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}"/></svg>`
@@ -115,12 +116,13 @@ function search(reset=true){
 }
 function render(){
   $("nav").innerHTML=Object.keys(icons).map(name=>`<button data-page="${name}" class="${name===page?"active":""}">${icon(name)}${name}</button>`).join("")
-  $("#layout").classList.toggle("wide",["Packs","Settings"].includes(page))
-  $("form").hidden=["Packs","Grammar","Settings","Cards"].includes(page)
+  $("#layout").classList.toggle("wide",["Packs","Settings","Translate"].includes(page))
+  $("form").hidden=["Packs","Grammar","Settings","Cards","Translate"].includes(page)
   const aside=$("aside")
   if(page==="Settings")return showSettings()
   if(page==="Packs") return showPacks()
   if(page==="Cards") return showCards()
+  if(page==="Translate") return showTranslate()
   $("#swap").disabled=language.value===target.value
   if(page==="Grammar"){
     const lang=grammarLang

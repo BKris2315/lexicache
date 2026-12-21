@@ -214,6 +214,17 @@ steps = iter([
     })()""",
     "window.langDone",
     """(()=>{
+      // Translate page without network: engine choice on desktop, online link to Google.
+      localStorage.trMode='offline';localStorage.trEngine='opus';localStorage.trFrom='en';localStorage.trTo='hu'
+      $('[data-page=Translate]').click()
+      if(!DESKTOP||$('#tr-engine')?.value!=='opus'||!$('[data-tr-go]'))return 'translate offline'
+      localStorage.trEngine='bergamot';localStorage.trMode='online';render()
+      const t=$('#tr-input');t.value='Good morning';t.dispatchEvent(new Event('input',{bubbles:true}))
+      const href=$('#tr-google')?.href||''
+      localStorage.trMode='offline';$('[data-page=Dictionary]').click()
+      return href.startsWith('https://translate.google.com/?sl=en&tl=hu&text=Good%20morning')?'ok':'google '+href
+    })()""",
+    """(()=>{
       // The meaning table connects languages by sense: Spanish orilla and Hungarian part share "bank (river)".
       if(!senseRows||senseLangs.size!==3)return 'meaning tables'
       if(!lookupTerms('es','orilla').get('hu')?.has('part'))return 'es-hu by meaning'

@@ -1,0 +1,12 @@
+bergamot-translator.js is the JavaScript loader for the Bergamot translation engine
+(Marian compiled to WebAssembly), copied unmodified from Firefox:
+https://github.com/mozilla-firefox/firefox/blob/main/toolkit/components/translations/bergamot-translator/bergamot-translator.js
+bergamot-translator.wasm is the matching engine, bergamot-translator 3.0 (v0.6.0), as published
+in Firefox Remote Settings (collection translations-wasm, sha256
+a3a89d9ad0a4ed8f27bf3e403701b23f5709816f6376438503f2fa5b0182c2dc). The translation models are
+downloaded on demand from Mozilla's public model registry:
+https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json
+
+The loader, the engine and the models are subject to the Mozilla Public License, v. 2.0.
+A copy of the MPL is available at https://mozilla.org/MPL/2.0/. The engine source is at
+https://github.com/mozilla/translations (inference) and https://github.com/mozilla/bergamot-translator.

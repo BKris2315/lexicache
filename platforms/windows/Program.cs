@@ -17,8 +17,11 @@ internal sealed class LexiCache : Form
     private const string RemoteHost = "https://lexicache-remote.invalid/";
     private static readonly HashSet<string> RemoteHosts = new HashSet<string> {
         "freedict.org", "download.freedict.org", "raw.githubusercontent.com", "github.com",
-        "objects.githubusercontent.com", "release-assets.githubusercontent.com", "download.wikdict.com", "kaikki.org"
+        "objects.githubusercontent.com", "release-assets.githubusercontent.com", "download.wikdict.com", "kaikki.org",
+        "storage.googleapis.com"
     };
+    // On the shared Google Cloud host, only Mozilla's translation model registry.
+    private const string MozillaModels = "/moz-fx-translations-data--303e-prod-translations-data/";
     private static readonly HttpClient Http = CreateClient();
 
     private static HttpClient CreateClient()
@@ -33,7 +36,8 @@ internal sealed class LexiCache : Form
         var query = new Uri(address).Query;
         var target = query.StartsWith("?url=") ? Uri.UnescapeDataString(query.Substring(5)) : "";
         Uri url;
-        if (!Uri.TryCreate(target, UriKind.Absolute, out url) || url.Scheme != "https" || !RemoteHosts.Contains(url.Host))
+        if (!Uri.TryCreate(target, UriKind.Absolute, out url) || url.Scheme != "https" || !RemoteHosts.Contains(url.Host)
+            || (url.Host == "storage.googleapis.com" && !url.AbsolutePath.StartsWith(MozillaModels)))
             return env.CreateWebResourceResponse(null, 403, "Forbidden", cors);
         try
         {

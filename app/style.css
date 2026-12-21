@@ -190,6 +190,17 @@ form #swap{background:var(--mint);color:var(--green);font-size:20px;padding:4px 
 .terms.antonyms button{background:transparent;border:1px solid var(--line)}
 .thesaurus>small:last-child{display:block;margin-top:12px;font-size:12px}
 .resource{padding:14px 0;border-bottom:1px solid var(--line)}
+.tr-mode{margin:0;flex:none}
+.tr-mode button{flex:none;padding:8px 16px}
+.tr-pair{gap:10px;justify-content:flex-start;align-items:flex-end;flex-wrap:wrap;margin:10px 0}
+.tr-pair label{display:grid;gap:4px;font-size:14px;color:var(--muted);min-width:150px}
+.tr-pair .swap{background:var(--mint);color:var(--green);font-size:20px;padding:6px 12px}
+#tr-input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;color:var(--ink);background:var(--surface);resize:vertical}
+.tr-actions{gap:12px;justify-content:flex-start;flex-wrap:wrap;margin:10px 0}
+a.button{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9px;font-weight:600;text-decoration:none}
+a.button.primary{color:var(--on-accent)}
+.tr-output{white-space:pre-wrap;font-size:18px;line-height:1.55;min-height:2em;padding:14px;border-radius:12px;background:var(--mint);margin:8px 0}
+.tr-output:empty{display:none}
 .grammar-source{display:grid;gap:4px;max-width:420px;font-size:14px;color:var(--muted);margin:10px 0 14px}
 .levels button small{display:block;font-size:11px;font-weight:500;color:inherit;opacity:.75}
 .levels button.empty{opacity:.45}

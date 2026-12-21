@@ -32,7 +32,10 @@ public final class MainActivity extends Activity {
     // Free sources the page may download from through remote?url=… (see formats.js).
     private static final Set<String> REMOTE_HOSTS = new HashSet<>(Arrays.asList(
         "freedict.org", "download.freedict.org", "raw.githubusercontent.com", "github.com",
-        "objects.githubusercontent.com", "release-assets.githubusercontent.com", "download.wikdict.com", "kaikki.org"));
+        "objects.githubusercontent.com", "release-assets.githubusercontent.com", "download.wikdict.com", "kaikki.org",
+        "storage.googleapis.com"));
+    // On the shared Google Cloud host, only Mozilla's translation model registry.
+    private static final String MOZILLA_MODELS = "/moz-fx-translations-data--303e-prod-translations-data/";
     private WebView view;
     private FrameLayout root;
     private ValueCallback<Uri[]> chooser;
@@ -121,6 +124,7 @@ public final class MainActivity extends Activity {
         try {
             URL address = new URL(target);
             if (!"https".equals(address.getProtocol()) || !REMOTE_HOSTS.contains(address.getHost())) return failure(403);
+            if ("storage.googleapis.com".equals(address.getHost()) && !address.getPath().startsWith(MOZILLA_MODELS)) return failure(403);
             HttpURLConnection connection = (HttpURLConnection) address.openConnection();
             connection.setInstanceFollowRedirects(true);
             connection.setConnectTimeout(20000);

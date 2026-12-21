@@ -49,6 +49,16 @@ Definitions, translations, bookmarks and lessons work offline once installed. On
 
 Use the moon or sun in the header to change themes. LexiCache starts with the system preference and remembers your override.
 
+## Translate
+
+The Translate page translates sentences and longer text. Switch between Offline and Online at the top.
+
+- **Offline** uses Mozilla's Firefox Translations engine (Bergamot), which ships with the app (5 MB). Each language direction downloads once from Mozilla's public model registry, about 36 MB, and then works without internet. About 50 languages are available. Pairs without a direct model go through English. Downloaded directions are listed on the page and can be removed.
+- **Online** opens Google Translate in your browser with the text filled in. The text is sent to Google.
+- **Desktop apps only** (Linux and Windows) can also choose a larger offline engine: Opus-MT (100–200 MB per direction, Apache-2.0 / CC BY 4.0), M2M100 418M (about 640 MB once, MIT, 100 languages) or NLLB-200 distilled 600M (about 900 MB once, CC BY-NC 4.0, noncommercial). They run with Transformers.js, which downloads from jsDelivr on first use and is checked against pinned SHA-256 hashes. Models come from Hugging Face. Everything is stored on the device. Phones keep only the small default engine.
+
+The browser preview supports Online mode only, because Mozilla's model storage does not allow browser downloads.
+
 ## Grammar library
 
 Open Grammar directly, select a language and choose A1 through C2. The app remembers both choices. Dictionary entries have a separate Grammar tab for word-specific notes and a link into the full language guide.

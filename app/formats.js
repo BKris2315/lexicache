@@ -346,7 +346,10 @@ function validatedPack(p){
 // the Android and Windows hosts fetch on the app's behalf, and the Linux host lets local
 // pages request any https URL. Every host accepts only the sources below.
 const REMOTE_HOSTS=new Set(["freedict.org","download.freedict.org","raw.githubusercontent.com","github.com",
-  "objects.githubusercontent.com","release-assets.githubusercontent.com","download.wikdict.com","kaikki.org"])
+  "objects.githubusercontent.com","release-assets.githubusercontent.com","download.wikdict.com","kaikki.org",
+  "storage.googleapis.com"])
+// On shared hosts, only these paths: Mozilla's translation model registry.
+const REMOTE_PATHS={"storage.googleapis.com":"/moz-fx-translations-data--303e-prod-translations-data/"}
 const nativeHost=()=>!!window.LexiCacheAndroid||location.hostname==="folio.invalid"||location.protocol==="file:"
 function remoteURL(url){
   if(window.LexiCacheAndroid)return "remote?url="+encodeURIComponent(url)
@@ -356,7 +359,8 @@ function remoteURL(url){
 function fetchRemote(url,progress,limit=MAX_ARCHIVE){
   let parsed
   try{parsed=new URL(url)}catch{throw Error("Invalid download address.")}
-  assertPack(parsed.protocol==="https:"&&REMOTE_HOSTS.has(parsed.hostname),"This source is not on LexiCache's download list.")
+  assertPack(parsed.protocol==="https:"&&REMOTE_HOSTS.has(parsed.hostname)&&parsed.pathname.startsWith(REMOTE_PATHS[parsed.hostname]||"/"),
+    "This source is not on LexiCache's download list.")
   return new Promise((resolve,reject)=>{
     const request=new XMLHttpRequest()
     request.open("GET",remoteURL(url))
