@@ -3,8 +3,14 @@ package org.lexicache.app;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.*;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.*;
 import java.util.concurrent.ExecutorService;
@@ -15,7 +21,9 @@ public final class MainActivity extends Activity {
     private static final String ROOT = "https://appassets.androidplatform.net/";
     private static final int OPEN = 1, SAVE = 2;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private static final int LIGHT = 0xFFFFFEFA, DARK = 0xFF172722;
     private WebView view;
+    private FrameLayout root;
     private ValueCallback<Uri[]> chooser;
     private String pendingPath;
     private String pendingJson;
@@ -23,10 +31,26 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         view = new WebView(this);
-        setContentView(view);
-        view.setOnApplyWindowInsetsListener((v, insets) -> {
-            v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                         insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+        // A WebView ignores its own padding, so the system-bar insets go on a container.
+        root = new FrameLayout(this);
+        root.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                                                        ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        applyTheme(false);
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int left, top, right, bottom;
+            if (Build.VERSION.SDK_INT >= 30) {
+                // Android 15 draws apps edge to edge and no longer resizes for the keyboard.
+                android.graphics.Insets bars = insets.getInsets(
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                android.graphics.Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                left = bars.left; top = bars.top; right = bars.right;
+                bottom = Math.max(bars.bottom, ime.bottom);
+            } else {
+                left = insets.getSystemWindowInsetLeft(); top = insets.getSystemWindowInsetTop();
+                right = insets.getSystemWindowInsetRight(); bottom = insets.getSystemWindowInsetBottom();
+            }
+            v.setPadding(left, top, right, bottom);
             return insets;
         });
         WebSettings settings = view.getSettings();
@@ -90,7 +114,32 @@ public final class MainActivity extends Activity {
         return "application/octet-stream";
     }
 
+    /** Colors the system-bar area like the app header and keeps its icons readable. */
+    private void applyTheme(boolean dark) {
+        int color = dark ? DARK : LIGHT;
+        root.setBackgroundColor(color);
+        // Before Android 15 the bars are drawn by the system, so color them too. Android 15 ignores this.
+        getWindow().setStatusBarColor(color);
+        getWindow().setNavigationBarColor(color);
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController bars = getWindow().getInsetsController();
+            if (bars != null) {
+                int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                          | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                bars.setSystemBarsAppearance(dark ? 0 : light, light);
+            }
+        } else {
+            int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            View decor = getWindow().getDecorView();
+            int current = decor.getSystemUiVisibility();
+            decor.setSystemUiVisibility(dark ? current & ~flags : current | flags);
+        }
+    }
+
     public final class Exporter {
+        @JavascriptInterface public void setTheme(String mode) {
+            runOnUiThread(() -> applyTheme("dark".equals(mode)));
+        }
         @JavascriptInterface public void saveAsset(String path) {
             if (path != null && path.matches("(packs|sources)/[a-zA-Z0-9_.-]+") && !path.contains(".."))
                 runOnUiThread(() -> save(path.substring(path.lastIndexOf('/')+1), path, null));

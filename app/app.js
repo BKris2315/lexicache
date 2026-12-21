@@ -3,6 +3,7 @@ const $ = selector => document.querySelector(selector)
 function applyTheme(mode){
   document.documentElement.dataset.theme=mode
   const dark=mode==="dark"
+  window.LexiCacheAndroid?.setTheme(mode)
   const button=$("#theme")
   button.setAttribute("aria-pressed",String(dark))
   button.title=dark?"Switch to light theme":"Switch to dark theme"
