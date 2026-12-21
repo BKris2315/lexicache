@@ -197,6 +197,17 @@ new MutationObserver(()=>requestAnimationFrame(()=>{
   }
   updateStripFade()
 })).observe($("aside"),{childList:true})
+// The header slides away while scrolling down and returns on the first scroll up.
+{
+  let lastY=scrollY
+  addEventListener("scroll",()=>{
+    const y=Math.max(0,scrollY), header=$("header")
+    if(y<header.offsetHeight)header.classList.remove("tucked")
+    else if(y>lastY+6)header.classList.add("tucked")
+    else if(y<lastY-6)header.classList.remove("tucked")
+    if(Math.abs(y-lastY)>6)lastY=y
+  },{passive:true})
+}
 function online(word){
   return word?`<a target="_blank" rel="noopener noreferrer" href="https://en.wiktionary.org/wiki/${encodeURIComponent(word)}">Open Wiktionary ↗</a>`:""
 }
@@ -326,7 +337,10 @@ document.addEventListener("click",async event=>{
   const button=event.target.closest("button")
   if(!button)return
   const d=button.dataset
-  if(d.page){
+  if(d.page&&d.page===page&&button.closest("nav")){
+    // Tapping the section you are in returns to its top and keeps your place in it.
+    window.scrollTo({top:0,behavior:"smooth"})
+  }else if(d.page){
     if(d.guide) localStorage.grammarLang=grammarLang=d.guide
     pendingFiles=[]
     page=d.page

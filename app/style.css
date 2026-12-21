@@ -3,7 +3,8 @@
   --hover:#edf1eb;--press:#0d4334;--on-accent:white;--number-bg:#f4ecd8;--number:#82551d;--quote:#c9dacf;--mark:#ffedbb;--mark-ink:inherit}
 body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif}
 .wrap{width:min(1080px,93%);margin:auto}
-header{background:var(--surface);border-bottom:1px solid var(--line)}
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;transition:transform .22s ease}
+header.tucked{transform:translateY(-100%)}
 header .wrap,nav,.brand,form,.row,button{display:flex;align-items:center}
 header .wrap,.row{justify-content:space-between}
 .brand{font:bold 33px Georgia,serif;letter-spacing:-1px;gap:10px;text-decoration:none}
@@ -29,8 +30,10 @@ select:focus-visible,.select-button:focus-visible{outline:2px solid var(--green)
 select option{background:var(--surface);color:var(--ink)}
 /* The native select stays for its value and events; select.js draws the button and menu. */
 .native-select{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;overflow:hidden;padding:0!important;border:0!important}
-.select-button:hover{background:var(--hover) var(--chevron) no-repeat right 12px center/12px 8px}
-.pair .select-button:hover{background:transparent var(--chevron) no-repeat right 2px center/12px 8px}
+/* Hover only where there is a mouse: on touch screens a tapped control would stay highlighted. */
+@media(hover:hover){.select-button:hover{background:var(--hover) var(--chevron) no-repeat right 12px center/12px 8px}
+.pair .select-button:hover{background:transparent var(--chevron) no-repeat right 2px center/12px 8px}}
+.pair .select-button,.pair .select-button:focus{background-color:transparent;color:var(--ink);font-weight:400;outline:none;box-shadow:none}
 .select-button{display:inline-block;text-align:left;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-content:flex-start}
 label .select-button,.deck-form .select-button,.import-panel .select-button{display:block;width:100%}
 .select-menu{position:fixed;z-index:50;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;
@@ -42,7 +45,7 @@ label .select-button,.deck-form .select-button,.import-panel .select-button{disp
 .select-options [aria-selected=true]{background:var(--mint);color:var(--green);font-weight:650}
 .select-options button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
 /* File pickers look like the app's primary buttons. Two rules: an unknown selector would void a shared one. */
-input[type=file]{color:var(--muted);font-size:14px;border:0!important;padding:0!important;background:none!important}
+input[type=file]{display:block;width:100%;max-width:100%;color:var(--muted);font-size:14px;border:0!important;padding:0!important;background:none!important;overflow:visible}
 input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:15px;color:var(--on-accent);background:var(--green);border:0;border-radius:9px;padding:11px 20px;margin-right:14px;cursor:pointer}
 input[type=file]::-webkit-file-upload-button{font:inherit;font-weight:600;font-size:15px;color:var(--on-accent);background:var(--green);border:0;border-radius:9px;padding:11px 20px;margin-right:14px;cursor:pointer}
 /* No square tap flash on Android; focus rings follow each control's rounded shape. */
@@ -53,8 +56,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .deck-settings label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 .deck-settings input[type=number]{width:84px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:15px;color:var(--ink);background:var(--surface)}
 .switch input{width:18px;height:18px;accent-color:var(--green)}
-form button,.primary{background:var(--green);color:var(--on-accent);padding:13px 26px}
-form button:hover,.primary:hover{background:var(--press)}
+form button:not(.select-button),.primary{background:var(--green);color:var(--on-accent);padding:13px 26px}
+form button:not(.select-button):hover,.primary:hover{background:var(--press)}
 #layout{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:24px;margin-bottom:50px}
 aside{padding:12px;max-height:73vh;overflow:auto}
 aside button{width:100%;justify-content:space-between;font-size:15px;text-align:left;padding:13px 14px;overflow-wrap:anywhere}
@@ -96,9 +99,9 @@ mark{background:var(--mark);color:var(--mark-ink)}
  nav svg{width:18px;height:18px}
  form{padding:8px;margin:15px 0;gap:5px}
  form svg{display:none}
- input{font-size:16px;width:100px}
+ form[role=search] input{font-size:16px;width:100px}
  :is(select,.select-button){font-size:14px}
- form button{padding:10px;font-size:13px}
+ form button:not(.select-button){padding:10px;font-size:13px}
  #layout{display:block}
  /* Swipeable strip: soft edges where more items are hidden, set by app.js (--fade-l, --fade-r). */
  aside{display:flex;overflow-x:auto;overflow-y:hidden;padding:8px 12px;scroll-padding-inline:12px;margin-bottom:14px;gap:6px;
@@ -123,7 +126,7 @@ mark{background:var(--mark);color:var(--mark-ink)}
 }
 @media(max-width:355px){nav svg{display:none}.tabs{gap:10px}.tabs button{font-size:13px}}
 .levels{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
-.levels button{border:1px solid var(--line);flex:1;padding:9px 5px}
+.levels button{border:1px solid var(--line);flex:1;padding:8px 4px;min-width:0;white-space:nowrap;flex-direction:column;gap:0;line-height:1.2}
 .levels .active{color:white;background:var(--green)}
 .lesson{border-top:1px solid var(--line);padding:16px 0}
 .lesson summary{cursor:pointer;font:21px/1.4 Georgia,serif}
@@ -147,7 +150,7 @@ form[hidden]+#layout{margin-top:28px}
   --bg:#101b18;--surface:#172722;--hover:#294239;--press:#bfe9d2;--on-accent:#11281e;--number:#f9d998;--number-bg:#493c28;
   --quote:#426653;--mark:#70532a;--mark-ink:white}
 [data-theme=dark] option{background:var(--surface)}
-[data-theme=dark] :is(.levels .active,form button,.primary){background:var(--green);color:var(--on-accent)}
+[data-theme=dark] :is(.levels .active,form button:not(.select-button),.primary){background:var(--green);color:var(--on-accent)}
 /* Accent palettes. Green is the default above; each palette also tints the dark surfaces. */
 [data-palette=blue]{--green:#1d4f91;--mint:#e3ecf7;--press:#143a6b;--quote:#c3d3e8}
 [data-palette=blue][data-theme=dark]{--green:#9cc3f5;--mint:#22344d;--press:#c4dcfa;--bg:#0f1621;--surface:#162132;--hover:#233650;--line:#2f425c;--quote:#3a5478;--on-accent:#0c1d33;--muted:#a9b8cc}
@@ -186,7 +189,7 @@ form #swap{background:var(--mint);color:var(--green);font-size:20px;padding:4px 
 .thesaurus>small:last-child{display:block;margin-top:12px;font-size:12px}
 .resource{padding:14px 0;border-bottom:1px solid var(--line)}
 .grammar-source{display:grid;gap:4px;max-width:420px;font-size:14px;color:var(--muted);margin:10px 0 14px}
-.levels button small{font-size:11px;font-weight:500;opacity:.7;margin-left:4px}
+.levels button small{display:block;font-size:11px;font-weight:500;color:inherit;opacity:.75}
 .levels button.empty{opacity:.45}
 .link{background:none;padding:0;color:var(--green);text-decoration:underline;font-weight:500;font-size:inherit}
 .search-box{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;background:var(--surface);margin:6px 0 4px}

@@ -41,13 +41,14 @@ function step(select,delta){
   syncSelects()
 }
 
-function closeMenu(){
+function closeMenu(refocus=false){
   if(!openMenu)return
   openMenu.menu.remove()
   openMenu.button.setAttribute("aria-expanded","false")
   const button=openMenu.button
   openMenu=null
-  button.focus({preventScroll:true})
+  // Return focus only after keyboard use; after a tap it would leave a ring on the button.
+  if(refocus)button.focus({preventScroll:true})
 }
 
 function toggleMenu(select,button){
@@ -99,13 +100,14 @@ function toggleMenu(select,button){
   openMenu={select,button,menu}
   const current=list.querySelector('[aria-selected="true"]')
   current?.scrollIntoView({block:"nearest"})
-  ;(search||current||list.querySelector("button"))?.focus({preventScroll:true})
+  // Typing into the search box suits a keyboard; on touch screens it would pop up the keyboard.
+  ;((matchMedia("(hover: hover)").matches&&search)||current||list.querySelector("button"))?.focus({preventScroll:true})
 }
 
 document.addEventListener("click",event=>{if(openMenu&&!openMenu.menu.contains(event.target))closeMenu()})
 document.addEventListener("keydown",event=>{
   if(!openMenu)return
-  if(event.key==="Escape"){event.preventDefault();closeMenu()}
+  if(event.key==="Escape"){event.preventDefault();closeMenu(true)}
   else if(["ArrowDown","ArrowUp"].includes(event.key)){
     event.preventDefault()
     const items=[...openMenu.menu.querySelectorAll(".select-options button:not(:disabled)")]
