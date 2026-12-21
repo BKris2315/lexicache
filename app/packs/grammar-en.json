@@ -1,0 +1,63 @@
+{
+  "kind": "grammar",
+  "version": 2,
+  "lang": "en",
+  "source": "Wikibooks contributors",
+  "license": "CC BY-SA 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Pronouns and their referents",
+      "summary": "Subject pronouns perform the action. Object pronouns receive it or follow a preposition. Keep the person being referred to clear.",
+      "example": "Maya called Ben. He thanked her.",
+      "translation": "",
+      "detail": "First identify each name. Ben is the person doing the thanking, so he replaces Ben as the subject. Maya receives the thanks, so her is the object. If a reader could understand he as either of two people, repeat the name once to remove the ambiguity.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4652439"
+    },
+    {
+      "level": "A1",
+      "title": "Where adjectives go",
+      "summary": "An adjective usually comes before its noun or after a linking verb. With indefinite pronouns such as something, the adjective follows.",
+      "example": "The quiet room feels warm.",
+      "translation": "",
+      "detail": "Quiet describes room inside the noun phrase. Warm describes the same room through feels. Compare a warm room with The room is warm. If you replace the noun with something, switch the order: We need something warm.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4652471"
+    },
+    {
+      "level": "A2",
+      "title": "What adverbs modify",
+      "summary": "An adverb can describe an action, adjust the degree of an adjective or modify another adverb.",
+      "example": "The train moved surprisingly slowly.",
+      "translation": "",
+      "detail": "Ask how the train moved. Slowly answers that question and modifies moved. Now ask how slowly. Surprisingly modifies slowly. In a surprisingly slow train the final word describing train is an adjective, so it becomes slow. The degree word stays the same.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4095919"
+    },
+    {
+      "level": "A2",
+      "title": "Prepositions and their objects",
+      "summary": "A preposition introduces a group that expresses a relationship such as place or time. Use an object pronoun after it.",
+      "example": "The keys are beside me on the bench.",
+      "translation": "",
+      "detail": "Read each group together: beside me locates the keys relative to a person, and on the bench locates them relative to a surface. To check a longer phrase, temporarily remove the other person. Between you and me uses the same object form as beside me.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4652480"
+    },
+    {
+      "level": "B1",
+      "title": "Joining ideas with conjunctions",
+      "summary": "Use and, but or or to join equal units. A conjunction such as because makes one clause depend on another.",
+      "example": "I stayed because it was raining.",
+      "translation": "",
+      "detail": "Start from two complete statements: I stayed. It was raining. Use because to show that the second gives the reason for the first. Move that whole reason to the front and follow it with a comma: Because it was raining, I stayed. With but, each side can stand as a sentence.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/3793412"
+    },
+    {
+      "level": "B1",
+      "title": "Linking verbs and action verbs",
+      "summary": "A linking verb connects a subject to a description or identity. An action verb tells what someone does. One verb can serve both roles.",
+      "example": "The soup tastes salty. Lee tastes the soup.",
+      "translation": "",
+      "detail": "In the first sentence, salty tells you about the soup. You can substitute is and keep the description. In the second, Lee is sampling something and the soup is the object. Ask what the following words describe to identify the job of the verb.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4652499"
+    }
+  ]
+}

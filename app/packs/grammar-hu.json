@@ -1,0 +1,63 @@
+{
+  "kind": "grammar",
+  "version": 2,
+  "lang": "hu",
+  "source": "Wikibooks contributors",
+  "license": "CC BY-SA 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Subject pronouns and emphasis",
+      "summary": "Én, te and ő are singular. Mi, ti and ők are plural. The verb ending usually identifies the subject.",
+      "example": "Én olvasok, te írsz.",
+      "translation": "I’m reading, you’re writing.",
+      "detail": "Begin with Olvasok. The ending already tells you that the speaker is reading. Add én when contrasting the reader with another person. The third-person pronoun ő can refer to a woman or a man. Use the context to choose the English equivalent.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4478150"
+    },
+    {
+      "level": "A1",
+      "title": "Asking who, what and where",
+      "summary": "Ki asks about a person, mi about a thing and hol about a location. Put the question word just before the verb in a neutral question.",
+      "example": "Hol lakik Anna?",
+      "translation": "Where does Anna live?",
+      "detail": "Start with Anna Budapesten lakik. Replace the location Budapesten with hol and ask Anna hol lakik? To ask for the person, keep the location and replace Anna instead: Ki lakik Budapesten? Notice that the ending on Budapesten stays in place.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/3801534"
+    },
+    {
+      "level": "A1",
+      "title": "Choosing a, az or egy",
+      "summary": "Use a before a consonant sound and az before a vowel sound for a known item. Egy introduces one unspecified item.",
+      "example": "Egy almát kérek. Az alma piros.",
+      "translation": "I’d like an apple. The apple is red.",
+      "detail": "Listen to the next word. A könyv means the book. Insert an adjective starting with a vowel and it becomes az új könyv, the new book. The article follows the sound of the adjective even when the noun begins with a consonant.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/3936676"
+    },
+    {
+      "level": "A2",
+      "title": "Adjectives before and after nouns",
+      "summary": "An adjective before a noun keeps its base form. A predicate adjective normally agrees with a plural subject.",
+      "example": "A nagy házak szépek.",
+      "translation": "The big houses are beautiful.",
+      "detail": "Separate the phrase a nagy házak from the statement szépek. Nagy describes the houses inside the noun phrase. It stays singular there. Szép makes a statement about all the houses, so it gains the plural ending -ek. Compare A ház szép and A házak szépek.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/3936676"
+    },
+    {
+      "level": "A2",
+      "title": "Reading compound nouns",
+      "summary": "Start with the final element to identify the kind of thing being named. Earlier elements narrow its meaning. Add case endings to the whole compound.",
+      "example": "A könyvesboltban vagyok.",
+      "translation": "I am in the bookshop.",
+      "detail": "Find bolt, a shop, inside könyvesbolt. The preceding part tells you what the shop sells. To express location, attach -ban at the end. In longer words, first remove any case ending and then try dividing the remaining word into familiar parts.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4417006"
+    },
+    {
+      "level": "B1",
+      "title": "Generic statements with az ember",
+      "summary": "Use az ember with a third-person singular verb for a general observation about people. English often uses generic you or one.",
+      "example": "Az ember néha hibázik.",
+      "translation": "Everyone makes mistakes sometimes.",
+      "detail": "Ember can name a particular human being. In a general statement, az ember can also include the speaker and listener. Keep the verb singular even when translating it with English people. A time expression such as néha helps present the statement as a general tendency.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4417006"
+    }
+  ]
+}

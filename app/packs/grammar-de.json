@@ -1,0 +1,63 @@
+{
+  "kind": "grammar",
+  "version": 2,
+  "lang": "de",
+  "source": "Wikibooks contributors",
+  "license": "CC BY-SA 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Du, ihr and Sie",
+      "summary": "Use du for one familiar listener and ihr for several. Formal Sie takes a plural verb form even for one listener.",
+      "example": "Kommst du? Kommt ihr? Kommen Sie?",
+      "translation": "Are you coming?",
+      "detail": "Start by choosing the relationship, then count the listeners if you are using familiar speech. Match kommen to du with -st and to ihr with -t. In formal address, use kommen Sie for either number. Capitalize Sie in writing to distinguish formal address from ordinary sie.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4687156"
+    },
+    {
+      "level": "A1",
+      "title": "Learning noun plurals",
+      "summary": "Learn the plural with the noun. Common patterns include -e, -er, -(e)n, -s and no added ending. Some stems gain an umlaut.",
+      "example": "Ein Buch, zwei Bücher. Eine Tasche, zwei Taschen.",
+      "translation": "One book, two books. One bag, two bags.",
+      "detail": "Learn das Buch together with die Bücher. Two things change: u becomes ü and the ending -er appears. For die Tasche only -n is added. In the nominative plural, the definite article is die across all three genders. Use the pair rather than trying to predict every ending.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4060019"
+    },
+    {
+      "level": "A2",
+      "title": "Modal verbs and infinitives",
+      "summary": "Conjugate the modal verb and put the other verb at the end in its infinitive form. Können expresses ability, müssen necessity and dürfen permission.",
+      "example": "Wir dürfen hier warten.",
+      "translation": "We’re allowed to wait here.",
+      "detail": "Begin with Wir warten hier. Move warten to the end and place dürfen in the finite slot. With ich, the verb changes to darf. Pay attention to negatives: Ich muss nicht means I don’t have to, while Ich darf nicht means I’m not allowed to.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4408415"
+    },
+    {
+      "level": "A2",
+      "title": "Requests and commands",
+      "summary": "Choose the imperative for the listener. The familiar singular often uses the stem, the plural uses the ihr verb form, and formal commands keep Sie.",
+      "example": "Komm bitte! Kommt bitte! Kommen Sie bitte!",
+      "translation": "Please come!",
+      "detail": "Take the simple statement Ihr kommt and remove ihr to address several friends. With one friend, use Komm. For formal address, put the verb before Sie. A separable prefix still goes at the end: Mach bitte die Tür zu means please close the door.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4603740"
+    },
+    {
+      "level": "B1",
+      "title": "Future with werden",
+      "summary": "Use a finite form of werden with a final infinitive to predict or announce an event. The present tense with a time phrase also expresses plans.",
+      "example": "Ich werde morgen anrufen.",
+      "translation": "I’ll call tomorrow.",
+      "detail": "Choose the helper from ich werde, du wirst, er wird, wir werden, ihr werdet or sie werden. Put the action in the infinitive at the end. Compare Morgen rufe ich an. In the present-tense version the prefix separates, while the future keeps anrufen together.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4681060"
+    },
+    {
+      "level": "B1",
+      "title": "Connecting main clauses",
+      "summary": "Und, aber, oder and denn link units of equal rank. In a following main clause, keep the usual verb-second pattern.",
+      "example": "Ich bin müde, aber morgen arbeite ich.",
+      "translation": "I’m tired, but tomorrow I’m working.",
+      "detail": "Build Morgen arbeite ich on its own first. Morgen occupies the opening slot and arbeite comes next. Place aber before the complete clause without counting it as the first slot. Contrast this with a subordinate clause introduced by weil, where the finite verb moves to the end.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4368949"
+    }
+  ]
+}

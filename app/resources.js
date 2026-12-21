@@ -1,0 +1,179 @@
+// Downloadable resources use plain JSON. Imported strings are always rendered as text.
+const codes=["en","es","de","hu"]
+const resources=codes.flatMap(lang=>[
+  "grammar-"+lang,...codes.filter(t=>t!==lang).map(t=>lang+"-"+t)
+])
+const builtin=new Map()
+const failedResources=[]
+let resourcesReady=false, additions=[], translationPacks=[], grammarPacks=[]
+let prefixes={}
+const isText=value=>typeof value==="string" && value.trim().length>0
+const isLink=value=>isText(value) && /^https:\/\/[a-z0-9.-]+\//i.test(value) && !/[\s<>"']/.test(value)
+const isRecord=value=>value!==null && typeof value==="object" && !Array.isArray(value)
+
+function validateResource(p){
+  if(!isRecord(p)||p.version!==2||!codes.includes(p.lang)||!isText(p.source)||!isText(p.license))throw Error("Invalid metadata")
+  if(p.kind==="translations"){
+    if(!codes.includes(p.target)||p.lang===p.target||(p.url!==null&&!isLink(p.url))||!isRecord(p.entries))throw Error("Invalid pair")
+    const keys=Object.keys(p.entries)
+    if(!keys.length||keys.length>200000)throw Error("Invalid number of headwords")
+    for(const word of keys){
+      const terms=p.entries[word]
+      if(!isText(word)||word.includes("\0")||!Array.isArray(terms)||!terms.length||!terms.every(isText))throw Error("Invalid translations")
+    }
+  }else if(p.kind==="grammar"){
+    if(!Array.isArray(p.lessons)||!p.lessons.length||p.lessons.length>1000)throw Error("Invalid lesson count")
+    for(const l of p.lessons){
+      if(!isRecord(l)||!levels.includes(l.level)||!isLink(l.url)||
+         ![l.title,l.summary,l.example,l.detail].every(isText)||typeof l.translation!=="string")throw Error("Invalid lesson")
+    }
+  }else throw Error("Unknown kind")
+  return p
+}
+
+async function loadResources(){
+  // Limit concurrent reads to avoid buffering the entire catalog as text.
+  const queue=[...resources]
+  async function worker(){
+    while(queue.length){
+      const id=queue.shift()
+      try{
+        const blob=await readPack("packs/"+id+".json")
+        const p=validateResource(JSON.parse(await blob.text()))
+        builtin.set(id,p)
+      }catch{failedResources.push(id)}
+    }
+  }
+  await Promise.all([worker(),worker()])
+  resourcesReady=true
+  indexResources()
+  if(page!=="Settings")search(false)
+}
+
+function indexResources(){
+  const all=[...resources.map(id=>builtin.get(id)).filter(Boolean),...additions]
+  grammarPacks=all.filter(p=>p.kind==="grammar")
+  translationPacks=all.filter(p=>p.kind==="translations")
+  prefixes={}
+  for(const lang of codes){
+    const words=new Set()
+    for(const pack of translationPacks){
+      if(pack.lang===lang) for(const key of Object.keys(pack.entries)) words.add(key)
+    }
+    // A sorted spelling index avoids scanning hundreds of thousands of keys per keystroke.
+    prefixes[lang]=Array.from(words,w=>fold(w)+"\0"+w).sort()
+  }
+}
+
+function lookupTerms(lang,word){
+  const found=new Map()
+  for(const p of translationPacks){
+    if(p.lang!==lang||!Object.hasOwn(p.entries,word))continue
+    if(!found.has(p.target))found.set(p.target,new Set())
+    for(const t of p.entries[word])found.get(p.target).add(t)
+  }
+  return found
+}
+
+function translationMatches(q,source,destination,savedOnly){
+  const rows=[]
+  for(const lang of codes){
+    if(source&&lang!==source||lang===destination)continue
+    if(savedOnly){
+      for(const key of saved){
+        const [code,word,pos]=JSON.parse(key)
+        if(code!==lang||pos!=="translation"||!fold(word).startsWith(q))continue
+        const hits=lookupTerms(lang,word)
+        if(destination?hits.has(destination):hits.size)rows.push({lang,word,key,terms:[fold(word)],pos,forms:{},senses:[]})
+      }
+      continue
+    }
+    const list=prefixes[lang]||[]
+    let lo=0, hi=list.length
+    while(lo<hi){
+      const mid=(lo+hi)>>>1
+      if(list[mid]<q)lo=mid+1
+      else hi=mid
+    }
+    let count=0
+    for(let i=lo;i<list.length && list[i].startsWith(q);i++){
+      const [term,word]=list[i].split("\0")
+      if(count>=101 && term!==q)break
+      const key=JSON.stringify([lang,word,"translation"])
+      if(destination&&!translationPacks.some(p=>p.lang===lang&&p.target===destination&&Object.hasOwn(p.entries,word)))continue
+      rows.push({lang,word,key,terms:[term],pos:"translation",forms:{},senses:[]})
+      count++
+    }
+  }
+  return rows
+}
+
+function packLink(url,label){
+  if(!url)return escapeText(label)
+  return `<a href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`
+}
+function translations(e){
+  const blocks=[translationBlock(e)]
+  if(!language.value){
+    for(const lang of codes){
+      if(lang===e.lang||lang===target.value)continue
+      const other=lookupTerms(lang,e.word)
+      if(target.value?other.has(target.value):other.size)blocks.push(translationBlock({lang,word:e.word}))
+    }
+  }
+  return blocks.join("")
+}
+function translationBlock(e){
+  const dest=target.value
+  if(dest===e.lang)return ""
+  const terms=lookupTerms(e.lang,e.word)
+  const groups=codes.filter(l=>(!dest||dest===l)&&terms.has(l))
+  if(!groups.length){
+    if(!resourcesReady)return '<p role="status">Loading offline translations…</p>'
+    return `<p class="muted">No ${dest?languages[dest]+" ":""}translation available for this spelling.</p>`
+  }
+  return `<section class="translations"><h2>${language.value?"Translations":"From "+languages[e.lang]}</h2>
+    <small>All translations for ${escapeText(e.word)} · Choose a term to look it up</small>
+    ${groups.map(lang=>{
+      const sources=translationPacks.filter(p=>p.lang===e.lang&&p.target===lang&&Object.hasOwn(p.entries,e.word))
+      const ranked=[...terms.get(lang)].map(word=>{
+        // Corroboration changes display order only. Every term comes from this pair.
+        const back=lookupTerms(lang,word)
+        let score=back.get(e.lang)?.has(e.word)?1:0
+        for(const [code,alternatives] of back){
+          const other=terms.get(code)
+          if(!other)continue
+          for(const alternative of alternatives){
+            if(other.has(alternative)){score++;break}
+          }
+        }
+        return {word,score}
+      }).sort((a,b)=>b.score-a.score)
+      const termsHtml=ranked.map(item=>item.word).map(w=>`<button data-translation="${lang}" data-origin="${e.lang}" lang="${lang}">${escapeText(w)}</button>`).join("")
+      return `<div class="translation-group"><strong>${languages[lang]}</strong><div class="terms">${termsHtml}</div>
+        <small>${sources.map(p=>packLink(p.url,p.source)+" · "+escapeText(p.license)).join(" · ")}</small></div>`
+    }).join("")}</section>`
+}
+
+function externalLessons(lang,level){
+  return grammarPacks.filter(p=>p.lang===lang).map(p=>p.lessons.filter(l=>l.level===level).map(l=>
+    `<section class="lesson"><h2>${escapeText(l.title)}</h2><p>${escapeText(l.summary)}</p>
+      ${example([escapeText(l.example),escapeText(l.translation)])}
+      <details><summary>Step by step</summary><p>${escapeText(l.detail)}</p></details>
+      <small>Adapted from ${packLink(l.url,p.source)} · ${escapeText(p.license)}</small></section>`
+  ).join("")).join("")
+}
+
+function resourceList(){
+  const rows=resources.map(id=>{
+    const p=builtin.get(id)
+    if(!p)return `<p>${escapeText(id)} · ${failedResources.includes(id)?"Unavailable":"Loading…"}</p>`
+    const label=languages[p.lang]+(p.target?" → "+languages[p.target]:" grammar")
+    const amount=p.target?Object.keys(p.entries).length.toLocaleString()+" headwords":p.lessons.length+" lessons"
+    return `<div class="resource row"><div><strong>${label}</strong> · ${amount}<br><small>${p.url?packLink(p.url,p.source):escapeText(p.source)} · ${escapeText(p.license)}</small></div>
+      <a download href="packs/${id}.json">Download JSON</a></div>`
+  })
+  return `<h2 id="included">Translations and grammar</h2><p>Included automatically. Each dictionary direction has its own coverage. Reverse indexes list the original headwords for a translation.</p>
+    ${rows.join("")}
+    <p><a download href="sources/build_translations.py">Converter</a> · <a download href="sources/GPL-2.txt">GPL 2</a> · <a download href="sources/eng-hun.tar.xz">English–Hungarian source</a> · <a download href="sources/hun-eng.tar.xz">Hungarian–English source</a></p>`
+}

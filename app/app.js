@@ -1,0 +1,314 @@
+"use strict"
+const $ = selector => document.querySelector(selector)
+function applyTheme(mode){
+  document.documentElement.dataset.theme=mode
+  const dark=mode==="dark"
+  const button=$("#theme")
+  button.setAttribute("aria-pressed",String(dark))
+  button.title=dark?"Switch to light theme":"Switch to dark theme"
+  button.innerHTML=dark?
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>':
+    '<svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>'
+}
+applyTheme(localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))
+$("#theme").onclick=()=>applyTheme(localStorage.theme=document.documentElement.dataset.theme==="dark"?"light":"dark")
+const languages = {es:"Spanish",en:"English",de:"German",hu:"Hungarian"}
+const icons = {
+  Dictionary:"M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21",
+  Grammar:"M4 19V5Q4 3 7 3H20V17H7Q2 17 5 21H20M9 8H16M9 12H14",
+  Saved:"M6 3H18V21L12 17L6 21Z",
+  Packs:"M12 3V15M7 10L12 15L17 10M4 16V21H20V16"
+}
+const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}"/></svg>`
+const escapeText = text => String(text).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+const fold = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").trim()
+const saved = new Set(JSON.parse(localStorage.folioSaved || "[]"))
+let page="Dictionary", tab="Meanings", selected, matches=[], entries=[], packs=[], message=""
+let grammarLang=localStorage.grammarLang || "es"
+let level=localStorage.grammarLevel || "A1"
+const input=$("input"), language=$("#source"), target=$("#target"), article=$("article")
+target.innerHTML=language.innerHTML='<option value="">All</option>'+Object.entries(languages).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")
+
+language.value=localStorage.source||""
+target.value=localStorage.target||""
+function setPair(src,dst){
+  localStorage.source=language.value=src
+  localStorage.target=target.value=dst
+  search()
+}
+$("#swap").onclick=()=>setPair(target.value,language.value)
+
+let definedWords=new Set()
+function indexEntries(){
+  entries=[...starter,...packs.flatMap(pack=>pack.entries.map(entry=>({...entry,lang:pack.lang,pack:pack.name})))]
+  definedWords=new Set(entries.map(e=>e.lang+"|"+e.word))
+  for(const entry of entries){
+    entry.key=JSON.stringify([entry.lang,entry.word,entry.pos])
+    entry.terms=[entry.word,...Object.values(entry.forms).flat()].map(fold)
+  }
+}
+function rank(entry,q,raw){
+  if(raw && entry.word===raw) return -2
+  if(raw && entry.word.toLowerCase()===raw.toLowerCase()) return -1
+  if(!q) return entry===starter[0]?-1:entry.pack?1:0
+  if(entry.terms[0]===q) return 0
+  if(entry.terms.includes(q)) return 1
+  if(entry.terms[0].startsWith(q)) return 2
+  return entry.terms.some(term=>term.startsWith(q)) ? 3 : 4
+}
+function search(reset=true){
+  const raw=input.value.trim()
+  const q=fold(raw)
+  const source=language.value, dest=target.value
+  const base=entries.filter(e=>(!source||source===e.lang) && (page!=="Saved"||saved.has(e.key)))
+  const extra=translationMatches(q,source,dest,page==="Saved")
+  const known=page==="Saved"?new Set(base.map(e=>e.lang+"|"+e.word)):definedWords
+  matches=base.concat(extra.filter(e=>!known.has(e.lang+"|"+e.word)))
+    .map(e=>[e,rank(e,q,raw)]).filter(([,score])=>score<4)
+    .filter(([e])=>!dest || (source===dest && e.lang===dest) ||
+      (e.lang!==dest && (e.pos==="translation"||translationPacks.some(p=>
+        p.lang===e.lang && p.target===dest && Object.hasOwn(p.entries,e.word)))))
+    .sort((a,b)=>a[1]-b[1]||a[0].word.localeCompare(b[0].word)).map(([e])=>e)
+  if(!reset && selected && !matches.includes(selected)){
+    const old=selected
+    selected=matches.find(e=>e.key===old.key)
+    if(!selected && old.pos==="translation"){
+      selected=matches.find(e=>e.lang===old.lang && e.word===old.word)
+    }
+  }
+  if(reset||!selected){
+    selected=matches[0]
+    tab="Meanings"
+    $("aside").scrollLeft=0
+    $("aside").scrollTop=0
+  }
+  render()
+}
+function render(){
+  $("nav").innerHTML=Object.keys(icons).map(name=>`<button data-page="${name}" class="${name===page?"active":""}">${icon(name)}${name}</button>`).join("")
+  $("#layout").classList.toggle("wide",["Packs","Settings"].includes(page))
+  $("form").hidden=["Packs","Grammar","Settings"].includes(page)
+  const aside=$("aside")
+  if(page==="Settings")return showSettings()
+  if(page==="Packs") return showPacks()
+  $("#swap").disabled=language.value===target.value
+  if(page==="Grammar"){
+    const lang=grammarLang
+    aside.innerHTML='<h3>Pocket grammar</h3>'+Object.entries(languages).map(([id,name])=>`<button class="${id===lang?"active":""}" data-lang="${id}">${name}</button>`).join("")
+    article.innerHTML=`<h2>${languages[lang]} grammar</h2>
+      <p class="muted">Choose a level. Review each rule or open the step-by-step explanation.</p>
+      <div class="levels" role="group" aria-label="Grammar level">${levels.map(l=>
+        `<button data-level="${l}" aria-pressed="${level===l}" class="${level===l?"active":""}">${l}</button>`).join("")}</div>
+      ${library[lang][level].map(([title,rule,...ex])=>
+        `<section class="lesson"><h2>${title}</h2><p>${rule}</p>${example(ex)}
+          <details><summary>Step by step</summary><p>${guide[title]}</p></details></section>`).join("")}${externalLessons(lang,level)}`
+    return
+  }
+  aside.innerHTML=`<h3>${page==="Saved"?"Saved":input.value?"Results":"Word list"} · ${matches.length>100?"100+":matches.length}</h3>`+
+    matches.slice(0,100).map((e,i)=>`<button data-index="${i}" class="${selected===e?"active":""}">${escapeText(e.word)}<small>${e.lang.toUpperCase()} · ${escapeText(e.pos)}</small></button>`).join("")+
+    (matches.length>100?"<small>Showing 100. Type to narrow the list.</small>":"")
+  if(!selected){
+    if(!resourcesReady&&page==="Dictionary"){article.innerHTML="<p>Loading offline dictionaries…</p>";return}
+    article.innerHTML=page==="Saved"&&!saved.size?"<h2>No saved words yet</h2><p>Choose Save on a dictionary entry to keep it here.</p>":
+      `<h2>No local matches</h2><p>Try another spelling, select All, or add a dictionary.</p><button data-page="Packs" class="primary">Browse packs</button><p>${online(input.value.trim())}</p>`
+    return
+  }
+  if(page==="Dictionary" && !packs.length && matches.length<20)
+    aside.insertAdjacentHTML("beforeend",'<button class="library-link" data-page="Packs">Add definitions →</button>')
+  const e=selected, isSaved=saved.has(e.key)
+  const formsTab=e.pos==="verb"?"Conjugation":"Forms"
+  const tabs=["Meanings",...(Object.keys(e.forms).length?[formsTab]:[]),"Grammar"]
+  const hits=Object.entries(e.forms).filter(([,words])=>words.some(w=>fold(w)===fold(input.value)))
+  article.innerHTML=`
+    <div class="${e.word==="andar"?"hero":""}">
+      <div class="row"><h3>${languages[e.lang]}</h3>
+      <button id="save" class="save ${isSaved?"active":""}">${icon("Saved")}${isSaved?"Saved":"Save"}</button></div>
+      <h1>${escapeText(e.word)}</h1>
+      <div class="meta"><span class="pill">${escapeText(e.pos)}</span>${e.irregular?'<span class="pill">Irregular</span>':""}<span class="muted">${e.ipa||""}</span></div>
+    </div>
+    ${hits.length&&fold(e.word)!==fold(input.value)?`<p><mark>${escapeText(input.value)}</mark> · ${hits.map(([label,words])=>escapeText(formLabel(e,label,words))).join(" / ")}</p>`:""}
+    <div class="tabs">${tabs.map(name=>`<button class="${name===tab?"active":""}" data-tab="${name}">${name}</button>`).join("")}</div>
+    ${tab==="Meanings"?meanings(e):tab==="Grammar"?notes(e):formTable(e)}
+    ${!packs.length?'<button class="library-link" data-page="Packs">Add definitions and forms →</button>':""}
+    <footer>${e.pos==="translation"?online(e.word):e.pack?attribution(e):"Folio starter · Original content · "+online(e.word)}</footer>`
+}
+function online(word){
+  return word?`<a target="_blank" rel="noopener noreferrer" href="https://en.wiktionary.org/wiki/${encodeURIComponent(word)}">Open Wiktionary ↗</a>`:""
+}
+function attribution(e){
+  return `Adapted from ${online(e.word)} by Wiktionary contributors via <a href="https://kaikki.org/dictionary/">Kaikki</a>. Selected glosses and forms, reformatted under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>`
+}
+function example([phrase,translation]){
+  return `<div class="example">${phrase}<small>${translation||""}</small></div>`
+}
+function notes(e){
+  const key=e.lang+"/"+e.word
+  const wordNotes={
+    "es/andar":["The irregular stem of andar","Use anduv- in the preterite. The endings carry no written accent.","Anduvimos hasta el puerto.","We walked to the port."],
+    "es/ir":["Ir or ser?","Both verbs use fui, fuiste, fue, fuimos, fuisteis and fueron. A destination often signals ir.","Fui a Madrid. Fui profesor.","I went to Madrid. I was a teacher."],
+    "de/gehen":library.de.A2[0],
+    "en/go":["Went or gone?","Went is the simple past. Use gone after have, has or had.","She went home. She has gone home."],
+    "hu/erdő":library.hu.A1[0]
+  }
+  const note=wordNotes[key]
+  const intro=note ? `<section><h2>${note[0]}</h2><p>${note[1]}</p>${example(note.slice(2))}</section>` :
+    "<p>No word-specific note yet. Browse the language guide by level.</p>"
+  return intro+`<button class="library-link" data-page="Grammar" data-guide="${e.lang}">Explore ${languages[e.lang]} grammar →</button>`
+}
+function meanings(e){
+  return translations(e)+e.senses.map((sense,i)=>`<section class="meaning"><span class="number">${i+1}</span><div>${escapeText(sense)}${e.examples?.[i]?example(e.examples[i]):""}</div></section>`).join("")+
+    (e.related?`<div class="meta">Related ${e.related.map(w=>`<button class="pill" data-word="${w}">${w}</button>`).join("")}</div>`:"")
+}
+function formLabel(e,label,words){
+  if(e.pack||words.length!==6)return label
+  const people=e.lang==="es"?["yo","tú","él/ella/usted","nosotros","vosotros","ellos/ustedes"]:["ich","du","er/sie/es","wir","ihr","sie/Sie"]
+  return label+" · "+people.filter((_,i)=>fold(words[i])===fold(input.value)).join(", ")
+}
+function formTable(e){
+  const people=e.lang==="es"?["yo","tú","él / ella / usted","nosotros/as","vosotros/as","ellos / ellas / ustedes"]:["ich","du","er / sie / es","wir","ihr","sie / Sie"]
+  const highlight=w=>fold(w)===fold(input.value)?`<mark>${escapeText(w)}</mark>`:escapeText(w)
+  return Object.entries(e.forms).map(([label,words])=>!e.pack&&words.length===6?
+    `<section><h2>${label}</h2><table>${words.map((w,i)=>`<tr><td>${people[i]}</td><td>${highlight(w)}</td></tr>`).join("")}</table></section>`:
+    `<table><tr><td>${escapeText(label)}</td><td>${words.map(highlight).join(", ")}</td></tr></table>`).join("")
+}
+
+const database=new Promise((resolve,reject)=>{
+  const request=indexedDB.open("folio",1)
+  request.onupgradeneeded=()=>request.result.createObjectStore("packs",{keyPath:"name"})
+  request.onsuccess=()=>resolve(request.result)
+  request.onerror=()=>reject(request.error)
+})
+async function store(action,value){
+  const db=await database
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("packs","readwrite")
+    const request=tx.objectStore("packs")[action](value)
+    tx.oncomplete=()=>resolve(request.result)
+    tx.onabort=()=>reject(tx.error)
+  })
+}
+async function refresh(){
+  const stored=await store("getAll")
+  packs=stored.filter(p=>!p.kind)
+  const updated=stored.filter(p=>p.kind)
+  if(updated.length||additions.length){
+    additions=updated
+    indexResources()
+  }
+  indexEntries()
+  search(false)
+}
+function showPacks(){
+  const extras=packs.filter(p=>!catalog.some(c=>c.name===p.name))
+  article.innerHTML=`<h2>Offline dictionaries</h2>
+    <p>Translation and grammar packs load automatically. Install a definition pack for English explanations and inflected forms.</p>
+    <p role="status">${escapeText(message)}</p>
+    <p><a href="#included" id="included-link">Browse included translation and grammar packs ↓</a></p>
+    <h2>Optional definition packs</h2>
+    <div class="pack-list">${catalog.map((c,i)=>{
+      const index=packs.findIndex(p=>p.name===c.name)
+      return `<section><div class="row"><h2>${languages[c.lang]}</h2>${index>=0?'<span class="pill">Installed</span>':""}</div>
+        <p class="muted">${c.words.toLocaleString()} headwords · ${(c.size/1e6).toFixed(1)} MB</p>
+        <div class="row">${index>=0?`<button data-remove="${index}">Remove</button>`:
+        `<button class="primary" data-install="${i}">Install pack</button>`}
+        <a download href="${c.path}">Download JSON</a></div></section>`
+    }).join("")}</div>
+    <small>Selected entries from English Wiktionary via Kaikki · CC BY-SA 4.0. Coverage is partial.</small>
+    ${extras.map(p=>`<section class="row">${escapeText(p.name)} · ${languages[p.lang]} · ${p.entries.length} entries <button data-definition="${packs.indexOf(p)}">Save JSON</button><button data-remove="${packs.indexOf(p)}">Remove</button></section>`).join("")}
+    ${additions.map((p,i)=>`<section class="row">${escapeText(p.name)} · ${p.kind} <button data-extra="${i}">Remove</button></section>`).join("")}
+    <section><h2>Import a pack</h2><p><a download href="packs/PACKS.md">Format guide</a> · <a download href="packs/folio.schema.json">JSON Schema</a></p>
+    <button class="primary" data-page="Settings">Download or import files</button></section>${resourceList()}`
+}
+
+// WebKitGTK and Qt support local file reads through XMLHttpRequest.
+function readPack(path){
+  return new Promise((resolve,reject)=>{
+    const request=new XMLHttpRequest()
+    request.open("GET",path)
+    request.responseType="blob"
+    request.onload=()=>request.response?.size && (request.status===200 ||
+      (location.protocol==="file:" && request.status===0))?resolve(request.response):reject()
+    request.onerror=reject
+    request.send()
+  })
+}
+async function install(blob,name){
+  try{
+    assertPack(blob.size<=MAX_PACK,"Converted pack exceeds 10 MB. Split the source first.")
+    const p=validatedPack(JSON.parse(await blob.text()))
+    await store("put",{...p,name})
+    message=name+" installed."
+    await refresh()
+  }catch(error){
+    message="Could not install. "+error.message
+    render()
+  }
+}
+document.addEventListener("click",async event=>{
+  if(event.target.id==="included-link"){
+    event.preventDefault()
+    $("#included").scrollIntoView()
+    return
+  }
+  const button=event.target.closest("button")
+  if(!button)return
+  const d=button.dataset
+  if(d.page){
+    if(d.guide) localStorage.grammarLang=grammarLang=d.guide
+    pendingFiles=[]
+    page=d.page
+    window.scrollTo(0,0)
+    input.value=""
+    search(false)
+  }else if(d.index!==undefined){
+    selected=matches[d.index]
+    tab="Meanings"
+    render()
+  }else if(d.translation){
+    page="Dictionary"
+    input.value=button.textContent
+    const reverse=lookupTerms(d.translation,input.value)
+    setPair(d.translation,target.value && reverse.has(d.origin)?d.origin:"")
+    window.scrollTo(0,0)
+  }else if(d.word){
+    input.value=d.word
+    page="Dictionary"
+    search()
+  }else if(d.tab){
+    tab=d.tab
+    render()
+  }else if(d.lang){
+    localStorage.grammarLang=grammarLang=d.lang
+    render()
+  }else if(d.level){
+    localStorage.grammarLevel=level=d.level
+    render()
+  }else if(button.id==="save"){
+    if(!saved.delete(selected.key))saved.add(selected.key)
+    localStorage.folioSaved=JSON.stringify([...saved])
+    search(false)
+  }else if(d.install!==undefined){
+    button.disabled=true
+    button.textContent="Installing…"
+    const pack=catalog[d.install]
+    try{
+      await install(await readPack(pack.path),pack.name)
+    }catch{message="Unable to read this pack. Check the installation or connection.";render()}
+  }else if(d.extra!==undefined){
+    await store("delete",additions[d.extra].name)
+    message="Pack removed."
+    await refresh()
+  }else if(d.remove!==undefined){
+    await store("delete",packs[d.remove].name)
+    message="Pack removed."
+    await refresh()
+  }
+})
+input.oninput=()=>search()
+language.onchange=target.onchange=()=>setPair(language.value,target.value)
+$("form").onsubmit=event=>{event.preventDefault();search();input.blur()}
+indexEntries()
+search()
+loadResources()
+refresh().catch(()=>{message="Local pack storage is unavailable.";render()})
+if(!["folio.invalid","appassets.androidplatform.net"].includes(location.hostname) && location.protocol!=="file:" && "serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js")

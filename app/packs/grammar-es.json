@@ -1,0 +1,63 @@
+{
+  "kind": "grammar",
+  "version": 2,
+  "lang": "es",
+  "source": "Wikibooks contributors",
+  "license": "CC BY-SA 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Definite and indefinite articles",
+      "summary": "El, la, los and las identify particular things. Un and una introduce one item. Unos and unas usually mean some.",
+      "example": "Veo una casa. La casa es azul.",
+      "translation": "I see a house. The house is blue.",
+      "detail": "Choose the noun first. Casa is feminine singular, so introduce it with una. Once the listener knows which house you mean, use la. For several houses, change both the noun and the article: unas casas followed by las casas.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4659744"
+    },
+    {
+      "level": "A1",
+      "title": "Choosing a subject pronoun",
+      "summary": "Use tú for familiar singular address in many regions. Usted takes a third-person singular verb. Ustedes takes a third-person plural verb.",
+      "example": "¿Habla usted español?",
+      "translation": "Do you speak Spanish?",
+      "detail": "Start with hablar. For tú, choose hablas. For usted, choose habla, the same form used with él or ella. This is why including usted can clarify whom you are addressing. In Spain you may also hear the familiar plural vosotros habláis. Regional usage varies.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/3979135"
+    },
+    {
+      "level": "A2",
+      "title": "Spelling changes in the preterite",
+      "summary": "Regular verbs ending in -car, -gar and -zar adjust spelling before the yo ending -é. Use -qué, -gué and -cé respectively.",
+      "example": "Busqué la llave y llegué tarde.",
+      "translation": "I looked for the key and arrived late.",
+      "detail": "Begin with buscar. Remove -ar and add the first-person ending -é. To preserve the sound of c before e, write qu: busqué. The same sound-preserving logic gives pagar → pagué. Compare empezar → empecé. Other persons such as buscaste keep the original spelling.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4661004"
+    },
+    {
+      "level": "A2",
+      "title": "Actions in progress",
+      "summary": "Use estar and the gerund for an action underway. Regular -ar verbs take -ando. Regular -er and -ir verbs take -iendo.",
+      "example": "Estamos leyendo el menú.",
+      "translation": "We’re reading the menu.",
+      "detail": "First choose the form of estar for the subject: nosotros gives estamos. Next make the action form. Hablar gives hablando and comer gives comiendo. Leer changes to leyendo. The gerund stays fixed when the subject changes: Estoy leyendo, estamos leyendo.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4343296"
+    },
+    {
+      "level": "B1",
+      "title": "Compound tenses with haber",
+      "summary": "Conjugate haber to locate an event in time and follow it with an unchanged past participle. Regular endings are -ado and -ido.",
+      "example": "Ya habíamos comido.",
+      "translation": "We had already eaten.",
+      "detail": "Compare Hemos comido with Habíamos comido. Changing the helper moves the reference point from now to an earlier past moment. The participle comido stays the same for every subject. Some frequent verbs have irregular participles, including hacer → hecho and ver → visto.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4343296"
+    },
+    {
+      "level": "B1",
+      "title": "Passive sentences with ser",
+      "summary": "Use ser plus a participle agreeing with the affected noun. Introduce the agent with por when the identity of the actor matters.",
+      "example": "Las cartas fueron escritas por Ana.",
+      "translation": "The letters were written by Ana.",
+      "detail": "Start with Ana escribió las cartas. Move las cartas to the subject position. Choose fueron to keep the past tense and plural number. The participle escrito becomes escritas because cartas is feminine plural. Leave out por Ana if the writer is unknown.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/3294416"
+    }
+  ]
+}

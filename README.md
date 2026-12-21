@@ -1,0 +1,109 @@
+# Folio
+
+An offline pocket dictionary prototype. Search for a word as you encountered it, see its base form and meaning, then check the conjugation or a short grammar note. Definitions are in English. Folio is a working name.
+
+![Hungarian translation lookup in Folio](translations-preview.png)
+
+## Quick start
+
+| Platform | Run a build | Build from source |
+|---|---|---|
+| Windows x64 | Extract Folio-Windows-x64.zip and launch Folio.exe. Keep the folder together. Requires .NET Framework 4.8 and WebView2. | `python package_windows.py` |
+| Android 8+ | Install Folio-debug.apk for testing. Use an up-to-date Android System WebView. | `python3 package_android.py` |
+| Linux | Install folio-linux.deb or launch `./linux.py` with GTK and WebKitGTK installed. | `python3 package_linux.py` |
+
+Builds go to `dist/`. The Git repository contains source and data. There is no public release URL yet. The workflow in [.github/workflows/build.yml](.github/workflows/build.yml) builds test artifacts when run on GitHub Actions.
+
+Choose the sliders icon **Settings** in the header to import a local file or download a community dictionary. Under **Packs** you can install the bundled definition dictionaries without internet access and save individual language files. Saved files can be moved between platforms. Bookmarks and installed imports stay on the current device.
+
+[Developer setup and architecture](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [Format and license guide](app/packs/PACKS.md)
+
+## Language pairs and downloads
+
+Choose **From** and **To** in Dictionary. All 12 directions between Hungarian, English, German and Spanish load automatically. Use **To → All** for every distinct translation of the headword. Use **From → All** to include other languages with the same spelling. Choose the same language twice for definition-only lookup. Use ⇄ to exchange the two selectors.
+
+Try **ház** with Hungarian selected and the target set to All. Tap **Haus** to look it up in German. Each direction has different coverage. Terms are grouped by headword across senses. A reverse lookup may have different results.
+
+[Format guide, converters and upstream sources](app/packs/PACKS.md) · [JSON Schema](app/packs/folio.schema.json)
+
+| From | To Hungarian | To English | To Spanish | To German | Grammar |
+|---|---|---|---|---|---|
+| Hungarian | [Definitions](app/packs/hu.json) | [HU → EN](app/packs/hu-en.json) | [HU → ES](app/packs/hu-es.json) | [HU → DE](app/packs/hu-de.json) | [HU](app/packs/grammar-hu.json) |
+| English | [EN → HU](app/packs/en-hu.json) | [Definitions](app/packs/en.json) | [EN → ES](app/packs/en-es.json) | [EN → DE](app/packs/en-de.json) | [EN](app/packs/grammar-en.json) |
+| Spanish | [ES → HU](app/packs/es-hu.json) | [ES → EN](app/packs/es-en.json) | [Definitions](app/packs/es.json) | [ES → DE](app/packs/es-de.json) | [ES](app/packs/grammar-es.json) |
+| German | [DE → HU](app/packs/de-hu.json) | [DE → EN](app/packs/de-en.json) | [DE → ES](app/packs/de-es.json) | [Definitions](app/packs/de.json) | [DE](app/packs/grammar-de.json) |
+
+The desktop Packs page provides individual downloads. Run `python3 package_packs.py` to recreate the ZIP. Use Settings to select one JSON pack inside the ZIP. Run `python3 tests/check_schema.py` with jsonschema 4.x installed to check all shipped files and documentation examples.
+
+## Offline behavior
+
+Definitions, translations, bookmarks and lessons work offline once installed. Only the optional download catalog, external citations and the first browser preview load need a network connection. The app stores imports in IndexedDB and preferences and bookmarks in localStorage. Each host has its own profile. The system renderer and shared libraries are separate from the application files.
+
+Use the moon or sun in the header to change themes. Folio starts with the system preference and remembers your override.
+
+## Grammar library
+
+Open Grammar directly, select a language and choose A1 through C2. The app remembers both choices. Dictionary entries have a separate Grammar tab for word-specific notes and a link into the full language guide.
+
+The four Wikibooks supplements add 24 lessons for a total of 97. The 73 original topics in [grammar.js](app/grammar.js) and [guide.js](app/guide.js) each begin with a rule and an example. Expand **Step by step** for a beginner explanation. Suggested levels are editorial estimates. A complete curriculum requires language-specific review against [reference level descriptions](https://www.coe.int/en/web/common-european-framework-reference-languages/reference-level-descriptions). Prioritize Spanish. Track coverage of sentence structure, questions, negation, agreement, pronouns, tense, aspect, mood, subordination and register at each relevant level. Keep lessons short with a rule, an example and an English translation where needed.
+
+## Browser preview
+
+From the repository directory, using Python 3.10 or later, run
+
+```sh
+python3 -m http.server 18372 --bind 127.0.0.1 --directory app
+```
+
+On Windows use `py -3` in place of `python3`. Open [the local app](http://127.0.0.1:18372/). The browser preview needs only Python’s standard library.
+
+- Try **anduve**, **ging**, **went** and **erdők**. The first 17 entries are hand-written demonstrations. Only andar has an illustration.
+- Open **Packs** and install the **Spanish dictionary**. Search **hice** or **fui**. Look at both ir and ser for the latter. The 5,000 Spanish records include different senses and parts of speech for some headwords. Imported verbs display the source's grammatical tags.
+- Save a word. Once the service worker activates, reload offline at the same address. Packs live in IndexedDB and bookmarks in localStorage. Browser eviction or clearing site data can remove them.
+- Use the Wiktionary link to open an online entry. Queries stay local until you click that link. No remote lookup API or analytics.
+
+Serve the contents of `app/` over HTTPS for other devices. Open that URL in an install-capable browser and use its install option. A phone's localhost points to the phone itself. This is a progressive web app targeting Windows, Linux and Android. The desktop application above uses the same local assets. Increment the shell version in `app/sw.js` when shipping changes to cached files.
+
+## Optional definition dictionaries
+
+Open Packs and choose Install pack. The desktop app ships with every file, so activation works without a connection. The browser preview fetches the bilingual and grammar data on first load, and optional definition files on first install. Removing a pack clears the indexed copy and retains the original desktop file.
+
+| Language | Headwords | Entries |
+|---|---:|---:|
+| Spanish | 4,199 | 5,000 |
+| English | 2,330 | 5,000 |
+| German | 3,314 | 3,601 |
+| Hungarian | 3,338 | 3,923 |
+
+These are partial dictionaries. Counts distinguish spelling from part of speech. To rebuild with [build_catalog.py](build_catalog.py), install wordfreq==3.1.1 in a build environment, then run `python3 build_catalog.py /path/to/samples`. Use complete JSONL lines from the start of each English-edition Kaikki compressed extract. The files used here were folio-English.jsonl (17,358 lines), folio-Spanish.jsonl (18,730), folio-German.jsonl (16,235) and folio-Hungarian.jsonl (12,812). Later dumps may differ. The script prioritizes common words within those samples using [wordfreq by Robyn Speer](https://github.com/rspeer/wordfreq), merges identical headword and part-of-speech pairs and exports alphabetically without frequency scores.
+
+## Build a small pack
+
+Download a per-language English Wiktionary extract from [Kaikki](https://kaikki.org/dictionary/) as JSONL or JSONL.gz. For example, use the [Spanish compressed extract](https://kaikki.org/dictionary/Spanish/kaikki.org-dictionary-Spanish.jsonl.gz). The language code describes the headwords. Use the English edition for English glosses.
+
+```sh
+python3 build_pack.py kaikki.org-dictionary-Spanish.jsonl.gz personal.json --lang es --words spanish.txt
+python3 -m unittest discover -s tests
+```
+
+Import the resulting file in **Settings**. For English, German or Hungarian use the matching file and en, de or hu. Omit --words for the first 1,000 eligible records or choose --limit up to 5,000. The file cap is 10 MB. The builder reads one record at a time, skips form-only senses and keeps up to 12 glosses. The word list uses whitespace separators and only supports single words. Full datasets can contain homonyms, unexpected tags and sensitive vocabulary. Review packs before publishing.
+
+## Data credits and licensing
+
+The MIT license in LICENSE covers original code, starter content and artwork. Imported dictionaries, grammar adaptations and vendor libraries retain their own licenses. See [third-party notices](THIRD_PARTY.md).
+
+See the [source notices](app/packs/PACKS.md#upstream-sources-and-notices) for WikDict, FreeDict, native-edition Kaikki and Wikibooks data. FreeDict dictionaries retain their GPL licenses and source archives.
+
+Each version 1 dictionary adapts text by [English Wiktionary contributors](https://en.wiktionary.org/) under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Kaikki](https://kaikki.org/dictionary/Spanish/) and [Wiktextract](https://github.com/tatuylonen/wiktextract). Each entry links to its source page with contributor history. The builder selects glosses and groups inflections by grammatical tags. The adapted pack is distributed under the same CC BY-SA 4.0 license. Keep these credits and license links with redistributions. See [Wiktionary copyright information](https://en.wiktionary.org/wiki/Wiktionary:Copyrights).
+
+The older 64-entry spanish.json test fixture used the first 6,042 complete records from the Spanish archive served with a Last-Modified date of 30 October 2026, filtered by spanish.txt. Rebuilding against a newer or complete dump may yield additional records. The builder assumes this source and license. Do not feed unrelated databases into it.
+
+## Contributing
+
+For a lookup issue, include the language, typed form, expected lemma and a link to the source entry. For grammar changes, include a short example and translation. Add a regression test for importer changes. Check narrow screens and offline reloads before changing the interface.
+
+Priorities for a larger release
+
+1. Test one language deeply with native speakers. Distinguish exact spellings from accent-insensitive fallback, disambiguate homographs and group tagged forms by mood, tense and person.
+2. Replace the in-memory scan with a persistent index mapping each spelling to all matching entries. Benchmark startup, disk use and search on Android before expanding to entire dictionaries.
+3. Add sense-specific translations and synonyms with independent source credits. A definition in English is only one part of a bilingual entry.

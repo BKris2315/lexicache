@@ -1,0 +1,46 @@
+import vm from "node:vm"
+import fs from "node:fs"
+import assert from "node:assert/strict"
+import {gzipSync} from "node:zlib"
+const context=vm.createContext({console,Uint8Array,TextDecoder,setTimeout})
+for(const name of ["vendor/fflate","vendor/sax","resources","formats"]){
+  vm.runInContext(fs.readFileSync("app/"+name+".js","utf8"),context)
+}
+vm.runInContext('const levels=["A1","A2","B1","B2","C1","C2"]',context)
+const {unpack,convertPack,validatedPack}=context
+async function read(name,text,lang="en",target="hu"){
+  const [file]=unpack(Buffer.from(text),name)
+  return validatedPack(await convertPack(file,{lang,target}))
+}
+const csv='source,translation\r\n"hello, friend","szia, barátom"\r\ndog,kutya\ndog,eb\n'
+assert.equal((await read("pairs.csv",csv)).entries.dog.join(","),"kutya,eb")
+assert.equal((await read("pairs.csv.gz",gzipSync(csv))).entries["hello, friend"][0],"szia, barátom")
+assert.equal((await read("words.tsv","__proto__\tsafe\n")).entries["__proto__"][0],"safe")
+assert.equal((await read("dict.tei",'<TEI><entry><form><orth>house</orth></form><sense><cit type="trans"><quote>ház</quote></cit></sense></entry></TEI>')).entries.house[0],"ház")
+const tmx='<tmx><body><tu><tuv xml:lang="en-US"><seg>my <b>cat</b></seg></tuv><tuv xml:lang="hu"><seg>macskám</seg></tuv></tu></body></tmx>'
+assert.equal((await read("test.tmx",tmx)).entries["my cat"][0],"macskám")
+const dictionary={lang_code:"en",pos:"noun",word:"house",senses:[{glosses:["home"]}]}
+assert.equal((await read("dict.jsonl",JSON.stringify(dictionary))).entries[0].senses[0],"home")
+const zip=context.fflate.zipSync({"a.tsv":new Uint8Array(Buffer.from("dog\tkutya")),"ignored.exe":new Uint8Array([0])})
+assert.equal((await read("archive.zip",zip)).entries.dog[0],"kutya")
+await assert.rejects(read("broken.csv",'"missing,quote'))
+await assert.rejects(read("bad.xml",'<!DOCTYPE TEI [<!ENTITY x "a">]><TEI/>'))
+await assert.rejects(read("empty.tmx","<tmx/>"))
+await assert.rejects(read("bad.json",'{"version":3}'))
+for(const path of process.argv.slice(2)){
+  const [lang,target]=path.includes("hun-eng")?["hu","en"]:path.includes("spa-eng")?["es","en"]:["en","hu"]
+  const pack=await read(path,fs.readFileSync(path),lang,target)
+  console.log(path,Object.keys(pack.entries).length,Buffer.byteLength(JSON.stringify(pack)))
+}
+console.log("Format checks passed")
+const index=Buffer.alloc(12)
+index.write("dog")
+index.writeUInt32BE(5,8)
+const star=context.fflate.zipSync({
+ "sample.ifo":Buffer.from("StarDict's dict ifo file\nversion=2.4.2\nwordcount=1\nidxfilesize=12\nsametypesequence=m\n"),
+ "sample.idx":index,"sample.dict.dz":gzipSync("kutya")
+})
+assert.equal((await read("star.zip",star)).entries.dog[0],"kutya")
+const members=unpack(fs.readFileSync("dist/folio-packs.zip"),"folio-packs.zip")
+assert.equal(members.length,20)
+console.log("StarDict and Folio ZIP checks passed")

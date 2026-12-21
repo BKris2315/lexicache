@@ -1,0 +1,174 @@
+# Folio pack integration guide
+
+## Getting data into Folio
+
+Choose **Settings → Import a file**. Browse on your device, select a member for ZIP archives, choose source and target languages for tabular and XML files, and press **Install selected file**. Use **Settings → Download from FreeDict** for one-click downloads. Use **Packs** for bundled dictionaries and the installed definition list. Saved imports can be exported as Folio JSON. Android opens its system document picker. Windows and Linux show a save dialog.
+
+### Accepted formats
+
+| File | Interpretation | Required input |
+|---|---|---|
+| .json | Folio v1 definitions or v2 translations and grammar | One object matching the schema below |
+| .csv, .tsv | Bilingual word lists | Headword followed by one or more translations in separate columns |
+| .tei, .xml | FreeDict or WikDict TEI P5 | Headword in entry/form/orth and translations in cit type="trans" / quote |
+| .tmx, .xml | Translation Memory eXchange | tu containing tuv elements with xml:lang or lang and a seg |
+| .jsonl | English-edition Kaikki extract | Select the language of the headwords |
+| .gz | One gzip-compressed input above | Retain the inner filename extension, e.g. words.tsv.gz |
+| .zip | Container of supported files | Select one file at a time. Nested ZIPs are unsupported |
+| StarDict in .zip | Plain-text bilingual dictionary | Matching basename for .ifo, .idx or .idx.gz and .dict or .dict.dz |
+
+Use UTF-8. Input size is capped at 32,000,000 bytes. A ZIP can have up to 128 members, with 32 MB per recognized file and 80 MB total recognized decompressed data. The converted JSON pack must fit 10,000,000 bytes. Split larger data before importing. A JSON pack is limited to 10 MB even inside an archive. Archive members are processed in memory. Executables and unknown member types are ignored. SQLite databases, arbitrary JSON, PDF, DSL, DICT and general-purpose XML are unsupported.
+
+**Tabular data.** Use commas in CSV or tabs in TSV. The optional first row may begin with word, source or term and then translation or target. Quote fields containing separators or line breaks with double quotes. Escape a literal double quote by doubling it. Empty rows are ignored. Repeated headwords merge and duplicate translations are removed. A third column is another translation, so remove unrelated columns such as frequency counts.
+
+```csv
+word,translation
+dog,kutya
+dog,eb
+"hello, friend","szia, barátom"
+```
+
+**TEI and TMX.** Folio reads plain text, normalizes whitespace, and ignores markup. External DTDs are never fetched. Internal DTD subsets are rejected. TEI must already be in the chosen direction. TMX uses two-letter tags, so en-US is treated as en. All matching source and target segments within one unit are paired. Segment alignment does not create definitions. Very long text nodes and deeply nested XML are unsupported.
+
+**StarDict.** Choose the .ifo entry inside the ZIP. Use a matching 32-bit big-endian index and sametypesequence=m. Word count, index size and article bounds are checked. Each article becomes a single translation string. Synonyms in .syn files, binary media, embedded markup and 64-bit offsets are unsupported.
+
+**Provenance.** Supply the actual source, license and HTTPS link when known. A local translation import may use a null URL, a filename as its source and an unspecified license. This grants no redistribution rights. Keep the original file and its notices. The importer normalizes Unicode and repairs legacy Hungarian ô and û spellings. Downloaded FreeDict sources are tied to [a pinned revision](https://github.com/freedict/fd-dictionaries/tree/5bdceeac8d0dba3298c1bebe734f60d54dad30f7). The additional [Spanish–English dictionary](https://raw.githubusercontent.com/freedict/fd-dictionaries/5bdceeac8d0dba3298c1bebe734f60d54dad30f7/spa-eng/spa-eng.tei) is GPL-2.0-or-later. The catalog retains its original source link.
+
+### Common JSON requirements
+
+- Use the exact lowercase language codes `hu` (Hungarian), `en` (English), `es` (Spanish) and `de` (German). The app recognizes these four languages.
+- Use numeric versions, double-quoted keys and JSON arrays. Use standard JSON without comments or trailing commas. The other file types above are converted before storage.
+- Write human-readable text as plain Unicode. Normalize to NFC and preserve accents and capitalization. Folio renders imported text literally. Supply ordinary absolute HTTPS links for attribution, including a slash after the hostname.
+- Importing a file again with the same filename replaces its previous import, including when its kind changes. A different filename adds a separate pack. Validation runs before replacement. Remove translations and grammar in Settings and definitions in Packs. ZIP members use their path inside the archive as the filename. This leaves the original source file alone.
+- Imports use IndexedDB in the current app profile. Each platform and browser has an independent profile. Keep copies of your files. Clearing the profile or browser site data removes user imports.
+- The four optional version 1 dictionaries are installed separately. Version 2 translation and grammar resources shipped with Folio load automatically. Download them from Packs for inspection or reuse. Importing the same shipped file again is unnecessary.
+- The [JSON Schema](folio.schema.json) describes the three formats. File size, unique JSON keys, provenance, source rights and educational correctness require separate checks. Unknown properties are reserved and should be omitted.
+
+## Dictionary selection
+
+**From** restricts the source language. **To** restricts the target. For example, From Hungarian and To German searches the Hungarian-to-German index. The arrow swaps the selectors. Selecting the same language on both sides shows local definitions and forms for that language. Definitions in the bundled version 1 data are written in English.
+
+**From All** searches every source language. **To All** lists all available target languages and distinct translations for the selected spelling. When From is All, matching spellings in additional source languages appear under separate headings. The suggestion list is capped at 100. There is no 100-term cap on the selected word's translations. A missing pair can mean the source lacks that word or spelling. Searches also consider inflected forms from installed definition packs.
+
+Spelling and prefix lookup ignore case and combining marks, with exact spelling preferred. Data joins use the original headword. Translations are grouped by headword across parts of speech and senses. They are alternatives, not guarantees of interchangeability in a sentence. Reverse indexes invert attested pairs. No machine translation or automatic chaining through a third language is performed.
+
+## Version 1 · English Wiktionary definitions and inflections
+
+```json
+{
+  "version": 1,
+  "lang": "es",
+  "source": "English Wiktionary via Kaikki",
+  "license": "CC BY-SA 4.0",
+  "entries": [
+    {
+      "word": "andar",
+      "pos": "verb",
+      "senses": ["to walk"],
+      "forms": {
+        "first-person preterite singular": ["anduve"],
+        "past participle": ["andado"]
+      }
+    }
+  ]
+}
+```
+
+All shown fields are required. The source and license strings are fixed because the app links these entries to English Wiktionary. Use this format only for that source. Each of the 1–5,000 entries has a nonempty headword, a part-of-speech string, one or more definition strings and a forms object. Use `verb` to enable the Conjugation label. Other values such as `noun` and `adj` use Forms. Keys of forms are grammatical labels, each value is an array of spelling strings. Use `{}` when no forms are available. A headword may occur in multiple entries with different parts of speech.
+
+### Convert an English-edition Kaikki extract
+
+Download a per-language JSONL or JSONL.gz file from [Kaikki](https://kaikki.org/dictionary/). Run from the repository root with Python 3.10 or later.
+
+```sh
+python3 build_pack.py kaikki.org-dictionary-Spanish.jsonl.gz my-spanish.json --lang es --limit 1000
+python3 build_pack.py kaikki.org-dictionary-Spanish.jsonl.gz selected.json --lang es --words spanish.txt
+```
+
+Input records need word, lang_code, pos and senses. Each usable sense supplies a glosses array. Form-only senses are skipped. The last gloss of each sense is kept, up to 12 distinct glosses. Optional forms contain form and tags. Identical label–spelling pairs and table metadata are dropped. The word list uses whitespace separators and exact spelling. Reduce the limit if the output exceeds 10 MB. The separate build_catalog.py script selects the shipped frequency-ranked samples.
+
+## Version 2 · Directional translation dictionary
+
+```json
+{
+  "version": 2,
+  "kind": "translations",
+  "lang": "hu",
+  "target": "de",
+  "source": "Example lexicon contributors",
+  "url": "https://example.org/lexicon/",
+  "license": "CC BY-SA 4.0",
+  "entries": {
+    "ház": ["Haus"],
+    "kutya": ["Hund", "Rüde"]
+  }
+}
+```
+
+All fields are required. The two codes must differ. Supply source attribution and license as nonempty strings. Use an HTTPS source URL or null for a private local file. Use one direction per file. The entries object holds 1–200,000 distinct nonblank headword keys, each mapped to a nonempty array of nonblank translated terms. Phrases are allowed on either side. Avoid embedded NUL characters. Never repeat an object key to express multiple translations. JSON parsers can silently keep only the last occurrence.
+
+Folio combines the lists from matching active dictionaries and removes identical target strings. Multiple imported packs can contribute to one pair. Reversing the selectors uses a separately supplied reverse dictionary. If distributing a reverse index, identify it in source and verify the resulting readings. Language codes are not inferred from filenames.
+
+### Recreate the bundled bilingual resources
+
+The repository includes build_translations.py, a standard-library converter for these specific archives. It derives language and attribution from the documented filenames. Do not assign those names to unrelated files. The converter reads TEI P5 entries from form/orth and sense descendants with cit type="trans" and quote. It merges duplicate entries, normalizes whitespace and Unicode, repairs older Hungarian ô and û spellings, and omits pronunciations, examples, sense boundaries and part-of-speech tags.
+
+1. Download the six WikDict TEI files in the source list below. Keep names such as eng-deu.tei. Use the recommended edition for spa-eng and the no-infl edition for the other five.
+2. Extract eng-hun/eng-hun.tei and hun-eng/hun-eng.tei from the two included FreeDict archives. Keep the TEI filenames.
+3. Save the German and Spanish raw Kaikki extracts as de.gz and es.gz. These are native-edition extracts, distinct from the version 1 inputs. The converter reads translations with lang_code hu on German or Spanish records, then builds a direct index and a reverse index.
+4. Run the following in a working copy. Outputs replace the corresponding generated files in app/packs. Review the counts and file sizes after an upstream update. Split oversized user dictionaries by headword before importing.
+
+```sh
+python3 build_translations.py data/eng-deu.tei data/deu-eng.tei data/spa-eng.tei data/eng-spa.tei data/spa-deu.tei data/deu-spa.tei
+python3 build_translations.py data/eng-hun.tei data/hun-eng.tei data/de.gz data/es.gz
+python3 -m unittest discover -s tests
+```
+
+## Version 2 · Grammar
+
+```json
+{
+  "version": 2,
+  "kind": "grammar",
+  "lang": "en",
+  "source": "Example grammar contributors",
+  "license": "CC BY-SA 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Short answers",
+      "summary": "Repeat the auxiliary in a short answer.",
+      "example": "Can you swim? Yes, I can.",
+      "translation": "",
+      "detail": "Find the helper in the question. Here it is can. Change you to I and keep can. The answer can omit swim because the listener already knows the activity.",
+      "url": "https://example.org/grammar/answers"
+    }
+  ]
+}
+```
+
+All shown fields are required. Use 1–1,000 lessons per file. Each lesson needs a level from A1, A2, B1, B2, C1 and C2, a title, a compact summary, an example, a translation string, a detailed explanation and an HTTPS citation. The translation string can be empty, for example for English. Other strings must be nonblank. Put the rule and core exception in the summary. Use detail for a worked explanation suitable for a first encounter. Cite a stable revision where possible.
+
+Lessons appear in Grammar under their language and level, after the original guide. The title, summary and example are immediately visible. Detail is shown under Step by step. Multiple files can add lessons to a level. Repeated titles are not used to overwrite built-in content. Level assignments are editorial suggestions.
+
+## Downloadable Folio files
+
+Paths here are relative to the app/packs directory. The in-app download buttons work without a public hosting service in the desktop app.
+
+| Source | English | German | Hungarian | Spanish |
+|---|---|---|---|---|
+| English | [Definitions](en.json) | [EN → DE](en-de.json) | [EN → HU](en-hu.json) | [EN → ES](en-es.json) |
+| German | [DE → EN](de-en.json) | [Definitions](de.json) | [DE → HU](de-hu.json) | [DE → ES](de-es.json) |
+| Hungarian | [HU → EN](hu-en.json) | [HU → DE](hu-de.json) | [Definitions](hu.json) | [HU → ES](hu-es.json) |
+| Spanish | [ES → EN](es-en.json) | [ES → DE](es-de.json) | [ES → HU](es-hu.json) | [Definitions](es.json) |
+
+Grammar supplements are available in [English](grammar-en.json), [German](grammar-de.json), [Hungarian](grammar-hu.json) and [Spanish](grammar-es.json).
+
+## Upstream sources and notices
+
+Each resource keeps its own license. Folio's code license covers the application code. Preserve source, change and licensing notices with redistributed data.
+
+- **WikDict** by Karl Bartel, based on Wiktionary contributors through DBnary. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Reformatted TEI and deduplicated spellings. Download [EN → DE](https://download.wikdict.com/dictionaries/tei/no-infl/eng-deu.tei), [DE → EN](https://download.wikdict.com/dictionaries/tei/no-infl/deu-eng.tei), [EN → ES](https://download.wikdict.com/dictionaries/tei/no-infl/eng-spa.tei), [ES → EN](https://download.wikdict.com/dictionaries/tei/recommended/spa-eng.tei), [DE → ES](https://download.wikdict.com/dictionaries/tei/no-infl/deu-spa.tei) and [ES → DE](https://download.wikdict.com/dictionaries/tei/no-infl/spa-deu.tei).
+- **Wiktionary contributors via Kaikki and Wiktextract**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Extracted Hungarian translations and inverted both lists. Download [Spanish](https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz) or [German](https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz) source data. Source histories are available on the corresponding language editions of Wiktionary.
+- **FreeDict**. Copyright 1999 Vony Attila and Bui Pol, 2000–2017 FreeDict Project. See the included change logs for individual contributors. [English–Hungarian 0.2.1](https://download.freedict.org/dictionaries/eng-hun/0.2.1/freedict-eng-hun-0.2.1.src.tar.xz) is GPL-2.0-or-later. [Hungarian–English 0.4.1](https://download.freedict.org/dictionaries/hun-eng/0.4.1/freedict-hun-eng-0.4.1.src.tar.xz) is GPL-2.0-only. Converted for Folio on 2026-12-21 as described above. Provided without warranty. The package includes the [license](../sources/GPL-2.txt), [English source archive](../sources/eng-hun.tar.xz), [Hungarian source archive](../sources/hun-eng.tar.xz) and [conversion script](../sources/build_translations.py). Keep the corresponding sources and notices with these dictionaries.
+- **Wikibooks contributors**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Selected chapters from [English Grammar](https://en.wikibooks.org/wiki/English_Grammar), [German Grammar](https://en.wikibooks.org/wiki/German/Grammar), [Hungarian](https://en.wikibooks.org/wiki/Hungarian) and [Spanish](https://en.wikibooks.org/wiki/Spanish/Contents) were condensed, reorganized and supplemented with new examples. Each lesson links to its source revision and contributor history.
