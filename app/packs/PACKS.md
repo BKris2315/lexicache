@@ -15,9 +15,17 @@ Choose **Settings → Import a file**. Browse on your device, select a member fo
 | .jsonl | English-edition Kaikki extract | Select the language of the headwords |
 | .gz | One gzip-compressed input above | Retain the inner filename extension, e.g. words.tsv.gz |
 | .zip | Container of supported files | Select one file at a time. Nested ZIPs are unsupported |
-| StarDict in .zip | Plain-text bilingual dictionary | Matching basename for .ifo, .idx or .idx.gz and .dict or .dict.dz |
+| .tar, .tar.xz, .tar.gz | Container of supported files, as FreeDict publishes them (.src, .dictd and .stardict downloads) | Select one file at a time |
+| StarDict in an archive | Plain-text or HTML bilingual dictionary | Matching basename for .ifo, .idx or .idx.gz and .dict or .dict.dz |
+| dictd in an archive | Bilingual dictd dictionary | Matching basename for .index and .dict or .dict.dz |
 
-Use UTF-8. Input size is capped at 32,000,000 bytes. A ZIP can have up to 128 members, with 32 MB per recognized file and 80 MB total recognized decompressed data. The converted JSON pack must fit 10,000,000 bytes. Split larger data before importing. A JSON pack is limited to 10 MB even inside an archive. Archive members are processed in memory. Executables and unknown member types are ignored. SQLite databases, arbitrary JSON, PDF, DSL, DICT and general-purpose XML are unsupported.
+Use UTF-8. Input size is capped at 32,000,000 bytes, and tar archives at 160,000,000 bytes unpacked. A ZIP can have up to 128 members, with 32 MB per recognized file and 80 MB total recognized decompressed data. The converted JSON pack must fit 10,000,000 bytes. Split larger data before importing. A JSON pack is limited to 10 MB even inside an archive. Archive members are processed in memory. Executables and unknown member types are ignored. Anki packages are imported under Cards. Arbitrary SQLite databases and JSON, PDF, DSL, Aard 2 .slob files and general-purpose XML are unsupported. HTML StarDict and dictd entries are split into terms: the headword line and pronunciation are dropped, and numbered or comma-separated senses become separate translations.
+
+### Downloading from free sources
+
+**Settings → FreeDict dictionaries** lists all of FreeDict's roughly 350 dictionaries from its published catalog. Choose **Install** to download the TEI source archive from freedict.org, unpack it and install it; the license is read from the dictionary's header. Languages without built-in data are added to the menus. The browser version can only reach FreeDict's own dictionaries through its GitHub mirror; the WikDict-based pairs need the desktop or Android app, or a manual download.
+
+**Packs → Get more from free sources** links to download pages for dictionaries, thesauri, grammar and Anki decks, with direct installs for the AnkiLangs and Tatoeba decks. The desktop and Android apps download on the page's behalf from a fixed list of hosts: freedict.org, download.freedict.org, raw.githubusercontent.com, github.com and its release servers, download.wikdict.com and kaikki.org.
 
 **Tabular data.** Use commas in CSV or tabs in TSV. The optional first row may begin with word, source or term and then translation or target. Quote fields containing separators or line breaks with double quotes. Escape a literal double quote by doubling it. Empty rows are ignored. Repeated headwords merge and duplicate translations are removed. A third column is another translation, so remove unrelated columns such as frequency counts.
 
@@ -199,7 +207,7 @@ The entries object maps 1–500 topic names to lists of 1–5,000 headwords, mos
 
 Each deck has a study mode. **Mixed**, the default, asks new words as multiple choice and words you have seen twice as typing. **Choose** always offers four answers taken from the deck. **Type** asks you to type the answer: case, accents, punctuation and a leading article (the, der, el, a, az…) are ignored, and about one slip per eight letters counts as nearly right. **Flip** shows the answer for you to grade yourself, as Anki does by default. Choose and Type suggest a grade, Good when right, Hard when nearly right and Again when wrong, and you can pick another one before moving on.
 
-Study grades are Again, Hard, Good and Easy. The schedule follows SM-2: a card you know comes back after 1, 3, then roughly 2.5 times as many days; a missed card returns within the session. Each deck introduces up to 20 new cards a day. Decks and progress are stored on the device in localStorage and are not part of pack exports.
+Study grades are Again, Hard, Good and Easy. The schedule follows SM-2: a card you know comes back after 1, 3, then roughly 2.5 times as many days; a missed card returns within the session. Each deck introduces 20 new cards a day unless you change **New cards per day** on the deck page; 0 pauses new cards. **Repeat missed cards** decides whether a card graded Again comes back in the same session. **Practice all** goes through every card in random order at any time without changing when cards are due. Decks and progress are stored on the device in localStorage and are not part of pack exports.
 
 **Import cards** opens Anki packages (.apkg and .colpkg) directly, including the compressed format of Anki 2.1.50 and later. LexiCache reads the note text only: pictures, audio and Anki's own scheduling are left out, and the cards start as new. After choosing the file, pick the fields for the front, the back and an optional extra line such as an example sentence. The fields are guessed from their names and the studied language from the deck name. Repeated words are merged into one card.
 

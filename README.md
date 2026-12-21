@@ -28,6 +28,8 @@ Try **ház** with Hungarian selected and the target set to All. Tap **Haus** to 
 
 Below the definitions, **Synonyms and antonyms** lists similar and opposite words for each sense, from Wiktionary.
 
+**More dictionaries:** Settings lists all of FreeDict's roughly 350 dictionaries for one-tap install, and imports FreeDict's .tar.xz downloads (TEI, dictd and StarDict) as they come. **Packs → Get more from free sources** links to dictionary, thesaurus, grammar and Anki deck downloads.
+
 **Cards** turns words into flashcards. Build a deck from one of about 28 topics, at random, from your saved words, or add words one by one with **+ Card** on any entry. Study a few minutes a day: cards you know come back less often. Decks import and export as CSV or TSV, which also works with Anki. See the [card guide](app/packs/PACKS.md#word-cards). Tap one to look it up. The [source register](docs/SOURCES.md#thesaurus) explains how the thesaurus files are built.
 
 [Format guide, converters and upstream sources](app/packs/PACKS.md) · [JSON Schema](app/packs/lexicache.schema.json)

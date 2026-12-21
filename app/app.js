@@ -166,6 +166,24 @@ function render(){
     ${!packs.length?'<button class="library-link" data-page="Packs">Add definitions and forms →</button>':""}
     <footer>${e.pos==="translation"?online(e.word):e.pack?attribution(e):"LexiCache starter · Original content · "+online(e.word)}</footer>`
 }
+// Fade the strip's edges on phones only where more items are hidden.
+function updateStripFade(){
+  const strip=$("aside")
+  const more=strip.scrollWidth-strip.clientWidth
+  strip.style.setProperty("--fade-l",strip.scrollLeft>2?"28px":"0px")
+  strip.style.setProperty("--fade-r",more>2&&strip.scrollLeft<more-2?"28px":"0px")
+}
+$("aside").addEventListener("scroll",updateStripFade,{passive:true})
+addEventListener("resize",updateStripFade)
+new MutationObserver(()=>requestAnimationFrame(()=>{
+  // Keep the chosen item visible after the strip is redrawn, without moving the page.
+  const strip=$("aside"), active=strip.querySelector("button.active")
+  if(active&&strip.scrollWidth>strip.clientWidth){
+    const left=active.offsetLeft-strip.offsetLeft, right=left+active.offsetWidth
+    if(left<strip.scrollLeft||right>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=Math.max(0,left-24)
+  }
+  updateStripFade()
+})).observe($("aside"),{childList:true})
 function online(word){
   return word?`<a target="_blank" rel="noopener noreferrer" href="https://en.wiktionary.org/wiki/${encodeURIComponent(word)}">Open Wiktionary ↗</a>`:""
 }
@@ -194,13 +212,15 @@ function meanings(e){
     (e.related?`<div class="meta">Related ${e.related.map(w=>`<button class="pill" data-word="${w}">${w}</button>`).join("")}</div>`:"")
 }
 function formLabel(e,label,words){
-  if(e.pack||words.length!==6)return label
+  if(e.pack)return describeForm(e,label)
+  if(words.length!==6)return label
   const people=e.lang==="es"?["yo","tú","él/ella/usted","nosotros","vosotros","ellos/ustedes"]:["ich","du","er/sie/es","wir","ihr","sie/Sie"]
   return label+" · "+people.filter((_,i)=>fold(words[i])===fold(input.value)).join(", ")
 }
 function formTable(e){
   const people=e.lang==="es"?["yo","tú","él / ella / usted","nosotros/as","vosotros/as","ellos / ellas / ustedes"]:["ich","du","er / sie / es","wir","ihr","sie / Sie"]
   const highlight=w=>fold(w)===fold(input.value)?`<mark>${escapeText(w)}</mark>`:escapeText(w)
+  if(e.pack)return inflectionTables(e,highlight)
   return Object.entries(e.forms).map(([label,words])=>!e.pack&&words.length===6?
     `<section><h2>${label}</h2><table>${words.map((w,i)=>`<tr><td>${people[i]}</td><td>${highlight(w)}</td></tr>`).join("")}</table></section>`:
     `<table><tr><td>${escapeText(label)}</td><td>${words.map(highlight).join(", ")}</td></tr></table>`).join("")
@@ -236,7 +256,7 @@ function showPacks(){
   article.innerHTML=`<h2>Offline dictionaries</h2>
     <p>Translation and grammar packs load automatically. Install a definition pack for English explanations and inflected forms.</p>
     <p role="status">${escapeText(message)}</p>
-    <p><a href="#included" id="included-link">Browse included translation and grammar packs ↓</a></p>
+    <p><a href="#included" id="included-link">Browse included translation and grammar packs ↓</a> · <a href="#sources" id="sources-link">Get more from free sources ↓</a></p>
     <h2>Optional definition packs</h2>
     <div class="pack-list">${catalog.map((c,i)=>{
       const index=packs.findIndex(p=>p.name===c.name)
@@ -250,7 +270,7 @@ function showPacks(){
     ${extras.map(p=>`<section class="row">${escapeText(p.name)} · ${languages[p.lang]} · ${p.entries.length} entries <button data-definition="${packs.indexOf(p)}">Save JSON</button><button data-remove="${packs.indexOf(p)}">Remove</button></section>`).join("")}
     ${additions.map((p,i)=>`<section class="row">${escapeText(p.name)} · ${p.kind} <button data-extra="${i}">Remove</button></section>`).join("")}
     <section><h2>Import a pack</h2><p><a download href="packs/PACKS.md">Format guide</a> · <a download href="packs/lexicache.schema.json">JSON Schema</a></p>
-    <button class="primary" data-page="Settings">Download or import files</button></section>${resourceList()}`
+    <button class="primary" data-page="Settings">Download or import files</button></section>${resourceList()}${sourcesPanel()}`
 }
 
 // WebKitGTK and Qt support local file reads through XMLHttpRequest.
@@ -278,9 +298,9 @@ async function install(blob,name){
   }
 }
 document.addEventListener("click",async event=>{
-  if(event.target.id==="included-link"){
+  if(event.target.id==="included-link"||event.target.id==="sources-link"){
     event.preventDefault()
-    $("#included").scrollIntoView()
+    $(event.target.id==="included-link"?"#included":"#sources").scrollIntoView()
     return
   }
   const button=event.target.closest("button")

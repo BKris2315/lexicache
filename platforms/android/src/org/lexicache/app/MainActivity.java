@@ -13,6 +13,13 @@ import android.webkit.*;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -22,6 +29,10 @@ public final class MainActivity extends Activity {
     private static final int OPEN = 1, SAVE = 2;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private static final int LIGHT = 0xFFFFFEFA;
+    // Free sources the page may download from through remote?url=… (see formats.js).
+    private static final Set<String> REMOTE_HOSTS = new HashSet<>(Arrays.asList(
+        "freedict.org", "download.freedict.org", "raw.githubusercontent.com", "github.com",
+        "objects.githubusercontent.com", "release-assets.githubusercontent.com", "download.wikdict.com", "kaikki.org"));
     private WebView view;
     private FrameLayout root;
     private ValueCallback<Uri[]> chooser;
@@ -63,6 +74,7 @@ public final class MainActivity extends Activity {
                 String url = request.getUrl().toString();
                 if (url.startsWith("https://raw.githubusercontent.com/freedict/fd-dictionaries/") && !request.isForMainFrame())
                     return null;
+                if (url.startsWith(ROOT + "remote?url=")) return remote(request.getUrl().getQueryParameter("url"));
                 if (url.startsWith(ROOT)) {
                     String path = url.substring(ROOT.length());
                     if (path.matches("[A-Za-z0-9_./-]+") && !path.contains("..")) {
@@ -102,6 +114,31 @@ public final class MainActivity extends Activity {
         });
         view.addJavascriptInterface(new Exporter(), "LexiCacheAndroid");
         view.loadUrl(ROOT+"index.html");
+    }
+
+    /** Downloads a file for the page. Runs on WebView's background thread. */
+    private static WebResourceResponse remote(String target) {
+        try {
+            URL address = new URL(target);
+            if (!"https".equals(address.getProtocol()) || !REMOTE_HOSTS.contains(address.getHost())) return failure(403);
+            HttpURLConnection connection = (HttpURLConnection) address.openConnection();
+            connection.setInstanceFollowRedirects(true);
+            connection.setConnectTimeout(20000);
+            connection.setReadTimeout(120000);
+            int status = connection.getResponseCode();
+            if (status != 200) { connection.disconnect(); return failure(status >= 400 && status < 600 ? status : 502); }
+            Map<String, String> headers = new HashMap<>();
+            headers.put("Access-Control-Allow-Origin", "*");
+            if (connection.getContentLength() > 0) headers.put("Content-Length", String.valueOf(connection.getContentLength()));
+            return new WebResourceResponse("application/octet-stream", null, 200, "OK", headers, connection.getInputStream());
+        } catch (IOException | IllegalArgumentException e) {
+            return failure(502);
+        }
+    }
+
+    private static WebResourceResponse failure(int status) {
+        return new WebResourceResponse("text/plain", "utf-8", status, "Download failed", new HashMap<>(),
+                                       new ByteArrayInputStream(new byte[0]));
     }
 
     private static String mime(String path) {

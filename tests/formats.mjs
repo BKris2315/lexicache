@@ -2,12 +2,33 @@ import vm from "node:vm"
 import fs from "node:fs"
 import assert from "node:assert/strict"
 import {gzipSync} from "node:zlib"
-const context=vm.createContext({console,Uint8Array,TextDecoder,setTimeout})
-for(const name of ["vendor/fflate","vendor/sax","resources","formats"]){
+const context=vm.createContext({console,Uint8Array,TextDecoder,setTimeout,Blob,ReadableStream,TransformStream,WritableStream,Response,WebAssembly,DataView,ArrayBuffer,atob,Promise})
+context.self=context
+for(const name of ["vendor/fflate","vendor/sax","vendor/xz-decompress","resources","formats"]){
   vm.runInContext(fs.readFileSync("app/"+name+".js","utf8"),context)
 }
 vm.runInContext('const levels=["A1","A2","B1","B2","C1","C2"]',context)
+vm.runInContext('const fold=t=>t.toLowerCase().normalize("NFD").replace(/\\p{M}/gu,"").trim()',context)
 const {unpack,convertPack,validatedPack}=context
+
+// FreeDict layouts as they come from download.freedict.org: TEI, dictd and HTML StarDict in .tar.xz.
+const archiveFile=async(name,lang,target)=>{
+  const files=await context.unpackArchive(new Uint8Array(fs.readFileSync("tests/fixtures/"+name)),name)
+  assert.equal(files.length,1,name+" members")
+  return validatedPack(await convertPack(files[0],{lang,target}))
+}
+const tei=await archiveFile("mini-src.tar.xz","fi","fr")
+assert.deepEqual([...tei.entries.koira],["chien"])
+const dictdPack=await archiveFile("mini-dictd.tar.xz","af","en")
+assert.deepEqual([...dictdPack.entries.afstel],["fail","neglect","omit"])
+assert.deepEqual([...dictdPack.entries.bedrog],["swindle","fraud","deceit"])
+assert.ok(!dictdPack.entries["00databaseshort"])
+const starPack=await archiveFile("mini-stardict.tar.xz","en","hu")
+assert.deepEqual([...starPack.entries.dog],["kutya","eb"])
+const teiText=new TextDecoder().decode((await context.unpackArchive(new Uint8Array(fs.readFileSync("tests/fixtures/mini-src.tar.xz")),"x.tar.xz"))[0].bytes)
+assert.equal(context.teiLicense(teiText),"GNU General Public License ver. 2.0 and any later version")
+assert.deepEqual([...context.entryTerms("<div><ol><li><div>1. house</div></li><li><div>home; dwelling</div></li></ol></div>","casa")],["house","home","dwelling"])
+console.log("FreeDict archive checks passed")
 async function read(name,text,lang="en",target="hu"){
   const [file]=unpack(Buffer.from(text),name)
   return validatedPack(await convertPack(file,{lang,target}))

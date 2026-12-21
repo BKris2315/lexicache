@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.foliodict.app"
-    android:versionCode="6" android:versionName="0.2.0">
+    android:versionCode="7" android:versionName="0.3.0">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <application android:label="LexiCache" android:icon="@drawable/lexicache" android:allowBackup="false"

@@ -66,6 +66,9 @@ def create_window():
     context = WebKit2.WebContext.new_with_website_data_manager(manager)
     view = WebKit2.WebView.new_with_context(context)
     view.get_settings().set_allow_file_access_from_file_urls(True)
+    # Downloads from free sources (formats.js fetchRemote). Only local app pages run here;
+    # navigation to other sites opens the system browser instead.
+    view.get_settings().set_allow_universal_access_from_file_urls(True)
     view.connect("decide-policy", navigate)
     view.get_context().connect("download-started",
                                lambda _, d: d.connect("decide-destination", destination, window))

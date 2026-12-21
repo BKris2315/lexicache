@@ -1,7 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -9,6 +13,39 @@ using Microsoft.Web.WebView2.WinForms;
 internal sealed class LexiCache : Form
 {
     private const string Home = "https://folio.invalid/index.html";
+    // The page asks this private host to download from free sources (see formats.js).
+    private const string RemoteHost = "https://lexicache-remote.invalid/";
+    private static readonly HashSet<string> RemoteHosts = new HashSet<string> {
+        "freedict.org", "download.freedict.org", "raw.githubusercontent.com", "github.com",
+        "objects.githubusercontent.com", "release-assets.githubusercontent.com", "download.wikdict.com", "kaikki.org"
+    };
+    private static readonly HttpClient Http = CreateClient();
+
+    private static HttpClient CreateClient()
+    {
+        ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+        return new HttpClient { Timeout = TimeSpan.FromMinutes(15) };
+    }
+
+    private static async Task<CoreWebView2WebResourceResponse> Remote(CoreWebView2Environment env, string address)
+    {
+        const string cors = "Access-Control-Allow-Origin: *";
+        var query = new Uri(address).Query;
+        var target = query.StartsWith("?url=") ? Uri.UnescapeDataString(query.Substring(5)) : "";
+        Uri url;
+        if (!Uri.TryCreate(target, UriKind.Absolute, out url) || url.Scheme != "https" || !RemoteHosts.Contains(url.Host))
+            return env.CreateWebResourceResponse(null, 403, "Forbidden", cors);
+        try
+        {
+            var bytes = await Http.GetByteArrayAsync(url);
+            return env.CreateWebResourceResponse(new MemoryStream(bytes), 200, "OK",
+                cors + "\nContent-Type: application/octet-stream");
+        }
+        catch (Exception)
+        {
+            return env.CreateWebResourceResponse(null, 502, "Bad Gateway", cors);
+        }
+    }
     private readonly WebView2 browser = new WebView2 { Dock = DockStyle.Fill };
 
     [STAThread]
@@ -48,6 +85,12 @@ internal sealed class LexiCache : Form
                 Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "app"),
                 CoreWebView2HostResourceAccessKind.Deny);
             core.Settings.AreHostObjectsAllowed = false;
+            core.AddWebResourceRequestedFilter(RemoteHost + "*", CoreWebView2WebResourceContext.All);
+            core.WebResourceRequested += async (_, e) => {
+                var deferral = e.GetDeferral();
+                try { e.Response = await Remote(env, e.Request.Uri); }
+                finally { deferral.Complete(); }
+            };
             core.NavigationStarting += (_, e) => {
                 if (e.Uri == Home) return;
                 e.Cancel = true;

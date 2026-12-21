@@ -2,6 +2,9 @@
 // Word cards: decks built by hand, at random, by topic or from saved words, studied with
 // spaced repetition. Decks and progress stay in localStorage on this device.
 const DECKS_KEY="lexicacheDecks", NEW_PER_DAY=20, DAY=86400000
+// Per-deck settings, with defaults for decks made by earlier versions.
+const newPerDay=deck=>Number.isFinite(deck.newPerDay)?deck.newPerDay:NEW_PER_DAY
+const repeatsMissed=deck=>deck.repeatMissed!==false
 let decks=loadDecks(), cardView={mode:"home"}, cardMessage=""
 
 function loadDecks(){
@@ -120,7 +123,7 @@ function deckStats(deck){
   const now=Date.now(), unseen=deck.cards.filter(c=>!c.reps&&!c.lapses)
   const fresh=deck.newDay===today()?deck.newCount||0:0
   return {total:deck.cards.length,due:deck.cards.filter(c=>(c.reps||c.lapses)&&c.due<=now).length,
-    fresh:Math.min(unseen.length,Math.max(0,NEW_PER_DAY-fresh)),learned:deck.cards.filter(c=>c.ivl>=21).length}
+    fresh:Math.min(unseen.length,Math.max(0,newPerDay(deck)-fresh)),learned:deck.cards.filter(c=>c.ivl>=21).length}
 }
 function studyQueue(deck){
   const now=Date.now(), s=deckStats(deck)
@@ -182,12 +185,15 @@ function deckView(deck){
     <div class="deck-stats"><span><strong>${s.due}</strong> due</span><span><strong>${s.fresh}</strong> new today</span>
       <span><strong>${s.learned}</strong> learned</span><span><strong>${s.total}</strong> cards</span></div>
     <div class="row deck-actions"><button class="primary" data-deck-action="study" ${s.due+s.fresh?"":"disabled"}>Study ${s.due+s.fresh||""}</button>
+      <button data-deck-action="practice" ${deck.cards.length?"":"disabled"} title="Go through all cards without changing when they are due">Practice all</button>
       <button data-deck-action="reverse" aria-pressed="${!!deck.reverse}">${deck.reverse?"Answer → word":"Word → answer"}</button>
       <button data-deck-action="export">Export for Anki</button></div>
     <div class="row deck-modes" role="group" aria-label="Study mode"><small class="muted">Study by</small>${Object.entries(MODES).map(([id,label])=>
       `<button data-deck-action="mode" data-study="${id}" aria-pressed="${(deck.mode||"mixed")===id}">${label}</button>`).join("")}</div>
     <small class="muted">${{mixed:"New words as multiple choice, known words typed.",choose:"Pick the answer from four.",type:"Type the answer. Accents and articles are forgiven.",flip:"Reveal the answer and grade yourself, as in Anki."}[deck.mode||"mixed"]}</small>
-    ${s.due+s.fresh?"":"<p class=\"muted\">Nothing to study right now. Come back later or add words.</p>"}
+    <div class="row deck-settings"><label>New cards per day<input id="deck-new" type="number" min="0" max="9999" value="${newPerDay(deck)}"></label>
+      <label class="switch"><input id="deck-repeat" type="checkbox" ${repeatsMissed(deck)?"checked":""}> Repeat missed cards in the session</label></div>
+    ${s.due+s.fresh?"":"<p class=\"muted\">Nothing due right now. Practice all cards, raise the new cards per day, or come back later.</p>"}
     <form class="add-card" onsubmit="return false"><input id="card-word" placeholder="Add a word in ${languages[deck.lang]}" lang="${deck.lang}">
       <button data-deck-action="add">Add</button></form>
     <table class="card-list">${rows}</table>${deck.cards.length>300?`<p class="muted">Showing 300 of ${deck.cards.length.toLocaleString()} cards.</p>`:""}`
@@ -246,8 +252,9 @@ function studyView(deck){
   const queue=cardView.queue||[]
   const card=deck.cards.find(c=>c.word===queue[0])
   if(!card){
-    article.innerHTML=`<h2>Done for now</h2><p>${cardView.reviewed||0} cards reviewed in ${escapeText(deck.name)}.</p>
-      <button class="primary" data-deck="${deck.id}">Back to deck</button>`
+    article.innerHTML=`<h2>${cardView.practice?"Practice finished":"Done for now"}</h2><p>${cardView.reviewed||0} cards ${cardView.practice?"practised":"reviewed"} in ${escapeText(deck.name)}.</p>
+      <div class="row deck-actions"><button class="primary" data-deck="${deck.id}">Back to deck</button>
+      <button data-deck-action="practice">Practice all again</button></div>`
     return
   }
   if(cardView.cardWord!==card.word){
@@ -272,11 +279,11 @@ function studyView(deck){
       lang="${deck.reverse?deck.lang:deck.target}" placeholder="${deck.reverse?languages[deck.lang]:languages[deck.target]||"Answer"}…">
       <button class="primary" data-deck-action="check">Check</button></form>`
   const suggested=v.result??2
-  article.innerHTML=`<div class="row"><h3>${escapeText(deck.name)}</h3><small>${queue.length} left · ${hint}</small></div>
+  article.innerHTML=`<div class="row"><h3>${escapeText(deck.name)}${v.practice?" · practice":""}</h3><small>${queue.length} left · ${hint}</small></div>
     <section class="study-card">${cardFront(deck,card)}
       ${revealed?`<hr>${deck.reverse?`<p class="card-answer" lang="${deck.lang}">${escapeText(card.word)}</p>`:cardBack(deck,card)}`:""}</section>
     ${ask}
-    ${revealed?`<div class="grades">${labels.map((l,g)=>`<button data-grade="${g}" class="${g===suggested?"primary":""}">${l}<small>${intervalLabel(schedule(card,g))}</small></button>`).join("")}</div>
+    ${revealed?`<div class="grades">${labels.map((l,g)=>`<button data-grade="${g}" class="${g===suggested?"primary":""}">${l}<small>${v.practice?"&nbsp;":intervalLabel(schedule(card,g))}</small></button>`).join("")}</div>
       <small class="muted">${v.ask==="flip"?"How well did you know it?":"Suggested grade highlighted · Enter accepts it"}</small>`
       :v.ask==="flip"?'<div class="grades"><button class="primary" data-deck-action="show">Show answer</button></div>':""}
     <button class="library-link" data-deck="${deck.id}">End session</button>`
@@ -301,13 +308,16 @@ function grade(deck,g){
   const word=cardView.queue[0]
   const i=deck.cards.findIndex(c=>c.word===word)
   const before=deck.cards[i]
-  if(!before.reps&&!before.lapses){
-    if(deck.newDay!==today()){deck.newDay=today();deck.newCount=0}
-    deck.newCount++
+  // Practice runs leave the schedule alone.
+  if(!cardView.practice){
+    if(!before.reps&&!before.lapses){
+      if(deck.newDay!==today()){deck.newDay=today();deck.newCount=0}
+      deck.newCount++
+    }
+    deck.cards[i]=schedule(before,g)
   }
-  deck.cards[i]=schedule(before,g)
   cardView.queue.shift()
-  if(g===0)cardView.queue.splice(Math.min(3,cardView.queue.length),0,word)
+  if(g===0&&repeatsMissed(deck))cardView.queue.splice(Math.min(3,cardView.queue.length),0,word)
   cardView.reviewed=(cardView.reviewed||0)+1
   cardView.showBack=false
   cardView.cardWord=null
@@ -480,6 +490,12 @@ document.addEventListener("change",event=>{
     localStorage.cardTarget=$("#deck-target").value
     if(t.id==="deck-lang")render()
     else if($("#deck-topic"))$("#deck-topic").innerHTML=topicOptions($("#deck-lang").value,$("#deck-target").value,$("#deck-topic").value)
+  }else if((t.id==="deck-new"||t.id==="deck-repeat")&&deckById(cardView.deckId)){
+    const deck=deckById(cardView.deckId)
+    if(t.id==="deck-new")deck.newPerDay=Math.max(0,Math.min(9999,Math.round(Number(t.value)||0)))
+    else deck.repeatMissed=t.checked
+    saveDecks()
+    render()
   }else if(t.id==="deck-topic"){
     cardView.topic=t.value
   }else if(t.id==="deck-import"&&t.files.length)importDeck(t.files[0])
@@ -510,6 +526,11 @@ document.addEventListener("click",event=>{
     else if(action==="anki-import")importAnki()
     else if(!deck)return
     else if(action==="study"){cardView={mode:"study",deckId:deck.id,queue:studyQueue(deck),reviewed:0};render()}
+    else if(action==="practice"){
+      const words=deck.cards.map(c=>c.word)
+      for(let i=words.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[words[i],words[j]]=[words[j],words[i]]}
+      cardView={mode:"study",deckId:deck.id,queue:words,reviewed:0,practice:true};render()
+    }
     else if(action==="show"){cardView.showBack=true;render()}
     else if(action==="check")submitTyped(deck)
     else if(action==="mode"){deck.mode=d.study;saveDecks();render()}
