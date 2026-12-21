@@ -1,4 +1,4 @@
-name: Test and package Folio
+name: Test and package LexiCache
 on: [push, pull_request]
 permissions:
   contents: read
@@ -36,7 +36,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64
-          path: dist/Folio-Windows-x64.zip
+          path: dist/LexiCache-Windows-x64.zip
   android:
     runs-on: ubuntu-latest
     steps:
@@ -51,4 +51,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: android-test
-          path: dist/Folio-debug.apk
+          path: dist/LexiCache-debug.apk

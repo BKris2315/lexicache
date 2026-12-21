@@ -1,12 +1,14 @@
-# Contributing to Folio
+# Contributing to LexiCache
 
-Folio is a multilingual pocket dictionary and grammar reference. Language expertise, accessibility testing, documentation and code contributions are welcome. You can try the shared interface with Python alone.
+LexiCache is a multilingual pocket dictionary and grammar reference. Language expertise, accessibility testing, documentation and code contributions are welcome. You can try the shared interface with Python alone.
 
 ```sh
 python3 -m http.server 18372 --directory app --bind 127.0.0.1
 ```
 
 Open [the local preview](http://127.0.0.1:18372/). See [developer setup](docs/DEVELOPMENT.md) for native builds and tests.
+
+[Create a dictionary or grammar pack](docs/CREATING_PACKS.md) · [Current dictionary and grammar sources](docs/SOURCES.md)
 
 ## How to help
 
@@ -21,4 +23,4 @@ Create a topic branch from main, keep changes focused and run the relevant check
 
 When a shared remote is configured, send a pull request. For local collaboration, `git format-patch -1` exports your last commit. Keep credentials, signing files and generated installations out of Git. Avoid attaching private dictionaries to bug reports.
 
-Original code contributions use the repository's MIT license. Data contributions retain their stated licenses. See [third-party notices](THIRD_PARTY.md).
+Submit original code and documentation under the [LexiCache Free Use License 1.0](LICENSE). You retain copyright. Any permission to sell your contributions beyond these terms requires your separate agreement or authorization. The project is source-available and accepts free community forks. Data contributions retain their stated licenses. See [third-party notices](THIRD_PARTY.md).

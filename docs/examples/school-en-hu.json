@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "kind": "translations",
+  "lang": "en",
+  "target": "hu",
+  "source": "LexiCache contributors · School vocabulary example",
+  "license": "LexiCache Free Use License 1.0",
+  "url": null,
+  "entries": {
+    "school bag": ["iskolatáska"],
+    "pencil case": ["tolltartó"],
+    "class timetable": ["órarend", "órabeosztás"]
+  }
+}

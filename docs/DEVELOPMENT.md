@@ -1,4 +1,6 @@
-# Developing Folio
+# Developing LexiCache
+
+[Create a dictionary or grammar pack](CREATING_PACKS.md) · [Current dictionary and grammar sources](SOURCES.md)
 
 ## Start with the shared application
 
@@ -9,6 +11,10 @@ python3 -m http.server 18372 --directory app --bind 127.0.0.1
 ```
 
 Open [the preview](http://127.0.0.1:18372/). The first load reads the offline catalog. In development, use a fresh browser profile or unregister the service worker when testing changed cached assets. Increment the cache version in app/sw.js for releases. In Windows commands, use python or py -3 where appropriate.
+
+## Naming and upgrade compatibility
+
+Use `lexicache` for the repository and Linux command, and **LexiCache** for the visible product name. Keep the existing `folio` database, `folioSaved` bookmark key, Linux data directory, Qt profile, Windows origin and WebView2 profile, and Android package ID stable. Changing these identifiers can orphan installed packs and bookmarks. Android builds move an existing `build/folio-debug.jks` to `build/lexicache-debug.jks` when the new key is absent.
 
 ## Project map
 
@@ -40,33 +46,33 @@ python3 package_linux.py
 /usr/bin/python3 -m tests.linux_smoke --packaged
 ```
 
-Keep dist/Folio together or install dist/folio-linux.deb. The smoke test opens a window and uses a temporary profile. For headless Linux use xvfb-run -a. The legacy desktop.py and package_desktop.py target Qt WebEngine and require requirements-desktop.txt. They are separate from the slim system-renderer builds.
+Keep dist/LexiCache together or install dist/lexicache-linux.deb. The smoke test opens a window and uses a temporary profile. For headless Linux use xvfb-run -a. The legacy desktop.py and package_desktop.py target Qt WebEngine and require requirements-desktop.txt. They are separate from the slim system-renderer builds.
 
 ### Windows x64
 
-Install Python 3 and the .NET 8 SDK. Restore uses NuGet for Microsoft.NETFramework.ReferenceAssemblies and WebView2. FOLIO_NUGET_SOURCE can point to an offline feed. The target uses the .NET Framework 4.8 runtime. The [Microsoft WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/) must be installed before offline use.
+Install Python 3 and the .NET 8 SDK. Restore uses NuGet for Microsoft.NETFramework.ReferenceAssemblies and WebView2. LEXICACHE_NUGET_SOURCE can point to an offline feed. The target uses the .NET Framework 4.8 runtime. The [Microsoft WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/) must be installed before offline use.
 
 ```powershell
 python package_windows.py
-Expand-Archive dist/Folio-Windows-x64.zip -DestinationPath dist/test-win
-& .\dist\test-win\Folio\Folio.exe
+Expand-Archive dist/LexiCache-Windows-x64.zip -DestinationPath dist/test-win
+& .\dist\test-win\LexiCache\LexiCache.exe
 ```
 
 The host maps app/ to https://folio.invalid, keeps its profile in LocalAppData/Folio/WebView2, uses native open and save dialogs and sends external HTTPS links to the system browser. The ZIP is unsigned. Preserve the DLLs, runtimes folder, license notices and app folder. Cross-compiling on Linux tests compilation and archive contents only.
 
 ### Android
 
-Use a JDK with javac and keytool (11 or 17), Python 3 and Android SDK platform 35 plus build-tools 35.0.0. Set ANDROID_HOME to the SDK root. Install SDK components using Android Studio or sdkmanager. FOLIO_ANDROID_JAR and FOLIO_BUILD_TOOLS optionally override the platform jar and tools directory.
+Use a JDK with javac and keytool (11 or 17), Python 3 and Android SDK platform 35 plus build-tools 35.0.0. Set ANDROID_HOME to the SDK root. Install SDK components using Android Studio or sdkmanager. LEXICACHE_ANDROID_JAR and LEXICACHE_BUILD_TOOLS optionally override the platform jar and tools directory.
 
 ```sh
 sdkmanager "platforms;android-35" "build-tools;35.0.0"
 python3 package_android.py
-adb install -r dist/Folio-debug.apk
+adb install -r dist/LexiCache-debug.apk
 ```
 
-The Python build invokes javac, D8, aapt2, zipalign and apksigner directly. The package ID is org.foliodict.app. Minimum Android API 26, target 35. Use a current Android System WebView. The host serves packaged assets under https://appassets.androidplatform.net/, permits the FreeDict download path and opens other HTTPS links outside Folio. Native file handling uses ACTION_OPEN_DOCUMENT and ACTION_CREATE_DOCUMENT. No broad storage permission is needed.
+The Python build invokes javac, D8, aapt2, zipalign and apksigner directly. The package ID is org.foliodict.app. Minimum Android API 26, target 35. Use a current Android System WebView. The host serves packaged assets under https://appassets.androidplatform.net/, permits the FreeDict download path and opens other HTTPS links outside LexiCache. Native file handling uses ACTION_OPEN_DOCUMENT and ACTION_CREATE_DOCUMENT. No broad storage permission is needed.
 
-This build uses a generated test-only key in build/folio-debug.jks. Keep that file for updates during testing. Builds from different keys cannot update each other in place. Export user files before uninstalling. A store release needs a maintained release key, version policy, on-device QA and signing outside this debug build. Never commit signing keys.
+This build uses a generated test-only key in build/lexicache-debug.jks. Keep that file for updates during testing. Builds from different keys cannot update each other in place. Export user files before uninstalling. A store release needs a maintained release key, version policy, on-device QA and signing outside this debug build. Never commit signing keys.
 
 ## Add a pack or format
 

@@ -130,7 +130,7 @@ function render(){
     <div class="tabs">${tabs.map(name=>`<button class="${name===tab?"active":""}" data-tab="${name}">${name}</button>`).join("")}</div>
     ${tab==="Meanings"?meanings(e):tab==="Grammar"?notes(e):formTable(e)}
     ${!packs.length?'<button class="library-link" data-page="Packs">Add definitions and forms →</button>':""}
-    <footer>${e.pos==="translation"?online(e.word):e.pack?attribution(e):"Folio starter · Original content · "+online(e.word)}</footer>`
+    <footer>${e.pos==="translation"?online(e.word):e.pack?attribution(e):"LexiCache starter · Original content · "+online(e.word)}</footer>`
 }
 function online(word){
   return word?`<a target="_blank" rel="noopener noreferrer" href="https://en.wiktionary.org/wiki/${encodeURIComponent(word)}">Open Wiktionary ↗</a>`:""
@@ -216,7 +216,7 @@ function showPacks(){
     <small>Selected entries from English Wiktionary via Kaikki · CC BY-SA 4.0. Coverage is partial.</small>
     ${extras.map(p=>`<section class="row">${escapeText(p.name)} · ${languages[p.lang]} · ${p.entries.length} entries <button data-definition="${packs.indexOf(p)}">Save JSON</button><button data-remove="${packs.indexOf(p)}">Remove</button></section>`).join("")}
     ${additions.map((p,i)=>`<section class="row">${escapeText(p.name)} · ${p.kind} <button data-extra="${i}">Remove</button></section>`).join("")}
-    <section><h2>Import a pack</h2><p><a download href="packs/PACKS.md">Format guide</a> · <a download href="packs/folio.schema.json">JSON Schema</a></p>
+    <section><h2>Import a pack</h2><p><a download href="packs/PACKS.md">Format guide</a> · <a download href="packs/lexicache.schema.json">JSON Schema</a></p>
     <button class="primary" data-page="Settings">Download or import files</button></section>${resourceList()}`
 }
 

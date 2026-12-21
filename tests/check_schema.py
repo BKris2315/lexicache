@@ -5,7 +5,7 @@ import re
 from jsonschema import Draft202012Validator
 
 packs = Path(__file__).resolve().parents[1] / "app/packs"
-schema = json.loads((packs / "folio.schema.json").read_text())
+schema = json.loads((packs / "lexicache.schema.json").read_text())
 Draft202012Validator.check_schema(schema)
 validator = Draft202012Validator(schema)
 for example in re.findall(r"```json\n(.*?)\n```", (packs / "PACKS.md").read_text(), re.S):

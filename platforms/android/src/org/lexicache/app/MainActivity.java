@@ -1,4 +1,4 @@
-package org.foliodict.app;
+package org.lexicache.app;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -76,7 +76,7 @@ public final class MainActivity extends Activity {
                 return true;
             }
         });
-        view.addJavascriptInterface(new Exporter(), "FolioAndroid");
+        view.addJavascriptInterface(new Exporter(), "LexiCacheAndroid");
         view.loadUrl(ROOT+"index.html");
     }
 
@@ -97,7 +97,7 @@ public final class MainActivity extends Activity {
         }
         @JavascriptInterface public void savePack(String json) {
             if (json != null && json.length() <= 10000000)
-                runOnUiThread(() -> save("folio-pack.json", null, json));
+                runOnUiThread(() -> save("lexicache-pack.json", null, json));
         }
     }
 

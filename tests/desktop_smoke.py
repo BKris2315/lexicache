@@ -10,7 +10,7 @@ from desktop import create_window
 profile = tempfile.TemporaryDirectory()
 os.environ["XDG_DATA_HOME"] = os.environ["XDG_CACHE_HOME"] = profile.name
 app = QApplication([])
-app.setApplicationName("FolioTest")
+app.setApplicationName("LexiCacheTest")
 view = create_window()
 view.show()
 steps = iter([

@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "kind": "grammar",
+  "lang": "de",
+  "source": "Wikibooks contributors · German grammar, adapted by LexiCache contributors",
+  "license": "CC BY-SA 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Inviting one friend or a group",
+      "summary": "When addressing friends, use du for one person and ihr for several. With regular spielen, the verb ends in -st for du and -t for ihr.",
+      "example": "Spielst du mit? Spielt ihr mit?",
+      "translation": "Are you joining in? Are you all joining in?",
+      "detail": "Imagine a game is about to start. Ask one friend first. Take the stem spiel-, add -st and put the verb before du to form the question Spielst du mit? Now invite two friends at once. Switch du to ihr and change the ending to -t. The question becomes Spielt ihr mit? English can use you in both situations. In German, check how many friends you are addressing before choosing the pronoun and verb ending.",
+      "url": "https://en.wikibooks.org/wiki/Special:PermanentLink/4687156"
+    }
+  ]
+}

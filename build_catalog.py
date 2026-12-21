@@ -47,7 +47,7 @@ def encode(obj):
 if __name__ == "__main__":
     catalog = []
     for lang, name in LANGUAGES.items():
-        entries = select_records(Path(sys.argv[1]) / f"folio-{name}.jsonl", lang)
+        entries = select_records(Path(sys.argv[1]) / f"lexicache-{name}.jsonl", lang)
         data = encode(dict(version=1, lang=lang, entries=entries,
                            source="English Wiktionary via Kaikki", license="CC BY-SA 4.0"))
         path = f"packs/{lang}.json"

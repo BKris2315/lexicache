@@ -3,9 +3,7 @@ __pycache__/
 *.jsonl.gz
 build/
 dist/
-Folio.spec
 .venv/
-Folio-Qt.spec
 .agents/
 .aws/
 .codex/
@@ -20,3 +18,5 @@ Folio-Qt.spec
 .gradle/
 local.properties
 .env
+LexiCache.spec
+LexiCache-Qt.spec

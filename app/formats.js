@@ -227,7 +227,7 @@ function validatedPack(p){
   const strings=a=>Array.isArray(a)&&a.every(isText)
   assertPack(p.version===1&&codes.includes(p.lang)&&p.source==="English Wiktionary via Kaikki"&&
     p.license==="CC BY-SA 4.0"&&Array.isArray(p.entries)&&p.entries.length&&p.entries.length<=5000,
-    "Expected a supported Folio pack or Kaikki records matching the source language.")
+    "Expected a supported LexiCache pack or Kaikki records matching the source language.")
   const entries=p.entries.map(({word,pos,senses,forms})=>{
     assertPack(isText(word)&&isText(pos)&&strings(senses)&&senses.length&&isRecord(forms)&&
       Object.values(forms).every(strings),"Invalid definition or forms.")

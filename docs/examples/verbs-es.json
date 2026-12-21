@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "lang": "es",
+  "entries": [
+    {
+      "word": "comer",
+      "pos": "verb",
+      "senses": [
+        "to eat"
+      ],
+      "forms": {
+        "first-person preterite singular": [
+          "comí"
+        ]
+      }
+    },
+    {
+      "word": "hacer",
+      "pos": "verb",
+      "senses": [
+        "to do, perform, execute, carry out"
+      ],
+      "forms": {
+        "first-person preterite singular": [
+          "hice"
+        ]
+      }
+    }
+  ],
+  "source": "English Wiktionary via Kaikki",
+  "license": "CC BY-SA 4.0"
+}

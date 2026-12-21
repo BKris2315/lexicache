@@ -7,15 +7,17 @@ temp = tempfile.TemporaryDirectory()
 os.environ["XDG_DATA_HOME"] = os.environ["XDG_CACHE_HOME"] = temp.name
 if "--packaged" in sys.argv:
     import runpy
-    host = runpy.run_path("dist/Folio/Folio")
+    host = runpy.run_path("dist/LexiCache/LexiCache")
     create_window, Gtk, GLib, WebKit2 = [host[k] for k in ("create_window","Gtk","GLib","WebKit2")]
 else:
     from linux import create_window, Gtk, GLib, WebKit2
 
 window, view = create_window()
+assert window.get_title()=="LexiCache"
 window.show_all()
 result = 1
 steps = iter([
+    "document.title.startsWith('LexiCache') && document.querySelector('.brand').textContent==='LexiCache' ? 'ok' : 'Incorrect display name'",
     "resourcesReady ? (failedResources.length?failedResources.join(','):'ok') : 'wait'",
     """(()=>{
       const sample={de:'Haus',es:'casa',en:'house',hu:'ház'}
@@ -91,7 +93,7 @@ steps = iter([
     "packs.length===3?'ok':'wait'",
     """(()=>{
       window.testImport='wait'
-      const p={version:2,kind:'translations',lang:'hu',target:'en',source:'Folio test',
+      const p={version:2,kind:'translations',lang:'hu',target:'en',source:'LexiCache test',
         license:'CC0',url:'https://example.org/',entries:{teszt:['test entry']}}
       const blob=data=>new Blob([JSON.stringify(data)])
       ;(async()=>{

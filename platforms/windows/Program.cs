@@ -6,7 +6,7 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-internal sealed class Folio : Form
+internal sealed class LexiCache : Form
 {
     private const string Home = "https://folio.invalid/index.html";
     private readonly WebView2 browser = new WebView2 { Dock = DockStyle.Fill };
@@ -15,12 +15,12 @@ internal sealed class Folio : Form
     public static void Main()
     {
         Application.EnableVisualStyles();
-        Application.Run(new Folio());
+        Application.Run(new LexiCache());
     }
 
-    private Folio()
+    private LexiCache()
     {
-        Text = "Folio";
+        Text = "LexiCache";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         ClientSize = new Size(1120, 850);
         MinimumSize = new Size(400, 480);
@@ -77,14 +77,14 @@ internal sealed class Folio : Form
         }
         catch (WebView2RuntimeNotFoundException)
         {
-            if (MessageBox.Show("Folio needs Microsoft Edge WebView2. Open the runtime download page?",
-                "Folio", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            if (MessageBox.Show("LexiCache needs Microsoft Edge WebView2. Open the runtime download page?",
+                "LexiCache", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 OpenExternal("https://developer.microsoft.com/microsoft-edge/webview2/");
             Close();
         }
         catch (Exception error)
         {
-            MessageBox.Show(error.Message, "Folio could not start");
+            MessageBox.Show(error.Message, "LexiCache could not start");
             Close();
         }
     }

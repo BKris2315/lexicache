@@ -1,14 +1,14 @@
-# Folio pack integration guide
+# LexiCache pack integration guide
 
-## Getting data into Folio
+## Getting data into LexiCache
 
-Choose **Settings → Import a file**. Browse on your device, select a member for ZIP archives, choose source and target languages for tabular and XML files, and press **Install selected file**. Use **Settings → Download from FreeDict** for one-click downloads. Use **Packs** for bundled dictionaries and the installed definition list. Saved imports can be exported as Folio JSON. Android opens its system document picker. Windows and Linux show a save dialog.
+Choose **Settings → Import a file**. Browse on your device, select a member for ZIP archives, choose source and target languages for tabular and XML files, and press **Install selected file**. Use **Settings → Download from FreeDict** for one-click downloads. Use **Packs** for bundled dictionaries and the installed definition list. Saved imports can be exported as LexiCache JSON. Android opens its system document picker. Windows and Linux show a save dialog.
 
 ### Accepted formats
 
 | File | Interpretation | Required input |
 |---|---|---|
-| .json | Folio v1 definitions or v2 translations and grammar | One object matching the schema below |
+| .json | LexiCache v1 definitions or v2 translations and grammar | One object matching the schema below |
 | .csv, .tsv | Bilingual word lists | Headword followed by one or more translations in separate columns |
 | .tei, .xml | FreeDict or WikDict TEI P5 | Headword in entry/form/orth and translations in cit type="trans" / quote |
 | .tmx, .xml | Translation Memory eXchange | tu containing tuv elements with xml:lang or lang and a seg |
@@ -28,7 +28,7 @@ dog,eb
 "hello, friend","szia, barátom"
 ```
 
-**TEI and TMX.** Folio reads plain text, normalizes whitespace, and ignores markup. External DTDs are never fetched. Internal DTD subsets are rejected. TEI must already be in the chosen direction. TMX uses two-letter tags, so en-US is treated as en. All matching source and target segments within one unit are paired. Segment alignment does not create definitions. Very long text nodes and deeply nested XML are unsupported.
+**TEI and TMX.** LexiCache reads plain text, normalizes whitespace, and ignores markup. External DTDs are never fetched. Internal DTD subsets are rejected. TEI must already be in the chosen direction. TMX uses two-letter tags, so en-US is treated as en. All matching source and target segments within one unit are paired. Segment alignment does not create definitions. Very long text nodes and deeply nested XML are unsupported.
 
 **StarDict.** Choose the .ifo entry inside the ZIP. Use a matching 32-bit big-endian index and sametypesequence=m. Word count, index size and article bounds are checked. Each article becomes a single translation string. Synonyms in .syn files, binary media, embedded markup and 64-bit offsets are unsupported.
 
@@ -38,11 +38,11 @@ dog,eb
 
 - Use the exact lowercase language codes `hu` (Hungarian), `en` (English), `es` (Spanish) and `de` (German). The app recognizes these four languages.
 - Use numeric versions, double-quoted keys and JSON arrays. Use standard JSON without comments or trailing commas. The other file types above are converted before storage.
-- Write human-readable text as plain Unicode. Normalize to NFC and preserve accents and capitalization. Folio renders imported text literally. Supply ordinary absolute HTTPS links for attribution, including a slash after the hostname.
+- Write human-readable text as plain Unicode. Normalize to NFC and preserve accents and capitalization. LexiCache renders imported text literally. Supply ordinary absolute HTTPS links for attribution, including a slash after the hostname.
 - Importing a file again with the same filename replaces its previous import, including when its kind changes. A different filename adds a separate pack. Validation runs before replacement. Remove translations and grammar in Settings and definitions in Packs. ZIP members use their path inside the archive as the filename. This leaves the original source file alone.
 - Imports use IndexedDB in the current app profile. Each platform and browser has an independent profile. Keep copies of your files. Clearing the profile or browser site data removes user imports.
-- The four optional version 1 dictionaries are installed separately. Version 2 translation and grammar resources shipped with Folio load automatically. Download them from Packs for inspection or reuse. Importing the same shipped file again is unnecessary.
-- The [JSON Schema](folio.schema.json) describes the three formats. File size, unique JSON keys, provenance, source rights and educational correctness require separate checks. Unknown properties are reserved and should be omitted.
+- The four optional version 1 dictionaries are installed separately. Version 2 translation and grammar resources shipped with LexiCache load automatically. Download them from Packs for inspection or reuse. Importing the same shipped file again is unnecessary.
+- The [JSON Schema](lexicache.schema.json) describes the three formats. File size, unique JSON keys, provenance, source rights and educational correctness require separate checks. Unknown properties are reserved and should be omitted.
 
 ## Dictionary selection
 
@@ -107,7 +107,7 @@ Input records need word, lang_code, pos and senses. Each usable sense supplies a
 
 All fields are required. The two codes must differ. Supply source attribution and license as nonempty strings. Use an HTTPS source URL or null for a private local file. Use one direction per file. The entries object holds 1–200,000 distinct nonblank headword keys, each mapped to a nonempty array of nonblank translated terms. Phrases are allowed on either side. Avoid embedded NUL characters. Never repeat an object key to express multiple translations. JSON parsers can silently keep only the last occurrence.
 
-Folio combines the lists from matching active dictionaries and removes identical target strings. Multiple imported packs can contribute to one pair. Reversing the selectors uses a separately supplied reverse dictionary. If distributing a reverse index, identify it in source and verify the resulting readings. Language codes are not inferred from filenames.
+LexiCache combines the lists from matching active dictionaries and removes identical target strings. Multiple imported packs can contribute to one pair. Reversing the selectors uses a separately supplied reverse dictionary. If distributing a reverse index, identify it in source and verify the resulting readings. Language codes are not inferred from filenames.
 
 ### Recreate the bundled bilingual resources
 
@@ -151,7 +151,7 @@ All shown fields are required. Use 1–1,000 lessons per file. Each lesson needs
 
 Lessons appear in Grammar under their language and level, after the original guide. The title, summary and example are immediately visible. Detail is shown under Step by step. Multiple files can add lessons to a level. Repeated titles are not used to overwrite built-in content. Level assignments are editorial suggestions.
 
-## Downloadable Folio files
+## Downloadable LexiCache files
 
 Paths here are relative to the app/packs directory. The in-app download buttons work without a public hosting service in the desktop app.
 
@@ -166,9 +166,9 @@ Grammar supplements are available in [English](grammar-en.json), [German](gramma
 
 ## Upstream sources and notices
 
-Each resource keeps its own license. Folio's code license covers the application code. Preserve source, change and licensing notices with redistributed data.
+Each resource keeps its own license. LexiCache's code license covers the application code. Preserve source, change and licensing notices with redistributed data.
 
 - **WikDict** by Karl Bartel, based on Wiktionary contributors through DBnary. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Reformatted TEI and deduplicated spellings. Download [EN → DE](https://download.wikdict.com/dictionaries/tei/no-infl/eng-deu.tei), [DE → EN](https://download.wikdict.com/dictionaries/tei/no-infl/deu-eng.tei), [EN → ES](https://download.wikdict.com/dictionaries/tei/no-infl/eng-spa.tei), [ES → EN](https://download.wikdict.com/dictionaries/tei/recommended/spa-eng.tei), [DE → ES](https://download.wikdict.com/dictionaries/tei/no-infl/deu-spa.tei) and [ES → DE](https://download.wikdict.com/dictionaries/tei/no-infl/spa-deu.tei).
 - **Wiktionary contributors via Kaikki and Wiktextract**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Extracted Hungarian translations and inverted both lists. Download [Spanish](https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz) or [German](https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz) source data. Source histories are available on the corresponding language editions of Wiktionary.
-- **FreeDict**. Copyright 1999 Vony Attila and Bui Pol, 2000–2017 FreeDict Project. See the included change logs for individual contributors. [English–Hungarian 0.2.1](https://download.freedict.org/dictionaries/eng-hun/0.2.1/freedict-eng-hun-0.2.1.src.tar.xz) is GPL-2.0-or-later. [Hungarian–English 0.4.1](https://download.freedict.org/dictionaries/hun-eng/0.4.1/freedict-hun-eng-0.4.1.src.tar.xz) is GPL-2.0-only. Converted for Folio on 2026-12-21 as described above. Provided without warranty. The package includes the [license](../sources/GPL-2.txt), [English source archive](../sources/eng-hun.tar.xz), [Hungarian source archive](../sources/hun-eng.tar.xz) and [conversion script](../sources/build_translations.py). Keep the corresponding sources and notices with these dictionaries.
+- **FreeDict**. Copyright 1999 Vony Attila and Bui Pol, 2000–2017 FreeDict Project. See the included change logs for individual contributors. [English–Hungarian 0.2.1](https://download.freedict.org/dictionaries/eng-hun/0.2.1/freedict-eng-hun-0.2.1.src.tar.xz) is GPL-2.0-or-later. [Hungarian–English 0.4.1](https://download.freedict.org/dictionaries/hun-eng/0.4.1/freedict-hun-eng-0.4.1.src.tar.xz) is GPL-2.0-only. Converted for LexiCache on 2026-12-21 as described above. Provided without warranty. The package includes the [license](../sources/GPL-2.txt), [English source archive](../sources/eng-hun.tar.xz), [Hungarian source archive](../sources/hun-eng.tar.xz) and [conversion script](../sources/build_translations.py). Keep the corresponding sources and notices with these dictionaries.
 - **Wikibooks contributors**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Selected chapters from [English Grammar](https://en.wikibooks.org/wiki/English_Grammar), [German Grammar](https://en.wikibooks.org/wiki/German/Grammar), [Hungarian](https://en.wikibooks.org/wiki/Hungarian) and [Spanish](https://en.wikibooks.org/wiki/Spanish/Contents) were condensed, reorganized and supplemented with new examples. Each lesson links to its source revision and contributor history.

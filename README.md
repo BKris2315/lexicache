@@ -1,16 +1,18 @@
-# Folio
+# LexiCache
 
-An offline pocket dictionary prototype. Search for a word as you encountered it, see its base form and meaning, then check the conjugation or a short grammar note. Definitions are in English. Folio is a working name.
+An offline pocket dictionary prototype. Search for a word as you encountered it, see its base form and meaning, then check the conjugation or a short grammar note. Definitions are in English. The repository name is `lexicache`.
 
-![Hungarian translation lookup in Folio](translations-preview.png)
+![Hungarian translation lookup in LexiCache](translations-preview.png)
+
+[Create a dictionary or grammar pack](docs/CREATING_PACKS.md) · [Current dictionary and grammar sources](docs/SOURCES.md)
 
 ## Quick start
 
 | Platform | Run a build | Build from source |
 |---|---|---|
-| Windows x64 | Extract Folio-Windows-x64.zip and launch Folio.exe. Keep the folder together. Requires .NET Framework 4.8 and WebView2. | `python package_windows.py` |
-| Android 8+ | Install Folio-debug.apk for testing. Use an up-to-date Android System WebView. | `python3 package_android.py` |
-| Linux | Install folio-linux.deb or launch `./linux.py` with GTK and WebKitGTK installed. | `python3 package_linux.py` |
+| Windows x64 | Extract LexiCache-Windows-x64.zip and launch LexiCache.exe. Keep the folder together. Requires .NET Framework 4.8 and WebView2. | `python package_windows.py` |
+| Android 8+ | Install LexiCache-debug.apk for testing. Use an up-to-date Android System WebView. | `python3 package_android.py` |
+| Linux | Install lexicache-linux.deb or launch `./linux.py` with GTK and WebKitGTK installed. | `python3 package_linux.py` |
 
 Builds go to `dist/`. The Git repository contains source and data. There is no public release URL yet. The workflow in [.github/workflows/build.yml](.github/workflows/build.yml) builds test artifacts when run on GitHub Actions.
 
@@ -24,7 +26,7 @@ Choose **From** and **To** in Dictionary. All 12 directions between Hungarian, E
 
 Try **ház** with Hungarian selected and the target set to All. Tap **Haus** to look it up in German. Each direction has different coverage. Terms are grouped by headword across senses. A reverse lookup may have different results.
 
-[Format guide, converters and upstream sources](app/packs/PACKS.md) · [JSON Schema](app/packs/folio.schema.json)
+[Format guide, converters and upstream sources](app/packs/PACKS.md) · [JSON Schema](app/packs/lexicache.schema.json)
 
 | From | To Hungarian | To English | To Spanish | To German | Grammar |
 |---|---|---|---|---|---|
@@ -39,7 +41,7 @@ The desktop Packs page provides individual downloads. Run `python3 package_packs
 
 Definitions, translations, bookmarks and lessons work offline once installed. Only the optional download catalog, external citations and the first browser preview load need a network connection. The app stores imports in IndexedDB and preferences and bookmarks in localStorage. Each host has its own profile. The system renderer and shared libraries are separate from the application files.
 
-Use the moon or sun in the header to change themes. Folio starts with the system preference and remembers your override.
+Use the moon or sun in the header to change themes. LexiCache starts with the system preference and remembers your override.
 
 ## Grammar library
 
@@ -75,7 +77,7 @@ Open Packs and choose Install pack. The desktop app ships with every file, so ac
 | German | 3,314 | 3,601 |
 | Hungarian | 3,338 | 3,923 |
 
-These are partial dictionaries. Counts distinguish spelling from part of speech. To rebuild with [build_catalog.py](build_catalog.py), install wordfreq==3.1.1 in a build environment, then run `python3 build_catalog.py /path/to/samples`. Use complete JSONL lines from the start of each English-edition Kaikki compressed extract. The files used here were folio-English.jsonl (17,358 lines), folio-Spanish.jsonl (18,730), folio-German.jsonl (16,235) and folio-Hungarian.jsonl (12,812). Later dumps may differ. The script prioritizes common words within those samples using [wordfreq by Robyn Speer](https://github.com/rspeer/wordfreq), merges identical headword and part-of-speech pairs and exports alphabetically without frequency scores.
+These are partial dictionaries. Counts distinguish spelling from part of speech. To rebuild with [build_catalog.py](build_catalog.py), install wordfreq==3.1.1 in a build environment, then run `python3 build_catalog.py /path/to/samples`. Use complete JSONL lines from the start of each English-edition Kaikki compressed extract. The files used here were lexicache-English.jsonl (17,358 lines), lexicache-Spanish.jsonl (18,730), lexicache-German.jsonl (16,235) and lexicache-Hungarian.jsonl (12,812). Later dumps may differ. The script prioritizes common words within those samples using [wordfreq by Robyn Speer](https://github.com/rspeer/wordfreq), merges identical headword and part-of-speech pairs and exports alphabetically without frequency scores.
 
 ## Build a small pack
 
@@ -90,7 +92,11 @@ Import the resulting file in **Settings**. For English, German or Hungarian use 
 
 ## Data credits and licensing
 
-The MIT license in LICENSE covers original code, starter content and artwork. Imported dictionaries, grammar adaptations and vendor libraries retain their own licenses. See [third-party notices](THIRD_PARTY.md).
+The [LexiCache Free Use License 1.0](LICENSE) permits personal, educational and community use, free forks and collaboration with open-source projects. LexiCache is source-available. The restriction on sales means it does not meet the [Open Source Definition](https://opensource.org/osd).
+
+Before selling LexiCache or building it into a paid product or service, obtain an explicit written agreement from the original creator, **BKris2315**, and any other necessary permissions. This includes subscriptions and bundles. Open-source projects must preserve the terms for LexiCache components. They cannot simply relicense them under their own terms.
+
+The license applies to original project materials. Previously granted MIT permissions remain in effect for copies received under those terms. Imported dictionaries, grammar adaptations and vendor libraries retain their own licenses. See [third-party notices](THIRD_PARTY.md).
 
 See the [source notices](app/packs/PACKS.md#upstream-sources-and-notices) for WikDict, FreeDict, native-edition Kaikki and Wikibooks data. FreeDict dictionaries retain their GPL licenses and source archives.
 

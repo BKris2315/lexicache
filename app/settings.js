@@ -13,8 +13,8 @@ function importPanel(){
   const options=code=>codes.map(c=>`<option value="${c}" ${c===code?"selected":""}>${languages[c]}</option>`).join("")
   return `<section class="import-panel">
     <h2>Import a file</h2>
-    <p>Choose a Folio JSON pack, FreeDict or WikDict TEI, TMX, CSV, TSV or Kaikki JSONL. ZIP and gzip are supported, including plain-text StarDict ZIPs. Maximum input 32 MB, converted pack 10 MB.</p>
-    <p><a download href="packs/PACKS.md">Format guide</a> · <a download href="packs/folio.schema.json">JSON Schema</a></p>
+    <p>Choose a LexiCache JSON pack, FreeDict or WikDict TEI, TMX, CSV, TSV or Kaikki JSONL. ZIP and gzip are supported, including plain-text StarDict ZIPs. Maximum input 32 MB, converted pack 10 MB.</p>
+    <p><a download href="packs/PACKS.md">Format guide</a> · <a download href="packs/lexicache.schema.json">JSON Schema</a></p>
     <input id="import-file" aria-label="Import pack" type="file" accept=".json,.jsonl,.xml,.tei,.tmx,.csv,.tsv,.zip,.gz">
     <div id="import-options" hidden>
       <label id="member-label">Archive file<select id="member"></select></label>
@@ -34,7 +34,7 @@ function importPanel(){
 
 function remotePanel(){
   return `<section><h2>Download from FreeDict</h2>
-    <p>Optional community dictionaries from GitHub. Hungarian pairs also ship with Folio. Identical translations appear once.</p>
+    <p>Optional community dictionaries from GitHub. Hungarian pairs also ship with LexiCache. Identical translations appear once.</p>
     ${onlineCatalog.map((item,i)=>{
       const installed=additions.findIndex(p=>p.name==="FreeDict · "+item.name)
       return `<div class="resource row"><div><strong>${languages[item.lang]} → ${languages[item.target]}</strong>
@@ -128,10 +128,10 @@ async function ingest(button){
 function saveJson(pack){
   const {name,...data}=pack
   const text=JSON.stringify(data)
-  if(window.FolioAndroid){window.FolioAndroid.savePack(text);return}
+  if(window.LexiCacheAndroid){window.LexiCacheAndroid.savePack(text);return}
   const link=document.createElement("a")
   link.href=URL.createObjectURL(new Blob([text],{type:"application/json"}))
-  link.download="folio-"+data.lang+"-"+(data.target||data.kind||"definitions")+".json"
+  link.download="lexicache-"+data.lang+"-"+(data.target||data.kind||"definitions")+".json"
   link.click()
   setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
@@ -141,9 +141,9 @@ document.addEventListener("change",event=>{
 })
 document.addEventListener("click",event=>{
   const link=event.target.closest("a[download]")
-  if(link&&window.FolioAndroid){
+  if(link&&window.LexiCacheAndroid){
     event.preventDefault()
-    window.FolioAndroid.saveAsset(link.getAttribute("href"))
+    window.LexiCacheAndroid.saveAsset(link.getAttribute("href"))
     return
   }
   const b=event.target.closest("button")

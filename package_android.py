@@ -8,11 +8,13 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 SDK = Path(os.environ.get("ANDROID_HOME", os.environ.get("ANDROID_SDK_ROOT", "Android/Sdk")))
-TOOLS = Path(os.environ.get("FOLIO_BUILD_TOOLS", SDK / "build-tools/35.0.0"))
-JAR = Path(os.environ.get("FOLIO_ANDROID_JAR", SDK / "platforms/android-35/android.jar"))
+TOOLS = Path(os.environ.get("LEXICACHE_BUILD_TOOLS", SDK / "build-tools/35.0.0"))
+JAR = Path(os.environ.get("LEXICACHE_ANDROID_JAR", SDK / "platforms/android-35/android.jar"))
 SRC = ROOT / "platforms/android"
-OUT = ROOT / "dist/Folio-debug.apk"
-KEY = ROOT / "build/folio-debug.jks"
+OUT = ROOT / "dist/LexiCache-debug.apk"
+KEY = ROOT / "build/lexicache-debug.jks"
+if not KEY.exists() and (ROOT / "build/folio-debug.jks").exists():
+    (ROOT / "build/folio-debug.jks").rename(KEY)
 
 
 def tool(name):

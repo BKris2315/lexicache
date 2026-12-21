@@ -53,8 +53,9 @@ def destination(download, filename, window):
 
 
 def create_window():
-    GLib.set_prgname("folio")
-    window = Gtk.Window(title="Folio")
+    GLib.set_prgname("lexicache")
+    GLib.set_application_name("LexiCache")
+    window = Gtk.Window(title="LexiCache")
     window.set_default_size(1120, 850)
     window.set_icon_from_file(str(ROOT / "icon-192.png"))
     window.connect("destroy", Gtk.main_quit)

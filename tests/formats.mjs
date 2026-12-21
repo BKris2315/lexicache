@@ -41,6 +41,15 @@ const star=context.fflate.zipSync({
  "sample.idx":index,"sample.dict.dz":gzipSync("kutya")
 })
 assert.equal((await read("star.zip",star)).entries.dog[0],"kutya")
-const members=unpack(fs.readFileSync("dist/folio-packs.zip"),"folio-packs.zip")
+const members=unpack(fs.readFileSync("dist/lexicache-packs.zip"),"lexicache-packs.zip")
 assert.equal(members.length,20)
-console.log("StarDict and Folio ZIP checks passed")
+console.log("StarDict and LexiCache ZIP checks passed")
+
+const sample=name=>read(name,fs.readFileSync("docs/examples/"+name))
+const school=await sample("school-en-hu.json")
+assert.deepEqual({...(await sample("school-en-hu.csv")).entries},{...school.entries})
+const lesson=(await sample("grammar-de-a1.json")).lessons[0]
+assert.equal(lesson.level,"A1")
+const verbs=(await sample("verbs-es.json")).entries
+assert.ok(verbs.find(e=>e.word==="hacer").forms["first-person preterite singular"].includes("hice"))
+console.log("Contributor examples passed")

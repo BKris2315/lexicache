@@ -1,4 +1,4 @@
-"""Turn English Wiktionary extracts from Kaikki into small Folio packs."""
+"""Turn English Wiktionary extracts from Kaikki into small LexiCache packs."""
 import argparse
 import gzip
 import json

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Folio language pack",
+  "title": "LexiCache language pack",
   "type": "object",
   "required": ["version", "lang", "source", "license"],
   "properties": {

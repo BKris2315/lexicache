@@ -1,4 +1,4 @@
-"""Folio desktop application. All resources are bundled alongside the executable."""
+"""LexiCache desktop application. All resources are bundled alongside the executable."""
 import shutil
 import sys
 from pathlib import Path
@@ -22,7 +22,7 @@ class Page(QWebEnginePage):
 
 def create_window():
     view = QWebEngineView()
-    view.setWindowTitle("Folio")
+    view.setWindowTitle("LexiCache")
     view.setWindowIcon(QIcon(str(ROOT / "icon-192.png")))
     view.resize(1120, 850)
     page = Page(QWebEngineProfile.defaultProfile(), view)
@@ -34,7 +34,7 @@ def create_window():
 
     def export(request):
         if request.url().scheme() == "blob":
-            target, _ = QFileDialog.getSaveFileName(view, "Save pack", "folio.json", "JSON (*.json)")
+            target, _ = QFileDialog.getSaveFileName(view, "Save pack", "lexicache.json", "JSON (*.json)")
             if target:
                 request.setDownloadDirectory(str(Path(target).parent))
                 request.setDownloadFileName(Path(target).name)
@@ -58,7 +58,8 @@ def create_window():
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    app.setApplicationName("Folio")
+    app.setApplicationName("Folio")  # Keep the existing Qt profile.
+    app.setApplicationDisplayName("LexiCache")
     window = create_window()
     window.show()
     sys.exit(app.exec())
