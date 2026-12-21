@@ -225,7 +225,7 @@ async function convertPack(file,options){
 function validatedPack(p){
   if(p.version===2)return validateResource(p)
   const strings=a=>Array.isArray(a)&&a.every(isText)
-  assertPack(p.version===1&&codes.includes(p.lang)&&p.source==="English Wiktionary via Kaikki"&&
+  assertPack(p.version===1&&isLang(p.lang)&&p.source==="English Wiktionary via Kaikki"&&
     p.license==="CC BY-SA 4.0"&&Array.isArray(p.entries)&&p.entries.length&&p.entries.length<=5000,
     "Expected a supported LexiCache pack or Kaikki records matching the source language.")
   const entries=p.entries.map(({word,pos,senses,forms})=>{

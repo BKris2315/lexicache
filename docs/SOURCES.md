@@ -63,6 +63,26 @@ python3 build_thesaurus.py kaikki.org-dictionary-Hungarian.jsonl.gz --lang hu
 python3 build_thesaurus.py es-extract.jsonl.gz --lang es
 ```
 
+## Word card topics
+
+The four topic files group common words by subject for **Cards → By topic**. [build_topics.py](../build_topics.py) reads the topical categories of English Wiktionary, such as Foods, Clothing or Occupations, from the per-language English-edition Kaikki extracts dated 30 October 2026. They are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+| Headword language | Kaikki file | LexiCache file |
+|---|---|---|
+| English | [English extract](https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz) | [topics-en.json](../app/packs/topics-en.json) |
+| German | [German extract](https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz) | [topics-de.json](../app/packs/topics-de.json) |
+| Hungarian | [Hungarian extract](https://kaikki.org/dictionary/Hungarian/kaikki.org-dictionary-Hungarian.jsonl.gz) | [topics-hu.json](../app/packs/topics-hu.json) |
+| Spanish | [Spanish extract](https://kaikki.org/dictionary/Spanish/kaikki.org-dictionary-Spanish.jsonl.gz) | [topics-es.json](../app/packs/topics-es.json) |
+
+A word joins a topic when the first sense of its first entry is in one of the topic's categories, or when the entry as a whole is and no sense says otherwise. This keeps homographs such as English "will" out of Feelings. Categories that Wiktextract copies onto every sense of a long entry are ignored, and so are categories for related words such as Horses. Only words with a translation in the bundled packs are kept. They are ranked by frequency with [wordfreq](https://github.com/rspeer/wordfreq) 3.1.1, single words first, up to 80 per topic. Topics with fewer than 8 words are dropped. Coverage follows Wiktionary: some obvious words, such as English "dog", are not categorized there and are missing.
+
+```sh
+pip install wordfreq==3.1.1
+python3 build_topics.py kaikki.org-dictionary-Spanish.jsonl.gz --lang es
+```
+
+Ready-made decks were also considered. Most shared Anki decks state no license, and no openly licensed Hungarian deck was found, so none is bundled. Decks under an open license can be imported as CSV or TSV.
+
 ## Grammar
 
 LexiCache contains 73 original topics in [grammar.js](../app/grammar.js) and [guide.js](../app/guide.js), plus 24 lessons adapted from [English Wikibooks](https://en.wikibooks.org/) by Wikibooks contributors. Each supplement contains six lessons. The lessons were condensed and reorganized, with new examples, under CC BY-SA 4.0. Several lessons can share a source chapter.
@@ -114,6 +134,23 @@ The course links open the books. The topic links open the source revisions used 
 - B1 · [Passive sentences with ser](https://en.wikibooks.org/wiki/Special:PermanentLink/3294416)
 
 A1–C2 placements are LexiCache editorial suggestions. The [Council of Europe reference descriptions](https://www.coe.int/en/web/common-european-framework-reference-languages/reference-level-descriptions) are a resource for curriculum review. LexiCache does not import a CEFR syllabus.
+
+### Open textbook lessons
+
+These packs adapt openly licensed learner grammars. Each lesson was condensed and rewritten in plain English from the page it links to, with new or adapted examples. Rules that the sources state incorrectly or in outdated form were corrected or left out. ShareAlike material keeps its license, and NonCommercial material may only be used noncommercially, as LexiCache itself is.
+
+| Pack | Source | License | Lessons | Levels |
+|---|---|---|---|---|
+| [grammar-de-dib.json](../app/packs/grammar-de-dib.json) | [Grimm Grammar](https://coerll.utexas.edu/gg/), the reference grammar of Deutsch im Blick, COERLL, University of Texas at Austin | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 17 | A1–B2 |
+| [grammar-de-willkommen.json](../app/packs/grammar-de-willkommen.json) | [Willkommen: Deutsch für alle](https://pressbooks.openeducationalberta.ca/willkommen-deutsch/), Claudia Kost and Crystal Sawatzky, University of Alberta (2021 EPUB edition) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | 17 | A1–B1 |
+| [grammar-es-trayectos.json](../app/packs/grammar-es-trayectos.json) | [Trayectos](https://trayectosoer.org/), COERLL, University of Texas at Austin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); some sections adapted from Spanish Grammar in Context, CC BY-NC-SA 4.0 | 16 | A1–A2 |
+| [grammar-es-sgic.json](../app/packs/grammar-es-sgic.json) | [Spanish Grammar in Context](https://grammar.spanishintexas.org/), COERLL, University of Texas at Austin | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | 16 | A1–B2 |
+| [grammar-en-explorations.json](../app/packs/grammar-en-explorations.json) | [Explorations 1: Grammar for the Experienced Beginner](https://openoregon.pressbooks.pub/explorations1/), Caisse, Rueda and Emens-Hesslink, Open Oregon | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | 14 | A1–A2 |
+| [grammar-en-beginning.json](../app/packs/grammar-en-beginning.json) | [ESL Grammar: The Way You Like It](https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)), Don Bissonnette, LibreTexts | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | 14 | A1–B1 |
+| [grammar-en-academic.json](../app/packs/grammar-en-academic.json) | [Advanced Academic Grammar for ESL Students](https://open.umn.edu/opentextbooks/textbooks/1074), Rebecca Al Haider, Reedley College. Only the author's own CC BY sections were used | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 14 | B1–C1 |
+| [grammar-hu-ginever.json](../app/packs/grammar-hu-ginever.json) | [Hungarian Grammar](https://www.gutenberg.org/ebooks/76725), C. A. Ginever and I. de Györy Ginever (1909), Project Gutenberg. Spelling, forms and examples modernized | Public domain in the USA | 16 | A1–B2 |
+
+The Hungarian book is public domain in the United States. Its status elsewhere depends on local law. No openly licensed modern Hungarian learner grammar was found; Wikibooks Hungarian is incomplete.
 
 ## Updating the register
 

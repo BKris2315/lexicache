@@ -8,7 +8,7 @@ Choose **Settings → Import a file**. Browse on your device, select a member fo
 
 | File | Interpretation | Required input |
 |---|---|---|
-| .json | LexiCache v1 definitions or v2 translations, thesaurus and grammar | One object matching the schema below |
+| .json | LexiCache v1 definitions or v2 translations, thesaurus, topics and grammar | One object matching the schema below |
 | .csv, .tsv | Bilingual word lists | Headword followed by one or more translations in separate columns |
 | .tei, .xml | FreeDict or WikDict TEI P5 | Headword in entry/form/orth and translations in cit type="trans" / quote |
 | .tmx, .xml | Translation Memory eXchange | tu containing tuv elements with xml:lang or lang and a seg |
@@ -36,7 +36,7 @@ dog,eb
 
 ### Common JSON requirements
 
-- Use the exact lowercase language codes `hu` (Hungarian), `en` (English), `es` (Spanish) and `de` (German). The app recognizes these four languages.
+- Use ISO 639 language codes in lowercase, such as `hu`, `en`, `es`, `de`, `fi` or `fr`. A script or region subtag may follow, as in `pt-BR` or `sr-Latn`. Any language works: installing a Finnish–French file adds Finnish and French to the From and To menus, and removing it takes them away again. Language names come from the system, so `fi` appears as Finnish. Grammar, thesaurus and topic files for a new language plug in the same way.
 - Use numeric versions, double-quoted keys and JSON arrays. Use standard JSON without comments or trailing commas. The other file types above are converted before storage.
 - Write human-readable text as plain Unicode. Normalize to NFC and preserve accents and capitalization. LexiCache renders imported text literally. Supply ordinary absolute HTTPS links for attribution, including a slash after the hostname.
 - Importing a file again with the same filename replaces its previous import, including when its kind changes. A different filename adds a separate pack. Validation runs before replacement. Remove translations and grammar in Settings and definitions in Packs. ZIP members use their path inside the archive as the filename. This leaves the original source file alone.
@@ -174,6 +174,37 @@ The entries object maps 1–200,000 headwords to a nonempty list of sense groups
 
 Groups appear under **Synonyms and antonyms** on the Meanings tab, after the definitions. Only groups with the entry's part of speech are shown, unless none match. Choose a term to look it up in the same language. The four shipped thesaurus files load automatically. They are built with build_thesaurus.py from Wiktionary synonym and antonym sections. Terms labelled obsolete, archaic, rare, dated, offensive or similar are left out.
 
+## Version 2 · Topics
+
+```json
+{
+  "version": 2,
+  "kind": "topics",
+  "lang": "es",
+  "source": "Example topic lists",
+  "url": null,
+  "license": "CC BY-SA 4.0",
+  "entries": {
+    "Kitchen": ["cuchara", "tenedor", "plato", "olla"],
+    "Garden": ["flor", "árbol", "césped"]
+  }
+}
+```
+
+The entries object maps 1–500 topic names to lists of 1–5,000 headwords, most useful first. Topics appear under **Cards → By topic** for the file's language. Files for the same language merge, so an imported file can add topics or extend a shipped one. The four shipped files are built with build_topics.py from English Wiktionary topical categories.
+
+## Word cards
+
+**Cards** builds decks by topic, at random, from saved words, or empty for adding words by hand. Add a single word from any dictionary entry with **+ Card**. Each card shows the word and, on the back, its translations into the chosen answer language, the first definition from an installed definition pack and a few synonyms. Choose **Definitions only** to study without translations. Reverse a deck to see the answer first.
+
+Each deck has a study mode. **Mixed**, the default, asks new words as multiple choice and words you have seen twice as typing. **Choose** always offers four answers taken from the deck. **Type** asks you to type the answer: case, accents, punctuation and a leading article (the, der, el, a, az…) are ignored, and about one slip per eight letters counts as nearly right. **Flip** shows the answer for you to grade yourself, as Anki does by default. Choose and Type suggest a grade, Good when right, Hard when nearly right and Again when wrong, and you can pick another one before moving on.
+
+Study grades are Again, Hard, Good and Easy. The schedule follows SM-2: a card you know comes back after 1, 3, then roughly 2.5 times as many days; a missed card returns within the session. Each deck introduces up to 20 new cards a day. Decks and progress are stored on the device in localStorage and are not part of pack exports.
+
+**Import cards** opens Anki packages (.apkg and .colpkg) directly, including the compressed format of Anki 2.1.50 and later. LexiCache reads the note text only: pictures, audio and Anki's own scheduling are left out, and the cards start as new. After choosing the file, pick the fields for the front, the back and an optional extra line such as an example sentence. The fields are guessed from their names and the studied language from the deck name. Repeated words are merged into one card.
+
+It also reads a CSV or TSV file with the word in the first column and the answer in the next. Lines starting with # are skipped, so Anki's plain-text exports work. **Export for Anki** saves a tab-separated file with the word and answer. In Anki choose **File → Import** and keep the tab separator.
+
 ## Downloadable LexiCache files
 
 Paths here are relative to the app/packs directory. The in-app download buttons work without a public hosting service in the desktop app.
@@ -189,6 +220,8 @@ Grammar supplements are available in [English](grammar-en.json), [German](gramma
 
 Thesaurus files are available in [English](thesaurus-en.json), [German](thesaurus-de.json), [Hungarian](thesaurus-hu.json) and [Spanish](thesaurus-es.json).
 
+Topic files for word cards are available in [English](topics-en.json), [German](topics-de.json), [Hungarian](topics-hu.json) and [Spanish](topics-es.json).
+
 ## Upstream sources and notices
 
 Each resource keeps its own license. LexiCache's code license covers the application code. Preserve source, change and licensing notices with redistributed data.
@@ -196,5 +229,6 @@ Each resource keeps its own license. LexiCache's code license covers the applica
 - **WikDict** by Karl Bartel, based on Wiktionary contributors through DBnary. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Reformatted TEI and deduplicated spellings. Download [EN → DE](https://download.wikdict.com/dictionaries/tei/no-infl/eng-deu.tei), [DE → EN](https://download.wikdict.com/dictionaries/tei/no-infl/deu-eng.tei), [EN → ES](https://download.wikdict.com/dictionaries/tei/no-infl/eng-spa.tei), [ES → EN](https://download.wikdict.com/dictionaries/tei/recommended/spa-eng.tei), [DE → ES](https://download.wikdict.com/dictionaries/tei/no-infl/deu-spa.tei) and [ES → DE](https://download.wikdict.com/dictionaries/tei/no-infl/spa-deu.tei).
 - **Wiktionary contributors via Kaikki and Wiktextract**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Extracted Hungarian translations and inverted both lists. Download [Spanish](https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz) or [German](https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz) source data. Source histories are available on the corresponding language editions of Wiktionary.
 - **Wiktionary thesaurus data via Kaikki and Wiktextract**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Selected synonym and antonym sections, grouped by sense, filtered and reformatted by build_thesaurus.py. English and Hungarian come from the [English edition](https://en.wiktionary.org/) through the [English](https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz) and [Hungarian](https://kaikki.org/dictionary/Hungarian/kaikki.org-dictionary-Hungarian.jsonl.gz) extracts. German and Spanish come from the [German](https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz) and [Spanish](https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz) native editions. Source histories are available on the corresponding Wiktionary pages.
+- **Open textbook grammar packs**. Grimm Grammar (CC BY 4.0), Willkommen: Deutsch für alle (CC BY-NC-SA 4.0), Trayectos (CC BY-SA 4.0, partly CC BY-NC-SA 4.0), Spanish Grammar in Context (CC BY-NC-SA 4.0), Explorations 1 (CC BY-NC-SA 4.0), ESL Grammar: The Way You Like It (CC BY-NC 4.0), Advanced Academic Grammar for ESL Students (CC BY 4.0) and Ginever's Hungarian Grammar (public domain in the USA). Lessons were condensed, rewritten and corrected. Each lesson links to its source page; the pack records the license. NonCommercial material may not be used commercially. See the [source register](../../docs/SOURCES.md#open-textbook-lessons).
 - **FreeDict**. Copyright 1999 Vony Attila and Bui Pol, 2000–2017 FreeDict Project. See the included change logs for individual contributors. [English–Hungarian 0.2.1](https://download.freedict.org/dictionaries/eng-hun/0.2.1/freedict-eng-hun-0.2.1.src.tar.xz) is GPL-2.0-or-later. [Hungarian–English 0.4.1](https://download.freedict.org/dictionaries/hun-eng/0.4.1/freedict-hun-eng-0.4.1.src.tar.xz) is GPL-2.0-only. Converted for LexiCache on 2026-12-21 as described above. Provided without warranty. The package includes the [license](../sources/GPL-2.txt), [English source archive](../sources/eng-hun.tar.xz), [Hungarian source archive](../sources/hun-eng.tar.xz) and [conversion script](../sources/build_translations.py). Keep the corresponding sources and notices with these dictionaries.
 - **Wikibooks contributors**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Selected chapters from [English Grammar](https://en.wikibooks.org/wiki/English_Grammar), [German Grammar](https://en.wikibooks.org/wiki/German/Grammar), [Hungarian](https://en.wikibooks.org/wiki/Hungarian) and [Spanish](https://en.wikibooks.org/wiki/Spanish/Contents) were condensed, reorganized and supplemented with new examples. Each lesson links to its source revision and contributor history.

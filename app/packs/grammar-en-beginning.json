@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "kind": "grammar",
+  "lang": "en",
+  "source": "ESL Grammar: The Way You Like It, Books 1-3 (Don Bissonnette, South Seattle Community College; LibreTexts)",
+  "license": "CC BY-NC 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Count and non-count nouns",
+      "summary": "Count nouns can be singular or plural and can take a, an or a number. Non-count nouns, such as water, money, advice and furniture, have no plural and never take a or an.",
+      "example": "I have three quarters, but I don't have much money.",
+      "translation": "",
+      "detail": "Step 1: Ask whether you can put a number in front of the noun. You can say one book or two books, so book is a count noun. Step 2: Make count nouns plural, usually with -s or -es: day, days; box, boxes; baby, babies. Step 3: Learn the common non-count nouns. Many are foods and drinks, such as meat, bread, rice, sugar, milk, water and coffee. Others include money, hair, weather, help, homework, mail, music, advice, work, traffic and furniture. Step 4: Never add -s to a non-count noun and never put a or an before it. Say some advice, not an advice or advices. Step 5: With non-count nouns, use words such as some, any, a little, little and much to talk about amount.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns"
+    },
+    {
+      "level": "A1",
+      "title": "Some and any",
+      "summary": "Some and any both mean an unknown amount and work with plural count nouns and non-count nouns. Use some in affirmative sentences and any in negative ones; both are possible in questions.",
+      "example": "I drank some coffee this morning. I didn't drink any tea.",
+      "translation": "",
+      "detail": "Step 1: Check the noun. Some and any go with plural count nouns, such as some books, and with non-count nouns, such as some money. After some or any, a count noun is always plural, and a non-count noun is never plural. Step 2: In an affirmative sentence, use some: I have some English grammar books in my office. Step 3: In a negative sentence, use any: I don't have any Chinese grammar books. I don't have any change. Step 4: In questions, you can use either one: Do you have any nickels? Can I have some water? Step 5: Use a or an, not some, for one singular count noun: I ate an orange, and now I want a sandwich.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.02%3A_Nouns"
+    },
+    {
+      "level": "A2",
+      "title": "Prepositions and their objects",
+      "summary": "A preposition is followed by a noun, a pronoun or an -ing verb, called its object. The preposition can change the meaning of the sentence completely.",
+      "example": "You are interested in learning English.",
+      "translation": "",
+      "detail": "Step 1: Learn what prepositions do. They show place, time, ownership, means and method, and they often combine with verbs and adjectives. Step 2: Notice how much they change meaning: The man looked at his book is different from The man looked for his book. Step 3: After a preposition, use a noun (into the bank), a pronoun (with them), or the -ing form of a verb (interested in learning). Step 4: Do not confuse time words with prepositional phrases. Every day, now, today, yesterday and last night are not prepositional phrases. Step 5: Be careful with to. It is a preposition when a noun follows it, as in walking to their school. When a base verb follows it, as in to go, it is part of an infinitive.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.05%3A_Prepositions"
+    },
+    {
+      "level": "A2",
+      "title": "Adjectives and adverbs of manner",
+      "summary": "Adjectives describe nouns and usually come before them, or after be and verbs like look and feel. Adverbs of manner, often ending in -ly, tell how an action is done and usually come after the verb and its object.",
+      "example": "Careless drivers drive carelessly.",
+      "translation": "",
+      "detail": "Step 1: Ask what the word describes. If it describes a person or thing, use an adjective: a careless driver, hot days. Step 2: Put the adjective before the noun, or after be and non-action verbs such as look, smell and feel: The milk smells bad. The girl looks sick. Step 3: Never make an adjective plural: big car, big cars. Step 4: If the word tells how someone does an action, use an adverb of manner: The polite children spoke politely. Ask how? to check. Step 5: Put the adverb after the verb. If the verb has an object, put the adverb after the object: The old man drives his car slowly down the road.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.05%3A_Parts_of_Speech/1.5.08%3A_Adjective_and_Adverbs_of_Manner"
+    },
+    {
+      "level": "A1",
+      "title": "Simple past: regular and irregular verbs",
+      "summary": "Use the simple past for actions that began and ended in the past. Regular verbs add -ed; irregular verbs change form. In negatives, use didn't plus the base form for both kinds.",
+      "example": "We stayed home last night and ate dinner together.",
+      "translation": "",
+      "detail": "Step 1: Use the simple past when an action is finished: My son got up this morning, ate breakfast, and left for school. Step 2: For regular verbs, add -ed: open, opened; wait, waited. Step 3: Learn irregular verbs one by one: go, went; write, wrote; put, put; forget, forgot. Step 4: For the negative, use didn't plus the base form with every subject: She didn't go. Never use the -s form or the past form after didn't. Step 5: For be, use was with I, he, she and it, and were with you, we and they. Step 6: The -ed ending has three sounds: t after sounds like p, k, f, s, sh, ch and x (walked); an extra syllable after t and d (waited); and d after all other sounds (played).",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.09%3A_Simple_Past_Tense"
+    },
+    {
+      "level": "A2",
+      "title": "Past continuous and simple past together",
+      "summary": "Use the past continuous (was or were plus -ing) for a longer action in progress in the past, and the simple past for a shorter action that interrupted it.",
+      "example": "While we were studying, the telephone rang.",
+      "translation": "",
+      "detail": "Step 1: Find the two past actions and decide which one lasted longer. In the example, studying lasted longer and the phone rang at one moment. Step 2: Put the longer action in the past continuous: was or were plus the -ing verb. Step 3: Put the shorter action in the simple past: rang. Step 4: Join the clauses with while or when: My front tire blew out while I was driving home. Step 5: When two actions lasted the same time, use the past continuous for both: While I was ironing my clothes, I was watching a DVD. Step 6: The past continuous can also stress that one action continued for a long time: I was correcting homework papers for four hours last night. This use is less common.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/01%3A_Book_1/1.10%3A_Past_Continuous_Tense"
+    },
+    {
+      "level": "A2",
+      "title": "Modal verbs and the base form",
+      "summary": "Can, could, will, would, may, might, should and must are helping verbs. Always follow them with the base form of the main verb: no to, and no -s, -ing or -ed.",
+      "example": "She should make dinner for her family tonight.",
+      "translation": "",
+      "detail": "Step 1: Choose the modal for your meaning, for example can for ability or must for obligation. Step 2: Put the base form of the main verb after it: I can teach English. Step 3: Do not add -s for he, she or it: He can teach English, not He can teaches. Step 4: Never put to between the modal and the verb: She should make dinner, not She should to make dinner. Step 5: Use the modal itself to make negatives and questions, without do: I can't run very fast. Could she ride a bicycle? Where will you go tomorrow? Step 6: For an action in progress, use the modal plus be plus -ing: I will be sleeping at 2:00 AM tonight. Be is still the base form here.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.05%3A_Modal_Verbs/2.5.01%3A_Modal_Verbs"
+    },
+    {
+      "level": "B1",
+      "title": "Used to, would and could for the past",
+      "summary": "Used to plus the base form describes past situations or habits that no longer exist. Would describes repeated past actions, and could describes repeated past ability.",
+      "example": "When I was a boy, I used to live near my grandparents and I would go fishing with my father.",
+      "translation": "",
+      "detail": "Step 1: Use used to plus the base form for something that was true or happened regularly in the past but is not true now: I used to live in Massachusetts. Step 2: Use would plus the base form for actions that happened again and again in the past: We would always joke around with each other. Step 3: Use could plus the base form for an ability you had again and again in the past: I could walk to my grandparents' house. Step 4: For a single event, use was or were able to, not could. Step 5: For questions with used to, use did and use to: Who did you use to see every day? Native speakers often start a past story with used to and continue it with would.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.05%3A_Modal_Verbs/2.5.08%3A_Past_Modal_Verbs_Used_in_the_Simple_Past_Time"
+    },
+    {
+      "level": "B1",
+      "title": "Must have, might have, should have",
+      "summary": "Use a modal plus have plus a past participle to talk about the past. Must have gives a confident conclusion, might, may or could have give a possibility, and should have means something was right but did not happen.",
+      "example": "You failed the test. You should have studied for it.",
+      "translation": "",
+      "detail": "Step 1: Form the past modal: modal plus have plus past participle, such as must have eaten or should have studied. Step 2: Use must have for a logical conclusion about the past: The candy is gone, so the children must have eaten it. It never shows past obligation. For that, use had to: I had to fix the toilet. Step 3: Use might have, may have or could have when something possibly happened but you are not sure: She might have gone to the doctor's. Step 4: Could have can also mean you had a chance but chose not to act: I could have stayed in Europe, but I decided to return. Step 5: Use should have for a past mistake: You should have slowed down. Use shouldn't have for something done wrongly.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.05%3A_Modal_Verbs/2.5.09%3A_Past_Modals_for_Single_Actions_in_the_Past-__The_Simple_Past_Tense"
+    },
+    {
+      "level": "A2",
+      "title": "Comparatives",
+      "summary": "To compare two things, add -er plus than to one-syllable adjectives and adverbs, change final y to -ier, and use more plus than with longer words. Good and well become better; bad and badly become worse.",
+      "example": "A house is more expensive than a car.",
+      "translation": "",
+      "detail": "Step 1: Count the syllables. For one-syllable words, add -er: tall, taller than. Double a final consonant after one vowel: big, bigger than. Step 2: For adjectives ending in y, change y to i and add -er: busy, busier than; happy, happier than. Step 3: For most words of two or more syllables, use more: more careful than, more expensive than. Adverbs ending in -ly also take more: more carefully than. Step 4: Learn the irregular forms: good and well become better, bad and badly become worse, and far becomes farther or further. Step 5: Fast, hard and late are both adjectives and adverbs, so use faster, harder and later. Fastly is not a word. Step 6: Do not confuse than (comparison) with then (time).",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.06%3A_Comparative_and_Superlative/2.6.02%3A_Comparative_of_Adjectives_and_Adverbs"
+    },
+    {
+      "level": "A2",
+      "title": "Superlatives",
+      "summary": "To compare one thing with a whole group, use the plus -est for short words, the plus -iest for words ending in y, and the most for longer words. The irregular forms are the best and the worst.",
+      "example": "My son is the tallest person in my family.",
+      "translation": "",
+      "detail": "Step 1: Use a superlative when you compare one person or thing with all the others in a group. Step 2: For one-syllable words, add -est and put the before it: old, the oldest; rich, the richest. Double a final consonant after one vowel: flat, the flattest. Step 3: For words ending in y, change y to i and add -est: busy, the busiest; friendly, the friendliest. Step 4: For most longer words and -ly adverbs, use the most: the most careful, the most beautifully. Step 5: Learn the irregular forms: good and well become the best, bad and badly become the worst, and far becomes the farthest or the furthest. Step 6: Often add the group after the superlative: in my family, in America, of all the animals.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/02%3A_Book_2/2.06%3A_Comparative_and_Superlative/2.6.03%3A_Superlative_of_Adjectives_and_Adverbs"
+    },
+    {
+      "level": "A2",
+      "title": "As ... as, the same as, different from",
+      "summary": "Use as plus adjective or adverb plus as to show two things are equal; make the verb negative to show they are not. Use the same as and different from to compare nouns.",
+      "example": "I don't drive as rapidly as my sister does.",
+      "translation": "",
+      "detail": "Step 1: To show equality with an adjective or adverb, put it between as and as: I am as old as my friend Doug. Step 2: To show inequality, make the verb negative: Young people don't usually drive as slowly as old people do. Step 3: To say two whole things are equal, use the same as: My first language is the same as my sister's first language. Step 4: To say they share one feature, put a noun in the middle: Americans speak the same language as Australians. Step 5: For differences between whole things, use different from: America is different from Vietnam. Step 6: For a difference in one feature, use a different plus noun plus from or than: English has a different alphabet from Japanese.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.09%3A_The_Comparative_of_Equals"
+    },
+    {
+      "level": "B1",
+      "title": "Present perfect or simple past?",
+      "summary": "Use the present perfect (have or has plus past participle) for past actions at an unstated time and for actions that started in the past and continue now. If you say when something finished, use the simple past.",
+      "example": "I have lived in Tunisia. I lived there from 1971 to 1973.",
+      "translation": "",
+      "detail": "Step 1: Form the present perfect with have or has plus the past participle: I have eaten, She has gone. Step 2: Use it to introduce a past event without saying when: I have traveled around the world. Step 3: Use it for an action that began in the past and is still true: My wife and I have lived in Seattle for 36 years. Step 4: With a finished time word, change to the simple past. Do not use the present perfect with yesterday, last week, two months ago or when I was a boy. Step 5: Words such as so far, yet, up to now, for, since, already, lately and recently do go with the present perfect. Step 6: In speech, people often introduce a topic with the present perfect and then switch to the simple past for details.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.07%3A_Perfect_Tenses_in_English"
+    },
+    {
+      "level": "B1",
+      "title": "Gerunds or infinitives after verbs",
+      "summary": "Some verbs are followed by a gerund (-ing), such as enjoy, finish and avoid. Others take an infinitive (to plus verb), such as agree, decide and want. A verb after a preposition is always a gerund.",
+      "example": "We plan to buy a new car, and we are looking forward to driving it.",
+      "translation": "",
+      "detail": "Step 1: Learn which verbs take a gerund. Examples include admit, avoid, consider, deny, dislike, enjoy, finish, imagine, miss, postpone, quit and suggest: I dislike working on Sundays. Step 2: Learn which verbs take an infinitive. Examples include agree, afford, decide, expect, hope, learn, need, plan, promise, refuse and want: My son refused to go. Step 3: Some verbs, such as begin, continue, like, love, hate, prefer and start, can take either form: I began going to school when I was six, or I began to go to school. Step 4: After a preposition, use only a gerund: interested in studying, worried about attending, look forward to driving. Step 5: To make an infinitive negative, put not before to: The old man prefers not to drive at night.",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/English_as_a_Second_Language/ESL_Grammar_The_Way_You_Like_It_(Bissonnette)/03%3A_Book_3/3.08%3A_Gerunds_and_Infinitives"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "version": 2,
+  "kind": "grammar",
+  "lang": "hu",
+  "source": "Hungarian Grammar (C. A. Ginever and I. de Györy Ginever, Project Gutenberg), modernized",
+  "license": "Public domain",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Vowel harmony",
+      "summary": "Most suffixes come in a back-vowel form and a front-vowel form, and a word takes the form that matches its vowels. Words whose only vowels are i, í or é usually take front suffixes, but a few common ones (such as híd, cél) take back suffixes.",
+      "example": "A kertben ülök, a házban dolgozom.",
+      "translation": "I sit in the garden, I work in the house.",
+      "detail": "Step 1: sort the vowels. Back vowels are a, á, o, ó, u, ú. Front vowels are e, ö, ő, ü, ű. The vowels i, í and é are neutral. Step 2: look at the word. If it has back vowels (even with i or é mixed in), it takes back suffixes: ház becomes házban, papír becomes papírok. Step 3: if it has front vowels, it takes front suffixes: kert becomes kertben. Step 4: some suffixes have a third, rounded form. After ö, ő, ü or ű in the last syllable you use it: föld becomes földön, but kert becomes kerten. Step 5: words with only neutral vowels usually go front (víz, vizek), but learn the exceptions as you meet them: híd, hidak; cél, célok. Step 6: in compounds and many loanwords the last part decides: sofőr, sofőrök; selyemruha, selyemruhában.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_I"
+    },
+    {
+      "level": "A1",
+      "title": "Plural -k",
+      "summary": "The plural marker is -k, added directly after a vowel and with a linking vowel (-ok, -ak, -ek, -ök) after a consonant. After a number or a word like sok (many), the noun stays singular.",
+      "example": "Három gyerek játszik a kertben, a fák alatt.",
+      "translation": "Three children are playing in the garden, under the trees.",
+      "detail": "Step 1: if the noun ends in a vowel, add -k: autó becomes autók. Step 2: a final a or e becomes long: fa becomes fák, kefe becomes kefék. Step 3: after a consonant, add a linking vowel chosen by vowel harmony: asztal becomes asztalok, kert becomes kertek, gyümölcs becomes gyümölcsök. Some common back words take -ak: ház becomes házak. Step 4: watch for stem changes. Some words shorten a long vowel (madár, madarak; kerék, kerekek), some drop a vowel (lélek, lelkek; ökör, ökrök), and a few short words add v (ló, lovak; kő, kövek). Step 5: after a number or a quantity word, keep the noun singular, and keep the verb singular too: két ember, sok fa, Három ember van a kertben. Step 6: paired body parts and clothing are usually singular: Fáj a lábam means my legs (or foot) hurt.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_III"
+    },
+    {
+      "level": "A1",
+      "title": "Van and its omission",
+      "summary": "In the present tense, he/she/it and they leave out van/vannak when saying what someone is or is like. The verb stays when saying where something is or that it exists, and the negative then becomes nincs/nincsenek.",
+      "example": "Anna orvos, de most nincs a kórházban.",
+      "translation": "Anna is a doctor, but she is not at the hospital now.",
+      "detail": "Step 1: to say what or what kind someone is in the third person present, just put the words together: Anna orvos (Anna is a doctor), A ház nagy (The house is big), A házak nagyok (The houses are big). Step 2: in the first and second person you keep the verb: Fáradt vagyok (I am tired), Diák vagy (You are a student). Step 3: in the past and future the verb always appears: Anna orvos volt, Anna orvos lesz. Step 4: when talking about place or existence, van stays even in the third person: Anna otthon van (Anna is at home), Van tej a hűtőben (There is milk in the fridge). Step 5: for negatives, use nem with the first type (Anna nem orvos) but nincs, plural nincsenek, with the second type: Anna nincs otthon, Nincs tej. Never say nem van.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_XV"
+    },
+    {
+      "level": "A1",
+      "title": "The accusative -t",
+      "summary": "The direct object of a verb takes -t, added directly after a vowel and after many consonants such as l, n, ny, r, s, sz, z, j. After other consonants a linking vowel comes in: -ot, -at, -et, -öt.",
+      "example": "Látok egy madarat és két házat.",
+      "translation": "I see a bird and two houses.",
+      "detail": "Step 1: find the direct object, the thing the verb acts on. Step 2: if it ends in a vowel, add -t, making final a or e long: kávé becomes kávét, alma becomes almát, kefe becomes kefét. Step 3: after l, ly, n, ny, r, s, sz, z, zs or j in most words, add -t directly: asztal becomes asztalt, lány becomes lányt, kés becomes kést. Step 4: after other consonants, add a linking vowel by vowel harmony: kalap becomes kalapot, gyerek becomes gyereket, füst becomes füstöt. Words that take -ak in the plural usually take -at here: ház, házat; madár, madarat. Step 5: stem changes from the plural repeat here: lélek, lelket; ló, lovat; híd, hidat. Step 6: the object can come first or last; the -t shows who does what: Pétert látja Anna means Anna sees Péter. Step 7: in egy pohár víz (a glass of water) only the last noun takes -t: egy pohár vizet.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_III"
+    },
+    {
+      "level": "A1",
+      "title": "Where: in, on, at",
+      "summary": "Location uses -ban/-ben (in), -on/-en/-ön or just -n after a vowel (on), and -nál/-nél (at, by, at someone's place). Most Hungarian towns take -on/-en/-ön instead of -ban/-ben, but foreign cities take -ban/-ben.",
+      "example": "A könyv az asztalon van, Péter a szobában ül, Anna az orvosnál van.",
+      "translation": "The book is on the table, Péter is sitting in the room, Anna is at the doctor's.",
+      "detail": "Step 1: choose the meaning. Inside something: -ban/-ben (a házban, a kertben). On a surface: -n after a vowel (az ajtón), otherwise -on, -en or -ön (az asztalon, a széken, a földön). Next to something, or at a person's place: -nál/-nél (az ablaknál, a barátomnál). Step 2: choose the vowel by vowel harmony. The surface suffix has three forms: -on for back words, -en for front words, -ön when the last vowel is ö, ő, ü or ű. Step 3: a final a or e becomes long: a szoba becomes a szobában, az iskola becomes az iskolában. Step 4: learn place names as you meet them. Budapest, Szeged and most towns in Hungary take the surface form (Budapesten, Szegeden), and so does the country itself (Magyarországon). Foreign places take -ban/-ben (Londonban, Németországban). Step 5: in standard speech do not shorten -ban to -ba; -ba means into.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_V"
+    },
+    {
+      "level": "A2",
+      "title": "Possessive suffixes",
+      "summary": "Instead of words like my and your, Hungarian adds a suffix to the thing owned: -m, -d, -a/-e (or -ja/-je), -nk, -tok/-tek/-tök, -uk/-ük (or -juk/-jük). An i before the suffix shows that several things are owned.",
+      "example": "A testvérem lakása kicsi, de a mi házunk nagy.",
+      "translation": "My sibling's flat is small, but our house is big.",
+      "detail": "Step 1: add the ending for the owner to the thing owned. After a vowel: autóm (my car), autód (your car), autója (his or her car), autónk (our car), autótok (your car, plural owners), autójuk (their car). Step 2: after a consonant, a linking vowel appears: házam, házad, háza, házunk, házatok, házuk; könyvem, könyved, könyve, könyvünk, könyvetek, könyvük. Step 3: in the third person, many words use -ja/-je: kert, kertje; others use just -a/-e: ház, háza. Learn it with the word. Step 4: for several owned things, put i before the ending: házaim (my houses), könyvei (his books), autóik (their cars). Step 5: use a pronoun only for emphasis: az én házam (my house, not yours). Step 6: to name an owner, just put it in front: Péter háza (Péter's house). To say someone has something, use -nak/-nek and van: Péternek van egy háza. Step 7: other suffixes go after the possessive: a házamban (in my house).",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_IV"
+    },
+    {
+      "level": "A2",
+      "title": "Where to and where from",
+      "summary": "Movement uses a set of three pairs that match the location suffixes: -ba/-be (into) and -ból/-ből (out of), -ra/-re (onto) and -ról/-ről (off, from, about), -hoz/-hez/-höz (to someone or something) and -tól/-től (from someone). Use the same row as the location: if you are in Budapesten, you go Budapestre.",
+      "example": "Reggel a boltba megyek, aztán a barátomhoz, és este jövök haza a munkából.",
+      "translation": "In the morning I go to the shop, then to my friend's, and in the evening I come home from work.",
+      "detail": "Step 1: ask which location suffix the place takes. Places that are -ban/-ben use -ba/-be for where to and -ból/-ből for where from: a házban, a házba, a házból. Step 2: places that take -on/-en/-ön use -ra/-re and -ról/-ről: az asztalon, az asztalra, az asztalról; Budapesten, Budapestre, Budapestről. Step 3: people, and places you are next to, use -nál/-nél, -hoz/-hez/-höz and -tól/-től: az orvosnál, az orvoshoz, az orvostól. Step 4: -ról/-ről also means about: a filmről beszélünk (we talk about the film). And -tól/-től often means from a person: levél az anyámtól (a letter from my mother). Step 5: a final a or e becomes long: iskola, iskolába, iskolából. Step 6: with personal endings these become separate words: hozzám (to me), tőled (from you), rólunk (about us), belőle (out of it).",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_V"
+    },
+    {
+      "level": "A2",
+      "title": "Definite and indefinite conjugation",
+      "summary": "A verb with a definite object (the, this, that, a name, a possessed noun, him/her/it) uses the definite endings; a verb with no object or an indefinite object (a, some, a number, a question word) uses the indefinite endings. With me, you and us as object you use the indefinite endings, and I to you has its own ending -lak/-lek.",
+      "example": "Olvasok egy könyvet. Ezt a könyvet olvasom.",
+      "translation": "I am reading a book. I am reading this book.",
+      "detail": "Step 1: check the object. Is it definite? Definite means it has a or az, ez or az (this, that), a possessive suffix, a proper name, or it is őt, őket or magát. Step 2: if yes, use definite endings: olvasom, olvasod, olvassa, olvassuk, olvassátok, olvassák. Front verbs use -em, -ed, -i, -jük, -itek, -ik: nézem, nézi. Step 3: if there is no object, or it is a noun with egy, a number, sok, or a question word like mit, use indefinite endings: olvasok, olvasol, olvas, olvasunk, olvastok, olvasnak. Step 4: verbs ending in s, sz or z double that sound before j: olvas plus ja becomes olvassa. Step 5: when the object is engem, téged, minket or titeket, use the indefinite forms: Anna lát engem. Step 6: when I act on you, use -lak/-lek: látlak (I see you), szeretlek (I love you).",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_IX"
+    },
+    {
+      "level": "A2",
+      "title": "Past tense",
+      "summary": "The past tense is formed with -t or -tt plus personal endings, and it covers both I did and I have done. The definite and indefinite forms are the same in I, but differ elsewhere.",
+      "example": "Tegnap megírtam a levelet, és elküldtem a nagymamámnak.",
+      "translation": "Yesterday I wrote the letter and sent it to my grandmother.",
+      "detail": "Step 1: take the verb stem: vár (wait), ad (give), ír (write), néz (look). Step 2: add -t after many stems ending in l, r, n, ny, j, ly: vártam, írtam. After most other stems and after two consonants, use -tt with a linking vowel in the he/she form: adott, nézett, tanított; with endings: adtam, néztem. Step 3: add the personal endings. Indefinite: vártam, vártál, várt, vártunk, vártatok, vártak. Definite: vártam, vártad, várta, vártuk, vártátok, várták. Step 4: front verbs use front forms: néztem, néztél, nézett; definite nézte, néztük, nézték. Step 5: this one tense covers both English simple past and present perfect. For had done, modern Hungarian usually uses the same form and context; the older pattern with volt, and the old tense vágék described in the book, are no longer used. Step 6: some irregular verbs: van, volt; megy, ment; jön, jött; eszik, evett; iszik, ivott.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_IX"
+    },
+    {
+      "level": "A2",
+      "title": "Comparatives and superlatives",
+      "summary": "Add -bb (after a vowel) or -abb/-obb/-ebb (after a consonant) to make the comparative, and put leg- in front of the comparative to make the superlative. A few common adjectives are irregular, such as jó, jobb; sok, több; szép, szebb.",
+      "example": "Ez a lakás nagyobb, mint az enyém, de a tiéd a legszebb.",
+      "translation": "This flat is bigger than mine, but yours is the most beautiful.",
+      "detail": "Step 1: after a vowel, add -bb, and make a final a or e long: drága becomes drágább, fekete becomes feketébb. Step 2: after a consonant, add a linking vowel: nagy becomes nagyobb, magas becomes magasabb, erős becomes erősebb. Step 3: learn the irregular ones: jó, jobb; sok, több; szép, szebb; kicsi or kis, kisebb; könnyű, könnyebb; hosszú, hosszabb; lassú, lassabb. Step 4: say than with mint: A vonat gyorsabb, mint a busz (The train is faster than the bus). Step 5: as ... as is olyan ... mint: Olyan magas vagyok, mint te. Step 6: for the superlative, put leg- in front: a legnagyobb, a legjobb, a legtöbb. Step 7: when choosing between two, you can add -ik: a nagyobbik (the bigger one). Note: older texts and poetry sometimes use short forms like magasb; in everyday Hungarian always use magasabb.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_VII"
+    },
+    {
+      "level": "B1",
+      "title": "Postpositions",
+      "summary": "Postpositions are separate words placed after a noun, for example alatt (under), mellett (next to), előtt (in front of, before), után (after), nélkül (without). Many have three forms for where, where to and where from, and a few require a case suffix on the noun.",
+      "example": "A macska az asztal alatt alszik, a kutya pedig lefekszik az ajtó elé.",
+      "translation": "The cat is sleeping under the table, and the dog lies down in front of the door.",
+      "detail": "Step 1: put the postposition after the noun, with no suffix on the noun: a ház előtt (in front of the house), az ebéd után (after lunch), pénz nélkül (without money). Step 2: for place words, pick one of three forms. Where: alatt, előtt, mögött, mellett, között, felett. Where to: alá, elé, mögé, mellé, közé, fölé. Where from: alól, elől, mögül, mellől, közül, fölül. Step 3: some postpositions need a case on the noun: -on túl (beyond), -on keresztül (through), -on kívül (outside, besides), -hoz képest (compared with), -val együtt (together with): az erdőn keresztül, Annához képest, a barátommal együtt. Step 4: with pronouns, add personal endings instead of a separate pronoun: alattam (under me), mellette (next to him or her), nélküled (without you). Step 5: some other common ones: óta (since), múlva (in, after a time), szerint (according to), miatt (because of), helyett (instead of): két hét múlva.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_VI"
+    },
+    {
+      "level": "B1",
+      "title": "Imperative and subjunctive",
+      "summary": "The imperative uses -j plus personal endings, and the same forms also serve as a subjunctive after hogy (that) and in wishes. Stems ending in s, sz, z or t change the j: olvass, hozz, láss, írj.",
+      "example": "Kérlek, ülj le, és mondd el, hogy mi történt!",
+      "translation": "Please sit down and tell me what happened!",
+      "detail": "Step 1: take the stem and add -j with endings. Indefinite: várj, várjon, várjunk, várjatok, várjanak; I: várjak. Definite: várd or várjad, várja, várjuk, várjátok, várják. Step 2: change the j after some stems. After s, sz, z, dz the consonant doubles: olvas, olvass; hoz, hozz. After a vowel plus t, it becomes ss: lát, láss; köt, köss. But -ít and a consonant plus t give ts: tanít, taníts; tart, tarts. And st or szt gives ss or ssz: fest, fess; választ, válassz. Step 3: verbal prefixes move after the verb in commands: Ülj le! Menj el! Step 4: for negatives use ne, not nem: Ne menj el! Step 5: use the same forms after hogy when wanting or asking: Azt akarom, hogy gyere (I want you to come). Kérem, hogy várjon (Please wait). Step 6: the polite form is the he/she form: Üljön le, kérem. Step 7: learn irregular ones: menj, gyere (from jön), legyen, egyél, igyál, higgy, tegyél, vegyél.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_IX"
+    },
+    {
+      "level": "B1",
+      "title": "Conditional",
+      "summary": "The conditional adds -na/-ne plus personal endings and means would. The past conditional is the past tense plus volna (would have).",
+      "example": "Ha lenne időm, elutaznék Rómába.",
+      "translation": "If I had time, I would travel to Rome.",
+      "detail": "Step 1: take the stem and add -na for back verbs or -ne for front verbs: várna, nézne (he or she would wait, look). Step 2: add personal endings. Indefinite: várnék, várnál, várna, várnánk, várnátok, várnának. Definite: várnám, várnád, várná, várnánk, várnátok, várnák. Step 3: note that the I form differs: várnék with no object, várnám with a definite object. Step 4: for would have, use the past tense plus volna: vártam volna (I would have waited), elmentünk volna (we would have gone). Step 5: use the conditional in both parts of an if sentence: Ha tudnám, megmondanám (If I knew, I would tell you). Step 6: use it for polite requests: Szeretnék egy kávét (I would like a coffee). Segítenél? (Would you help?) Step 7: the conditional of van is lenne (also volna): Jó lenne. Note: older grammars give várnók for the we definite form; today it is várnánk.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_IX"
+    },
+    {
+      "level": "B1",
+      "title": "The -ik verbs",
+      "summary": "Some verbs end in -ik in the dictionary (he/she form), such as lakik (lives), eszik (eats), dolgozik (works). In the present they differ from ordinary verbs only in the singular: lakom or lakok, laksz, lakik.",
+      "example": "Budapesten lakom, és egy irodában dolgozom.",
+      "translation": "I live in Budapest and work in an office.",
+      "detail": "Step 1: learn the verb with -ik: lakik, dolgozik, eszik, iszik, alszik. Step 2: in the he/she form keep -ik: Anna Budapesten lakik. Step 3: in the I form, the standard and written form ends in -m: lakom, dolgozom, eszem. In everyday speech -k is also very common (lakok, dolgozok); with eszik and iszik keep eszem and iszom. Step 4: in the you form, use the normal -sz or -l ending: laksz, dolgozol. Older texts give lakol here; today laksz is standard, while sibilant stems keep -l: dolgozol, eszel. Step 5: the plural, past tense and other forms are normal: lakunk, laktok, laknak; laktam. Step 6: the old -ik forms in other moods (lakjék, laknék for he or she) are archaic. Today use lakjon and lakna. Laknék now means I would live. Step 7: some -ik verbs have irregular stems: alszik, aludtam; eszik, evett; iszik, ivott.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_IX"
+    },
+    {
+      "level": "B2",
+      "title": "Verbal prefixes and focus",
+      "summary": "Prefixes such as meg-, el-, ki-, be-, le-, fel- attach to the verb and change its meaning or show completion. They separate and move after the verb when another word is in focus, in negation, in commands, and often with auxiliaries.",
+      "example": "Péter tegnap elment, de Anna csak ma ment el.",
+      "translation": "Péter left yesterday, but Anna only left today.",
+      "detail": "Step 1: a prefix adds direction or completion: megy (go), elmegy (go away), bemegy (go in); ír (write), megír (write to the end). Step 2: in a neutral sentence the prefix stays on the verb: Anna elment. Step 3: the stressed word, the focus, goes directly before the verb, and the prefix then moves after it: Anna ma ment el (It was today that Anna left). Step 4: question words act as focus: Ki ment el? Mikor írod meg? Step 5: with nem the prefix also moves: Nem megyek el. Step 6: in commands it moves after the verb: Menj el! Step 7: with an auxiliary such as akar, fog, tud or szeretne, the prefix usually goes before it: El akarok menni. Meg fogom csinálni. Step 8: the same focus rule works without prefixes: A barátom vette a jegyet means it was my friend who bought the ticket.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_XV"
+    },
+    {
+      "level": "B2",
+      "title": "Must, may and can: kell, szabad, lehet",
+      "summary": "Kell (must), szabad (allowed) and lehet (possible) take an infinitive. To say who must do it, add personal endings to the infinitive (kell mennem), or use the -nak/-nek form with a plain infinitive (nekem kell menni).",
+      "example": "Holnap korán kell kelnem, mert dolgoznom kell.",
+      "translation": "I have to get up early tomorrow because I have to work.",
+      "detail": "Step 1: for a general rule, use kell with the plain infinitive: Vigyázni kell (One must be careful). Step 2: to say who must, add personal endings to the infinitive: mennem (I), menned (you), mennie (he or she), mennünk, mennetek, menniük. So: Mennem kell. Step 3: the alternative uses the dative: Nekem kell menni. With a named person: Péternek mennie kell. Step 4: the word just before kell carries the stress: Levelet kell írnom (It is a letter I have to write). Step 5: past and conditional: kellett (had to), kellene or kéne (should): Tanulnod kellene. Step 6: for the future, say Holnap tanulnia kell. The book's form tanulnia fog kelleni is grammatical but now sounds heavy. Step 7: szabad and lehet work the same way: Szabad itt dohányozni? (Is smoking allowed here?). Itt nem lehet parkolni (You can't park here). Note: the old endings -niok and -niök are now -niuk and -niük.",
+      "url": "https://www.gutenberg.org/cache/epub/76725/pg76725-images.html#CHAPTER_IX"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ jobs:
           /usr/bin/python3 tests/check_schema.py
           python3 package_packs.py
           node tests/formats.mjs
+          node tests/anki.mjs
           python3 package_linux.py
           xvfb-run -a /usr/bin/python3 -m tests.linux_smoke --packaged
       - uses: actions/upload-artifact@v4

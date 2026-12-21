@@ -1,0 +1,162 @@
+{
+  "version": 2,
+  "kind": "grammar",
+  "lang": "de",
+  "source": "Willkommen: Deutsch für alle (Claudia Kost and Crystal Sawatzky, University of Alberta)",
+  "license": "CC BY-NC-SA 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Nominative case and articles",
+      "summary": "The subject of a sentence is always in the nominative case. Its article shows the noun's gender: der, die, das for 'the' and ein, eine, ein for 'a'; there is no plural form of ein.",
+      "example": "Das ist ein Buch. Es ist blau.",
+      "translation": "That is a book. It is blue.",
+      "detail": "Step 1: Every German noun is masculine, feminine or neuter, and the definite article shows which: der Tisch, die Lampe, das Buch. Step 2: In the plural all three genders use die: die Tische, die Lampen, die Bücher. Step 3: German has four cases that show what a noun does in the sentence. Start with the nominative. Step 4: Find the subject, the person or thing doing the action or being described: Die Tafel ist weiß. Meine Partnerin heißt Karla. Monique wohnt in Montreal. The subject is always nominative. Step 5: For 'a' or 'an', use the indefinite article: ein for masculine (ein Tisch), eine for feminine (eine Lampe), ein for neuter (ein Buch). Step 6: In the plural there is no indefinite article, just as in English you cannot say 'a books': Das sind Tische.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=84"
+    },
+    {
+      "level": "A1",
+      "title": "Negation with kein and nicht",
+      "summary": "Use kein to negate a noun that would have ein or no article (kein, keine, plural keine). Use nicht to negate other parts of the sentence; its position depends on what you negate.",
+      "example": "Ist das ein Tisch? Nein, das ist kein Tisch.",
+      "translation": "Is that a table? No, that is not a table.",
+      "detail": "Step 1: Look at the noun you want to negate. If it has an indefinite article (ein, eine) or no article at all in the plural, use a form of kein. Step 2: Match kein to the gender: ein becomes kein for masculine and neuter (kein Tisch, kein Buch), eine becomes keine for feminine (keine Lampe). Step 3: In the plural, where there is no ein, use keine: Das sind keine Amerikaner, das sind Kanadier. Step 4: Translate kein as 'not a', 'not any' or 'no'. Step 5: To negate anything else, such as a verb, an adjective, or a noun with der, die or das, use nicht (not). Step 6: The position of nicht changes depending on what you want to negate or stress. You will learn the different positions step by step; for now, remember that kein goes with nouns that would otherwise have ein.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=84"
+    },
+    {
+      "level": "A1",
+      "title": "Noun plurals and dictionary codes",
+      "summary": "German plurals have several patterns and many exceptions, so learn each noun with its plural. Dictionaries show the plural with short codes such as -n, – or -¨.",
+      "example": "die Lampe, -n: Die Lampen sind neu.",
+      "translation": "the lamp, plural -n: The lamps are new.",
+      "detail": "Step 1: Do not try to apply one plural rule. English mostly adds -s, but German has several patterns and too many exceptions to rely on rules. Step 2: Learn the plural together with the noun and its article: das Bücherregal, die Bücherregale. Step 3: When you look a noun up, find the plural code after it. Step 4: Read the codes. die Lampe, -n means add -n: die Lampen. das Fenster, – (a dash) means no ending is added: die Fenster. die Mutter, -¨ means add only an umlaut to the vowel: die Mütter. Step 5: Remember that all plurals use the article die in the nominative, whatever the singular gender. Step 6: Some dictionaries write the full plural form instead of a code; both tell you the same thing.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=84"
+    },
+    {
+      "level": "A1",
+      "title": "Present tense: verb endings",
+      "summary": "Add -e, -st, -t, -en, -t, -en to the verb stem. Stems ending in -t or -d add an extra -e-, stems ending in an s-sound add only -t in the du form, and verbs in -ern such as wandern take -n instead of -en.",
+      "example": "Er arbeitet morgen früh.",
+      "translation": "He is working early tomorrow morning.",
+      "detail": "Step 1: Find the stem by removing -en from the infinitive: spielen gives spiel-. Step 2: Add the endings: ich spiele, du spielst, er/sie/es spielt, wir spielen, ihr spielt, sie/Sie spielen. Step 3: If the stem ends in -t or -d, add -e- before -st and -t so the ending can be heard: du reitest, er arbeitet, ihr findet. The same happens with regnen (es regnet) and öffnen (sie öffnet). Step 4: If the stem ends in an s-sound (-s, -ß, -z, -ss), the du form adds only -t: du heißt, du tanzt, du reist. Step 5: Some infinitives end in -n only, such as wandern. Their wir and sie forms also end in -n (wir wandern), and the ich form is ich wandere.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=96"
+    },
+    {
+      "level": "A1",
+      "title": "Saying what you like with gern",
+      "summary": "To say you like doing something, add gern after the verb; use nicht gern for dislikes and auch gern or auch nicht gern to agree. Gern is not a verb.",
+      "example": "Am Samstag spiele ich gern Fußball.",
+      "translation": "On Saturday I like to play soccer.",
+      "detail": "Step 1: Take a normal sentence about an activity: Helga spielt Fußball. Step 2: Put gern after the conjugated verb and before the rest: Helga spielt gern Fußball (Helga likes to play soccer). Step 3: For something you do not like, use nicht gern: Jonas geht nicht gern in die Schule. Step 4: To agree with someone, add auch: Tom spielt auch gern Fußball. Max geht auch nicht gern in die Schule. Step 5: If the sentence starts with something other than the subject, the verb stays second and gern comes after the subject: Am Samstag spiele ich gern Fußball. Step 6: Never conjugate gern or use it as the main verb. You always need another verb: Ich esse gern (I like to eat).",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=96"
+    },
+    {
+      "level": "A1",
+      "title": "The du imperative",
+      "summary": "For commands to someone you call du, take the du form of the verb, drop the -st ending and leave out du. Verbs with a to ä or au to äu also drop the umlaut; stems in -d or -t add -e.",
+      "example": "Ruh dich aus!",
+      "translation": "Get some rest!",
+      "detail": "Step 1: Use the du imperative with friends, family and fellow students. Step 2: Start from the present-tense du form: du kommst, du nimmst, du trinkst. Step 3: Drop the -st ending and the pronoun: Komm! Nimm! Trink! Step 4: If the verb changes a to ä or au to äu in the du form, drop the umlaut too: du fährst becomes Fahr!, du läufst becomes Lauf! Step 5: If the stem ends in -d or -t, add -e: du arbeitest becomes Arbeite! Step 6: If the stem ends in -s, -ß or -z, drop only the -t: du isst becomes Iss!, du liest becomes Lies!, du tanzt becomes Tanz! Step 7: Separable prefixes still go to the end: Sieh nicht so lange fern! Step 8: Reflexive verbs keep their pronoun: Zieh dich warm an!",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=144"
+    },
+    {
+      "level": "A1",
+      "title": "Personal pronouns in the accusative",
+      "summary": "When a pronoun replaces a direct object, it must be in the accusative: mich, dich, ihn, sie, es, uns, euch, sie/Sie. Only er changes to a different-looking form for third person singular.",
+      "example": "Der Pulli ist sportlich und sehr schick. Ich kaufe ihn.",
+      "translation": "The sweater is sporty and very stylish. I'll buy it.",
+      "detail": "Step 1: Find the direct object, the person or thing that receives the action. It is in the accusative case. Step 2: If you replace that noun with a pronoun, the pronoun must also be accusative. Step 3: Learn the pairs: ich becomes mich, du becomes dich, er becomes ihn, sie stays sie, es stays es, wir becomes uns, ihr becomes euch, and sie/Sie stay sie/Sie. Step 4: Match the pronoun to the grammatical gender of the noun, not to whether it is a person: der Pulli becomes ihn, die Jeans becomes sie. Step 5: Use the forms in everyday questions too: Nimmst du mich mit? (Will you take me along?). Step 6: Remember that the subject of the sentence still uses the nominative forms (ich, du, er).",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=1703"
+    },
+    {
+      "level": "A1",
+      "title": "Going to places: nach or in",
+      "summary": "Use nach for going to a city or a country, and in the expression nach Hause. If the country name has an article, such as die Schweiz or die USA, use in with the accusative instead.",
+      "example": "Am Wochenende fahre ich in die Schweiz.",
+      "translation": "At the weekend I am going to Switzerland.",
+      "detail": "Step 1: English uses 'to' for all destinations, but German chooses different words. Step 2: For a city, use nach: Ich fahre mit dem Zug nach Berlin. Step 3: For most countries, also use nach: Im Sommer fliege ich nach Deutschland. Step 4: For going home, use the fixed expression nach Hause: Ich gehe nach Hause. Step 5: Some country names always have an article, for example der Libanon, die Schweiz and die USA. For these, use in with the article in the accusative: Ich fahre in den Libanon, in die Schweiz, in die USA. Step 6: When you learn a country name, check whether it takes an article, so that you know whether to say nach or in.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/chapter/7-10/"
+    },
+    {
+      "level": "A2",
+      "title": "Adjective endings in the nominative",
+      "summary": "An adjective directly before a noun takes an ending. After der-words (der, dieser, jeder, welcher) the nominative ending is -e, or -en in the plural; after ein-words, masculine and neuter adjectives show the gender themselves (roter, blaues).",
+      "example": "Der lange rote Rock ist neu.",
+      "translation": "The long red skirt is new.",
+      "detail": "Step 1: Only adjectives directly before a noun take endings. Step 2: After a der-word in the nominative, use -e for masculine, feminine and neuter, and -en for plural: der rote Rock, die weiße Bluse, das blaue Hemd, die schwarzen Schuhe. Step 3: The der-words dieser (this), jeder (every) and welcher (which) take the same endings as der, and adjectives after them behave the same way: Dieser schöne blaue Pullover ist neu. Step 4: After an ein-word (ein, kein, mein, dein and so on), the adjective shows the gender: ein roter Rock, eine weiße Bluse, ein blaues Hemd. In the plural, after keine or a possessive, use -en: keine schwarzen Schuhe. Step 5: Give every adjective before the same noun the same ending: die neuen warmen schwarzen Stiefel. Step 6: The colours rosa and lila never take endings.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=126"
+    },
+    {
+      "level": "A2",
+      "title": "Subordinating conjunctions weil, wenn, dass, ob",
+      "summary": "The conjunctions weil (because), wenn (when, if), dass (that) and ob (whether) send the conjugated verb to the end of their clause. With a modal verb, the infinitive comes first and the modal goes last.",
+      "example": "Tim muss viel lernen, weil er schlechte Noten hat.",
+      "translation": "Tim has to study a lot because he has bad grades.",
+      "detail": "Step 1: Use weil to give a reason, wenn for 'when' or 'if', dass for 'that', and ob for 'whether' or a yes/no 'if'. Step 2: Separate the main clause and the dependent clause with a comma. Step 3: In the dependent clause, move the conjugated verb to the very end: ..., weil er schlechte Noten hat. Step 4: If the dependent clause contains a modal verb and another verb, keep the other verb as an infinitive and put the conjugated modal last: Tim denkt, dass er zu viel lernen muss. Step 5: Use ob for indirect yes/no questions: Er fragt seinen Vater, ob er am Samstag Videospiele spielen darf. Step 6: If the dependent clause comes first, the main clause begins with its verb: Wenn Tobias sein Zimmer aufräumt, darf er Skateboard fahren.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=152"
+    },
+    {
+      "level": "A2",
+      "title": "Simple past of haben and sein",
+      "summary": "For past events German usually uses the Perfekt, but haben and sein are normally used in the simple past: war and hatte. The ich and er/sie/es forms are the same.",
+      "example": "Thomas hatte ein total langweiliges Wochenende!",
+      "translation": "Thomas had a totally boring weekend!",
+      "detail": "Step 1: When you talk about the past, you mostly use the perfect tense. Step 2: Make an exception for sein and haben: speakers normally use their simple past forms instead. Step 3: Learn sein: ich war, du warst, er/sie/es war, wir waren, ihr wart, sie/Sie waren. Step 4: Learn haben: ich hatte, du hattest, er/sie/es hatte, wir hatten, ihr hattet, sie/Sie hatten. Step 5: Notice that the ich and er/sie/es forms are identical, with no ending: ich war, sie war; ich hatte, er hatte. Step 6: Use these forms in normal word order, with the verb in second position: Das Essen im Restaurant war sehr gut. Silvia und ihre Freunde waren ein bisschen müde.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=162"
+    },
+    {
+      "level": "A2",
+      "title": "Prepositions for giving directions",
+      "summary": "For directions, in, durch, über and entlang take the accusative, while zu, an ... vorbei and bis zu take the dative. Entlang comes after its noun.",
+      "example": "Die Touristen gehen an der Kirche vorbei.",
+      "translation": "The tourists are walking past the church.",
+      "detail": "Step 1: Decide which preposition describes the route. Step 2: With in (into), durch (through), über (across, over) and entlang (along), use the accusative: in den Zoo, durch die Stadt, über die Brücke. Step 3: Put entlang after the noun: Die Touristen laufen den Fluss entlang. Step 4: With zu (to), an ... vorbei (past) and bis zu (up to, as far as), use the dative: zum Bahnhof, an der Kirche vorbei, bis zur Kreuzung. Step 5: In an ... vorbei, the noun goes between the two parts: am Museum vorbei. Step 6: Learn the contractions: in das becomes ins, zu dem becomes zum, zu der becomes zur, and an dem becomes am. Step 7: Practise with whole phrases, such as ins Museum, zur Universität and am Zoo vorbei, so the case comes automatically.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=216"
+    },
+    {
+      "level": "A2",
+      "title": "Adjective endings in the dative",
+      "summary": "In the dative, an adjective after any der-word or ein-word ends in -en for every gender and the plural. Plural nouns in the dative also add -n, unless the plural ends in -s.",
+      "example": "Mit einem kalten Bier kann man gut relaxen.",
+      "translation": "You can relax well with a cold beer.",
+      "detail": "Step 1: Recognise the dative, for example after mit or as the indirect object. Step 2: Change the article: der and das become dem, die (feminine) becomes der, and plural die becomes den. With ein-words: einem, einer, einem, keinen. Step 3: Give the adjective the ending -en, whatever the gender: dem roten Rock, der weißen Bluse, dem blauen Hemd, den schwarzen Schuhen. Step 4: Use the same -en after ein-words: einem roten Rock, einer weißen Bluse, keinen schwarzen Schuhen. Step 5: Add -n to the plural noun: die Freunde becomes den Freunden, die Bücher becomes den Büchern. Step 6: Do not add -n if the plural ends in -s (den Hobbys), and nothing is added if the plural already ends in -n (den Frauen).",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=174"
+    },
+    {
+      "level": "A2",
+      "title": "Future with werden",
+      "summary": "Form the future with a conjugated form of werden plus an infinitive at the end. When a time word already makes the future clear, Germans usually just use the present tense.",
+      "example": "Nächstes Jahr fahre ich nach Spanien.",
+      "translation": "Next year I am going to Spain.",
+      "detail": "Step 1: Conjugate werden: ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden. Step 2: Put werden in the verb position and the main verb as an infinitive at the end: Ich werde am Sonntag ins Restaurant gehen. Step 3: If another element comes first, werden stays second: Am Sonntag werde ich ins Restaurant gehen. Step 4: In a dependent clause, werden moves to the very end: Ich weiß nicht, wann ich wieder in ein Restaurant gehen werde. Step 5: Prefer the present tense when a time expression such as morgen or nächstes Jahr already shows the future: Morgen besucht Thomas seine Eltern. Step 6: Do not confuse future werden with werden meaning 'to become': Wenn ich groß bin, werde ich Pilotin.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=746"
+    },
+    {
+      "level": "A2",
+      "title": "Wissen or kennen",
+      "summary": "Both verbs mean 'to know'. Use kennen for being familiar with people and places, always with a direct object; use wissen for knowing facts, often followed by a clause with dass, wo or wie.",
+      "example": "Weißt du, wo ich wohne?",
+      "translation": "Do you know where I live?",
+      "detail": "Step 1: Ask what kind of knowing you mean. Step 2: If it is familiarity with a person or a place, use kennen: Kennst du seine Schwester? Ja, ich kenne sie sehr gut. Step 3: Always give kennen a direct object: Finn kennt Amelie seit ein paar Jahren. Step 4: If it is knowledge of a fact or piece of information, use wissen: Finn weiß, dass der Paketdienst immer zwischen 13 und 18 Uhr kommt. Step 5: Wissen is often followed by a dependent clause starting with dass, wo, wann or a similar word, with the verb at the end. It can also take a direct object for a piece of information: Ich weiß deine Telefonnummer nicht. Step 6: Remember that wissen is irregular in the singular: ich weiß, du weißt, er weiß.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=6854"
+    },
+    {
+      "level": "B1",
+      "title": "Adjectives without an article",
+      "summary": "When no article comes before the adjective, the adjective itself takes the ending the der-word would have had: starker Kaffee, kaltes Bier, mit kaltem Bier.",
+      "example": "Ich trinke gern starken Kaffee!",
+      "translation": "I like to drink strong coffee!",
+      "detail": "Step 1: Check whether anything comes before the adjective. If there is no article, the adjective is called unpreceded. Step 2: Since no article shows the gender and case, the adjective takes over the ending of the der-word. Step 3: Nominative: starker Kaffee (der), italienische Salami (die), kaltes Bier (das), frische Brötchen (die). Step 4: Accusative: starken Kaffee (den), italienische Salami, kaltes Bier, frische Brötchen. Step 5: Dative: starkem Kaffee (dem), italienischer Salami (der), kaltem Bier (dem), frischen Brötchen (den). Step 6: Compare with the endings after der-words and ein-words, where the article carries most of the information. Step 7: Unpreceded adjectives are common with food and drink, materials and other uncountable nouns: Von kaltem Bier bekomme ich Bauchschmerzen.",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=742"
+    },
+    {
+      "level": "B1",
+      "title": "Masculine n-nouns",
+      "summary": "A group of masculine nouns adds -n or -en in every case except the nominative singular, for example der Student, den Studenten, dem Studenten.",
+      "example": "Finn gibt dem Studenten sein Buch.",
+      "translation": "Finn gives the student his book.",
+      "detail": "Step 1: Learn that some masculine nouns, called n-nouns, behave differently from other nouns. Step 2: In the nominative singular they look normal: der Student. Step 3: In every other form, singular and plural, add -n or -en: den Studenten (accusative), dem Studenten (dative), des Studenten (genitive), die Studenten (plural). Step 4: Learn the common ones with -n: der Kunde, der Herr, der Name, der Junge, der Kollege, der Nachbar, der Hase. Step 5: Learn the common ones with -en: der Mensch, der Athlet, der Patient, der Polizist, der Präsident, der Tourist, der Elefant. Step 6: Many n-nouns end in -e or name people and animals. Step 7: Do not confuse this with the regular dative plural, where almost all nouns add -n (den Kindern), except plurals in -n or -s (den Frauen, den Autos).",
+      "url": "https://pressbooks.openeducationalberta.ca/willkommen-deutsch/?p=6864"
+    }
+  ]
+}

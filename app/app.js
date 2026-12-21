@@ -31,11 +31,13 @@ $("#theme").onclick=()=>{
   applyTheme()
   if(page==="Settings")render()
 }
-const languages = {es:"Spanish",en:"English",de:"German",hu:"Hungarian"}
+// Names for any language code, e.g. languages.fi is "Finnish".
+const languages=new Proxy({},{get:(_,code)=>typeof code==="string"?langName(code):undefined})
 const icons = {
   Dictionary:"M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21",
   Grammar:"M4 19V5Q4 3 7 3H20V17H7Q2 17 5 21H20M9 8H16M9 12H14",
   Saved:"M6 3H18V21L12 17L6 21Z",
+  Cards:"M8 3H20V17H8ZM4 7V21H16",
   Packs:"M12 3V15M7 10L12 15L17 10M4 16V21H20V16"
 }
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}"/></svg>`
@@ -46,7 +48,16 @@ let page="Dictionary", tab="Meanings", selected, matches=[], entries=[], packs=[
 let grammarLang=localStorage.grammarLang || "es"
 let level=localStorage.grammarLevel || "A1"
 const input=$("input"), language=$("#source"), target=$("#target"), article=$("article")
-target.innerHTML=language.innerHTML='<option value="">All</option>'+Object.entries(languages).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")
+// The From and To menus list the languages that have data installed.
+function fillLanguageSelects(){
+  for(const select of [language,target]){
+    const value=select.value||localStorage[select===language?"source":"target"]||""
+    const list=codes.map(c=>[c,languages[c]]).sort((a,b)=>a[1].localeCompare(b[1]))
+    select.innerHTML='<option value="">All</option>'+list.map(([k,v])=>`<option value="${k}">${escapeText(v)}</option>`).join("")
+    select.value=codes.includes(value)?value:""
+  }
+}
+fillLanguageSelects()
 
 language.value=localStorage.source||""
 target.value=localStorage.target||""
@@ -106,19 +117,22 @@ function search(reset=true){
 function render(){
   $("nav").innerHTML=Object.keys(icons).map(name=>`<button data-page="${name}" class="${name===page?"active":""}">${icon(name)}${name}</button>`).join("")
   $("#layout").classList.toggle("wide",["Packs","Settings"].includes(page))
-  $("form").hidden=["Packs","Grammar","Settings"].includes(page)
+  $("form").hidden=["Packs","Grammar","Settings","Cards"].includes(page)
   const aside=$("aside")
   if(page==="Settings")return showSettings()
   if(page==="Packs") return showPacks()
+  if(page==="Cards") return showCards()
   $("#swap").disabled=language.value===target.value
   if(page==="Grammar"){
     const lang=grammarLang
-    aside.innerHTML='<h3>Pocket grammar</h3>'+Object.entries(languages).map(([id,name])=>`<button class="${id===lang?"active":""}" data-lang="${id}">${name}</button>`).join("")
+    const withGrammar=[...new Set([...Object.keys(library),...grammarPacks.map(p=>p.lang)])]
+    aside.innerHTML='<h3>Pocket grammar</h3>'+withGrammar.map(id=>[id,languages[id]]).sort((a,b)=>a[1].localeCompare(b[1]))
+      .map(([id,name])=>`<button class="${id===lang?"active":""}" data-lang="${id}">${escapeText(name)}</button>`).join("")
     article.innerHTML=`<h2>${languages[lang]} grammar</h2>
       <p class="muted">Choose a level. Review each rule or open the step-by-step explanation.</p>
       <div class="levels" role="group" aria-label="Grammar level">${levels.map(l=>
         `<button data-level="${l}" aria-pressed="${level===l}" class="${level===l?"active":""}">${l}</button>`).join("")}</div>
-      ${library[lang][level].map(([title,rule,...ex])=>
+      ${(library[lang]?.[level]||[]).map(([title,rule,...ex])=>
         `<section class="lesson"><h2>${title}</h2><p>${rule}</p>${example(ex)}
           <details><summary>Step by step</summary><p>${guide[title]}</p></details></section>`).join("")}${externalLessons(lang,level)}`
     return
@@ -141,7 +155,8 @@ function render(){
   article.innerHTML=`
     <div class="${e.word==="andar"?"hero":""}">
       <div class="row"><h3>${languages[e.lang]}</h3>
-      <button id="save" class="save ${isSaved?"active":""}">${icon("Saved")}${isSaved?"Saved":"Save"}</button></div>
+      <div class="row entry-actions">${e.pos==="translation"&&!lookupTerms(e.lang,e.word).size?"":deckPicker(e)}
+      <button id="save" class="save ${isSaved?"active":""}">${icon("Saved")}${isSaved?"Saved":"Save"}</button></div></div>
       <h1>${escapeText(e.word)}</h1>
       <div class="meta"><span class="pill">${escapeText(e.pos)}</span>${e.irregular?'<span class="pill">Irregular</span>':""}<span class="muted">${e.ipa||""}</span></div>
     </div>
@@ -210,10 +225,9 @@ async function refresh(){
   const stored=await store("getAll")
   packs=stored.filter(p=>!p.kind)
   const updated=stored.filter(p=>p.kind)
-  if(updated.length||additions.length){
-    additions=updated
-    indexResources()
-  }
+  // Reindex every time: a definition pack can add a language as well.
+  additions=updated
+  indexResources()
   indexEntries()
   search(false)
 }

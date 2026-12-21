@@ -42,7 +42,9 @@ const star=context.fflate.zipSync({
 })
 assert.equal((await read("star.zip",star)).entries.dog[0],"kutya")
 const members=unpack(fs.readFileSync("dist/lexicache-packs.zip"),"lexicache-packs.zip")
-assert.equal(members.length,24)
+// Every shipped JSON pack except the schema and the legacy fixture is importable from the ZIP.
+const shipped=fs.readdirSync("app/packs").filter(f=>f.endsWith(".json")&&!f.endsWith(".schema.json")&&f!=="spanish.json")
+assert.equal(members.length,shipped.length)
 console.log("StarDict and LexiCache ZIP checks passed")
 
 const sample=name=>read(name,fs.readFileSync("docs/examples/"+name))

@@ -1,7 +1,7 @@
-LexiCache Free Use License 1.0
+LexiCache Free Use License 1.1
 
 Copyright (c) 2026 LexiCache contributors
-Original creator for permission requests: BKris2315
+Original creator: BKris2315
 
 1. Scope
 
@@ -25,17 +25,18 @@ collaboration with open-source projects. You may publish free forks.
 You may distribute the Work alongside open-source software if the licenses
 are compatible and these terms remain in effect for the Work.
 
-3. Sales and paid products require prior agreement
+3. Noncommercial use only
 
-Without an explicit prior written agreement with the original creator,
-you may not offer for sale, sell, rent, license for a fee or otherwise
+You may not use the Work, or any part of it, for commercial purposes.
+You may not offer for sale, sell, rent, license for a fee or otherwise
 require payment or other consideration for the Work or any part of it,
 including a modified version. You may not develop, incorporate or supply
-the Work as part of a product or service intended for sale or paid access.
-This includes paid downloads, subscriptions, paid hosting, paid features,
-bundles, preinstalled copies on products for sale and rebranded editions.
-The restriction applies even if the Work is listed as free within a paid
-offering, or if payment is collected by someone else.
+the Work as part of a product or service intended for sale, paid access
+or other commercial advantage. This includes paid downloads,
+subscriptions, paid hosting, paid features, bundles, preinstalled copies
+on products for sale and rebranded editions. The restriction applies even
+if the Work is listed as free within a paid offering, or if payment is
+collected by someone else.
 
 Voluntary donations are allowed when they provide no special access,
 features or other benefit in return. Using the Work as a tool in a class
@@ -43,9 +44,9 @@ or workplace is allowed if the Work itself is not supplied as part of a
 paid offering. Independently created works do not become subject to this
 license merely because the author used LexiCache as a reference.
 
-A written agreement must identify the uses it authorizes. It cannot grant
-rights held by others without their authorization. Obtain any additional
-permissions required from other rights holders.
+Separately licensed materials distributed with the Work, including those
+under Creative Commons NonCommercial licenses, remain subject to their own
+terms in addition to this section.
 
 4. Redistribution
 

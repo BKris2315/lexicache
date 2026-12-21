@@ -1,0 +1,153 @@
+{
+ "version": 2,
+ "kind": "grammar",
+ "lang": "es",
+ "source": "Trayectos: A Global Spanish Curriculum (Gabriela C. Zapata et al., COERLL, UT Austin)",
+ "license": "CC BY-SA 4.0; some sections adapted from Spanish Grammar in Context, CC BY-NC-SA 4.0",
+ "lessons": [
+  {
+   "level": "A1",
+   "title": "Subject pronouns and ser",
+   "summary": "Ser (to be) changes form for each subject: soy, eres, es, somos, sois, son. Spanish usually drops the subject pronoun, because the verb ending already shows who the subject is.",
+   "example": "Efraín es carismático y activo. Es de Killeen, Texas.",
+   "translation": "Efraín is charismatic and active. He is from Killeen, Texas.",
+   "detail": "Step 1: Learn the subject pronouns. Singular: yo (I), tú (you, informal), vos (you, informal, used mainly in Argentina and Uruguay), usted (you, formal), él/ella (he/she). Plural: nosotros/nosotras (we), vosotros/vosotras (you all, informal, only in Spain), ustedes (you all; formal and informal in Latin America, formal in Spain), ellos/ellas (they). Step 2: Learn the present tense of ser: yo soy, tú eres, vos sos, usted/él/ella es, nosotros somos, vosotros sois, ustedes/ellos/ellas son. Step 3: Use ser to introduce and describe people, things, animals and places, and to say where someone is from (ser de). Step 4: Leave out the pronoun unless the subject would be unclear or you want to stress it. Es de Texas is enough. Step 5: To make the sentence negative, put no before the verb: Ellas no son responsables.",
+   "url": "https://trayectosoer.org/v1/mod0/gramatica-estructura-1/"
+  },
+  {
+   "level": "A1",
+   "title": "Gender, number and articles",
+   "summary": "Every noun is masculine or feminine, and the article must match it: el/un for masculine, la/una for feminine, and los/unos or las/unas in the plural. Endings help, but words such as el día, el mapa, la mano and la clase break the pattern.",
+   "example": "Necesito el libro y la calculadora para la clase.",
+   "translation": "I need the book and the calculator for the class.",
+   "detail": "Step 1: Gender is a grammar feature. It does not mean Spanish speakers think things are male or female. Step 2: Use el (the) or un (a) with masculine nouns, and la (the) or una (a) with feminine nouns: el niño, la puerta, un escritorio, una niña. Step 3: Use endings as clues. Nouns ending in -ión, -tad and -dad are feminine: la canción, la amistad, la ciudad. Many nouns ending in -ma or -ta are masculine: el tema, el poema, el planeta. Step 4: Some nouns for people have one form, and only the article shows gender: el/la estudiante, el/la dentista. Step 5: Many words break the patterns, so learn every new noun together with its article. Step 6: For the plural, change the article (el to los, la to las, un to unos, una to unas). Add -s to a noun ending in a vowel and -es to a noun ending in a consonant: libros, universidades.",
+   "url": "https://trayectosoer.org/v1/mod1/gramatica-estructura-1/"
+  },
+  {
+   "level": "A1",
+   "title": "Present tense of -ar verbs",
+   "summary": "Drop -ar and add -o, -as, -a, -amos, -áis, -an. The Spanish present can also describe actions happening right now or planned for the near future.",
+   "example": "Carolina trabaja mañana en la biblioteca.",
+   "translation": "Carolina will work in the library tomorrow.",
+   "detail": "Step 1: The infinitive is the dictionary form of the verb. In Spanish it ends in -ar, -er or -ir. Verbs in -ar are the largest group. Step 2: Remove -ar to find the stem: ayudar gives ayud-. Step 3: Add the ending that matches the subject: yo ayudo, tú ayudas, vos ayudás, usted/él/ella ayuda, nosotros ayudamos, vosotros ayudáis, ustedes/ellos/ellas ayudan. Step 4: Use the present for daily or general actions: Efraín estudia en la biblioteca todos los días. Step 5: Unlike English, the same form can mean an action going on now (Amy y Eileen ayudan a Carolina, Amy and Eileen are helping Carolina) or a future plan (Carolina trabaja mañana). Step 6: Practise with common verbs such as hablar, estudiar, necesitar, buscar, llegar and tomar.",
+   "url": "https://trayectosoer.org/v1/mod1/hablemos-de-gramatica-estructura-2/"
+  },
+  {
+   "level": "A1",
+   "title": "Possessive adjectives",
+   "summary": "Mi, tu, su, nuestro and vuestro agree in number with the thing owned, not with the owner. Nuestro and vuestro also agree in gender.",
+   "example": "Nuestras aulas son muy cómodas.",
+   "translation": "Our classrooms are very comfortable.",
+   "detail": "Step 1: Learn the forms: mi(s) my, tu(s) your, su(s) his, her or your (formal), nuestro/a(s) our, vuestro/a(s) your (plural, Spain), su(s) their or your (plural). Step 2: Look at the thing owned. If it is plural, add -s: mi libro, mis libros. Step 3: The owner does not change the form. Carlos busca sus libros uses sus because libros is plural, even though Carlos is one person. Step 4: Nuestro and vuestro also change for gender: nuestra aula, nuestros profesores. Step 5: Su can mean his, her, its, their or your (formal). Use context to decide: Los hijos de Carmen estudian en Texas. Sus hijos son muy inteligentes.",
+   "url": "https://trayectosoer.org/v1/mod2/hablemos-de-gramatica-estructura-1/"
+  },
+  {
+   "level": "A1",
+   "title": "Describing with adjectives",
+   "summary": "Descriptive adjectives agree with the noun in gender and number, and they usually come after the noun. Some adjectives, such as amable and grande, have one form for both genders.",
+   "example": "Ellos son muy divertidos y graciosos.",
+   "translation": "They are a lot of fun and very funny.",
+   "detail": "Step 1: An adjective describes a person, place or thing: alto (tall), simpático (friendly), aburrido (boring). Step 2: Match the gender of the noun. Use -o for masculine and -a for feminine: un chico tímido, una chica tímida. Step 3: Match the number. Add -s for plural: Ellos son divertidos. Step 4: Some adjectives have one form for both genders, for example amable, grande and optimista. Step 5: Put the adjective after the noun, which is the usual order: la familia lejana, mi familia mexicana. Step 6: Use ser with adjectives to describe what someone is like: La familia de Mariana es muy amable. Step 7: Words for the same idea vary by country. In Mexico güero is used for rubio (blond), and flojo for perezoso (lazy).",
+   "url": "https://trayectosoer.org/v1/mod2/hablemos-de-gramatica-estructura-1/"
+  },
+  {
+   "level": "A1",
+   "title": "Present tense of -er and -ir verbs",
+   "summary": "Drop -er and add -o, -es, -e, -emos, -éis, -en. Drop -ir and add -o, -es, -e, -imos, -ís, -en. The two groups differ only in the nosotros and vosotros forms.",
+   "example": "En mis clases, leo muchos libros y escribo muchos ensayos.",
+   "translation": "In my classes I read many books and write many essays.",
+   "detail": "Step 1: Find the stem by removing -er or -ir: comer gives com-, vivir gives viv-. Step 2: For -er verbs, add: yo como, tú comes, vos comés, usted/él/ella come, nosotros comemos, vosotros coméis, ustedes/ellos/ellas comen. Step 3: For -ir verbs, add: yo vivo, tú vives, vos vivís, usted/él/ella vive, nosotros vivimos, vosotros vivís, ustedes/ellos/ellas viven. Step 4: Compare the two tables. Only nosotros (-emos or -imos) and vosotros (-éis or -ís) differ. Step 5: Practise with everyday verbs: aprender, beber, correr, leer, vender (-er) and asistir, compartir, escribir, imprimir (-ir). Step 6: As with -ar verbs, the present can describe habits: Los estudiantes asisten a clase todos los días.",
+   "url": "https://trayectosoer.org/v1/mod2/hablemos-de-gramatica-estructura-2/"
+  },
+  {
+   "level": "A1",
+   "title": "Gustar: saying what you like",
+   "summary": "Gustar agrees with the thing that is liked, not with the person: me gusta for one thing or an infinitive, me gustan for plural things. The person is shown by an indirect object pronoun (me, te, le, nos, os, les).",
+   "example": "No me gustan las tareas de la casa, pero me gusta planchar.",
+   "translation": "I don't like household chores, but I like ironing.",
+   "detail": "Step 1: Do not conjugate gustar like hablar. To say you like the apartment, say me gusta el apartamento, not yo gusto. Step 2: Choose the pronoun for the person who likes: me (me), te (you), le (him, her, you formal), nos (us), os (you all, Spain), les (them, you all). Step 3: Look at what is liked. Use gusta with one thing or with an infinitive: me gusta la clase, nos gusta cocinar. Use gustan with plural things: te gustan los libros. Step 4: For a negative, put no before the pronoun: No me gusta limpiar el baño. Step 5: You may add a phrase with a for emphasis or clarity: A mí me gusta el apartamento. A ella le gustan los libros. Step 6: Other verbs of liking and disliking work the same way.",
+   "url": "https://trayectosoer.org/v1/mod3/hablemos-de-gramatica-estructura-1/"
+  },
+  {
+   "level": "A1",
+   "title": "Verbs irregular in the yo form",
+   "summary": "Some common verbs are irregular only in the yo form: pongo, hago, traigo, salgo, doy. Tener, venir and decir also have a -go yo form, and they change their stem in other persons too.",
+   "example": "Yo hago la comida y pongo la ropa en la lavadora.",
+   "translation": "I make the food and put the clothes in the washing machine.",
+   "detail": "Step 1: Learn the yo forms that end in -go: poner gives pongo, hacer gives hago, traer gives traigo, salir gives salgo. Step 2: Dar has the yo form doy. Step 3: All other persons of these verbs are regular: pones, haces, traes, sales, das. Step 4: Tener and venir have a -go yo form (tengo, vengo) and change e to ie in the other singular forms and in ellos: tienes, tiene, tienen; vienes, viene, vienen. Nosotros stays regular: tenemos, venimos. Step 5: Decir has digo and changes e to i: dices, dice, dicen, but decimos. Step 6: Memorize the yo form of each new verb, because you cannot predict it from the infinitive.",
+   "url": "https://trayectosoer.org/v1/mod3/hablemos-de-gramatica-estructura-2/"
+  },
+  {
+   "level": "A2",
+   "title": "Ir and ir a + infinitive",
+   "summary": "Ir (to go) is irregular: voy, vas, va, vamos, vais, van. Use ir a + place to say where someone is going, and ir a + infinitive to talk about future plans.",
+   "example": "Esta noche vamos a estudiar porque vamos a tener dos exámenes.",
+   "translation": "Tonight we are going to study because we are going to have two exams.",
+   "detail": "Step 1: Learn the present of ir: yo voy, tú/vos vas, usted/él/ella va, nosotros vamos, vosotros vais, ustedes/ellos/ellas van. Step 2: To say where someone goes, use ir + a + place: Voy a la escuela. ¿A dónde van ellos? Step 3: Remember that a + el becomes al: Vamos al cine. Step 4: To talk about plans, use ir + a + infinitive. Only ir changes; the second verb stays in the infinitive: Juan va a comprar comida. Step 5: Add a time word to make the plan clear: mañana, esta noche, la próxima semana. Step 6: Ask about plans with ¿Qué vas a hacer? or ¿Qué van a hacer mañana?",
+   "url": "https://trayectosoer.org/v2/mod1/hablemos-de-gramatica-estructura-1/"
+  },
+  {
+   "level": "A2",
+   "title": "Reflexive verbs for daily routines",
+   "summary": "A reflexive verb has a pronoun that refers back to the subject (me, te, se, nos, os, se), as in me levanto. The pronoun goes before the conjugated verb, and in a negative sentence it goes between no and the verb.",
+   "example": "Yo me levanto a las seis y luego me ducho.",
+   "translation": "I get up at six and then I take a shower.",
+   "detail": "Step 1: Reflexive verbs show that the subject does the action to or for itself. They are common for routines: levantarse, ducharse, lavarse, peinarse, ponerse la ropa. Step 2: In the infinitive, -se marks the verb as reflexive: levant + ar + se. Step 3: Drop -se and conjugate the verb as usual: levantar gives levanto, levantas, levanta. Step 4: Add the pronoun that matches the subject: yo me levanto, tú te levantas, él/ella/usted se levanta, nosotros nos levantamos, vosotros os levantáis, ellos/ellas/ustedes se levantan. Step 5: Put the pronoun before the conjugated verb: Amy siempre se levanta tarde. Step 6: In a negative sentence, the order is no + pronoun + verb: Amy no se levanta a las seis. Step 7: You already know one: me llamo (my name is).",
+   "url": "https://trayectosoer.org/v2/mod1/hablemos-de-gramatica-estructura-2/"
+  },
+  {
+   "level": "A2",
+   "title": "Comparatives",
+   "summary": "Use más ... que for more than, menos ... que for less than, and tan ... como for as ... as. Say mejor and peor, not más bueno or más malo.",
+   "example": "La clase de español es tan fácil como la clase de anatomía.",
+   "translation": "The Spanish class is as easy as the anatomy class.",
+   "detail": "Step 1: Decide the type of comparison: more (>), less (<) or equal (=). Step 2: For more, use más + adjective, adverb or noun + que: Las clases de Amy son más difíciles que nuestras clases. Step 3: For less, use menos ... que: El español es menos complicado que la física. Step 4: For equal qualities, use tan + adjective or adverb + como: tan fácil como. Step 5: For equal amounts of a noun, use tanto, tanta, tantos or tantas + noun + como, matching the noun in gender and number. Step 6: For better and worse, use mejor and peor. Más bueno, más bien, más malo and más mal are incorrect in standard Spanish: El equipo de Estados Unidos es mejor que el equipo de Argentina. Step 7: Remember that adjectives still agree with their noun.",
+   "url": "https://trayectosoer.org/v2/mod1/hablemos-de-gramatica-estructura-3/"
+  },
+  {
+   "level": "A2",
+   "title": "Superlatives",
+   "summary": "To say the most or the least, use el/la/los/las + (noun) + más/menos + adjective + de. For the best and the worst, use mejor(es) and peor(es) before the noun.",
+   "example": "La clase de gramática es la más difícil de todas.",
+   "translation": "The grammar class is the most difficult of all.",
+   "detail": "Step 1: A superlative compares one thing with a whole group. Step 2: Start with a definite article that matches the noun: el, la, los or las. Step 3: Add the noun (you can leave it out if it is clear), then más or menos, then the adjective: la clase más difícil. Step 4: Introduce the group with de: la forma de transporte menos cara de la ciudad. Step 5: For best and worst, do not use más or menos. Put mejor or peor before the noun and add -es for plural: los peores problemas del mundo, la mejor clase del semestre. Step 6: Check agreement: the article and the adjective must match the noun in gender and number.",
+   "url": "https://trayectosoer.org/v2/mod1/hablemos-de-gramatica-estructura-3/"
+  },
+  {
+   "level": "A2",
+   "title": "Stem-changing verbs",
+   "summary": "In some verbs the stem vowel changes in the present: e to ie (pensar, pienso), o or u to ue (poder, puedo; jugar, juego), e to i (pedir, pido). The change happens in all forms except nosotros, vosotros and vos.",
+   "example": "Estoy enferma y no puedo ir a la clase hoy.",
+   "translation": "I am sick and I can't go to class today.",
+   "detail": "Step 1: Every verb has a stem and an ending: pens-ar, volv-er, ped-ir. Step 2: Stem-changing verbs change a vowel in the stem. There are three types: e to ie, o or u to ue, and e to i. Step 3: Picture a boot shape on the conjugation table. The forms inside the boot change: yo pienso, tú piensas, él piensa, ellos piensan. Step 4: The forms outside the boot keep the original vowel: nosotros pensamos, vosotros pensáis, vos pensás. Step 5: Common e to ie verbs: empezar, entender, preferir, querer. Common o to ue verbs: poder, volver, dormir. Step 6: Poder works like English can and is followed by an infinitive: ¿Me puedes pasar tus notas? Step 7: Reflexive stem changers keep the pronoun: me visto, te vistes.",
+   "url": "https://trayectosoer.org/v2/mod2/hablemos-de-gramatica-estructura-1/"
+  },
+  {
+   "level": "A2",
+   "title": "Estar and the present progressive",
+   "summary": "Use estar for position, location, condition and emotion, and with a present participle (-ando, -iendo) for actions in progress (P.L.A.C.E.). Ser, not estar, is used to describe what someone is like and where they are from.",
+   "example": "Dylan está poniendo los globos en la mesa.",
+   "translation": "Dylan is putting the balloons on the table.",
+   "detail": "Step 1: Learn estar: estoy, estás, está, estamos, estáis, están. Step 2: Remember the uses with P.L.A.C.E. Position: Los platos están arriba. Location: Estamos en la clase. Condition: Estoy cansada. Emotion: Están nerviosos. Step 3: The E also stands for actions in progress: estar + present participle. Step 4: To make the participle, drop -ar and add -ando (estudiando), or drop -er or -ir and add -iendo (vendiendo, abriendo). Step 5: Use the progressive for what is happening at the moment of speaking: Aimar está estudiando. Step 6: Spanish can also use the simple present for actions in progress: ¿Qué haces? and ¿Qué estás haciendo? both mean What are you doing? Step 7: Keep ser for description and origin, as in the earlier ser lesson.",
+   "url": "https://trayectosoer.org/v2/mod2/hablemos-de-gramatica-estructura-2/"
+  },
+  {
+   "level": "A2",
+   "title": "The preterite: regular verbs",
+   "summary": "The preterite tells about completed past actions with a clear beginning and end. Regular -ar endings are -é, -aste, -ó, -amos, -asteis, -aron. Regular -er and -ir endings are -í, -iste, -ió, -imos, -isteis, -ieron.",
+   "example": "Anoche cociné y después comí con mi familia.",
+   "translation": "Last night I cooked and then I ate with my family.",
+   "detail": "Step 1: Spanish has two simple past tenses. The preterite is for finished actions, events on a timeline, or a series of past actions. Step 2: For -ar verbs, drop -ar and add: cociné, cocinaste, cocinó, cocinamos, cocinasteis, cocinaron. Step 3: For -er and -ir verbs, drop the ending and add: comí, comiste, comió, comimos, comisteis, comieron. Recibir works the same: recibí, recibió, recibieron. Step 4: Watch the written accents. Cociné (I cooked) and cocinó (he cooked) differ only by the accent and the final vowel. Step 5: Use time expressions that point to a finished moment: anoche, el año pasado, la semana pasada, de repente, primero, finalmente.",
+   "url": "https://trayectosoer.org/v2/mod3/hablemos-de-gramatica-estructura-1/"
+  },
+  {
+   "level": "A2",
+   "title": "The preterite: irregular verbs",
+   "summary": "Many common verbs are irregular in the preterite. Ser and ir share the same forms (fui, fue, fueron), and strong preterites like tener (tuve) and estar (estuve) have completely new stems.",
+   "example": "Primero fuimos a la playa y allí vimos muchas cosas nuevas.",
+   "translation": "First we went to the beach, and there we saw many new things.",
+   "detail": "Step 1: Ser and ir have the same preterite forms: fui, fuiste, fue, fuimos, fuisteis, fueron. Context shows which verb is meant. Step 2: Dar and ver have short forms: di, dio; vi, vio. Step 3: Some verbs change spelling only in the yo form, to keep the sound: -car to -qué (toqué), -gar to -gué (llegué), -zar to -cé (comencé). Step 4: Leer changes i to y in the third person: leyó, leyeron. Step 5: Stem changes happen only in -ir verbs and only in the third person: durmió, durmieron. Verbs in -ar and -er keep their stem: volví, volvió. Step 6: Strong preterites have a new stem: tuve, estuve, anduve, quise, traje. Step 7: Learn these by group, because they are among the most frequent verbs.",
+   "url": "https://trayectosoer.org/v2/mod3/hablemos-de-gramatica-estructura-2/"
+  }
+ ]
+}

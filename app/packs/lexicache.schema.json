@@ -9,7 +9,7 @@
     "license": {"$ref": "#/$defs/text"}
   },
   "$defs": {
-    "language": {"enum": ["es", "en", "de", "hu"]},
+    "language": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$", "description": "ISO 639 language code, optionally with a script or region subtag"},
     "text": {"type": "string", "pattern": "\\S"},
     "url": {"type": "string", "pattern": "^https://[a-zA-Z0-9.-]+/[^\\s<>\"']*$"},
     "terms": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
@@ -73,14 +73,6 @@
           "propertyNames": {"allOf": [{"$ref": "#/$defs/text"}, {"not": {"pattern": "\\u0000"}}]},
           "additionalProperties": {"$ref": "#/$defs/terms"}
         }
-      },
-      "not": {
-        "anyOf": [
-          {"properties": {"lang": {"const": "de"}, "target": {"const": "de"}}},
-          {"properties": {"lang": {"const": "es"}, "target": {"const": "es"}}},
-          {"properties": {"lang": {"const": "hu"}, "target": {"const": "hu"}}},
-          {"properties": {"lang": {"const": "en"}, "target": {"const": "en"}}}
-        ]
       }
     },
     {
@@ -103,6 +95,21 @@
           "maxProperties": 200000,
           "propertyNames": {"allOf": [{"$ref": "#/$defs/text"}, {"not": {"pattern": "\\u0000"}}]},
           "additionalProperties": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/thesaurusGroup"}}
+        }
+      }
+    },
+    {
+      "required": ["kind", "url", "entries"],
+      "properties": {
+        "version": {"const": 2},
+        "kind": {"const": "topics"},
+        "url": {"anyOf": [{"$ref": "#/$defs/url"}, {"type": "null"}]},
+        "entries": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 500,
+          "propertyNames": {"$ref": "#/$defs/text"},
+          "additionalProperties": {"allOf": [{"$ref": "#/$defs/terms"}, {"maxItems": 5000}]}
         }
       }
     }

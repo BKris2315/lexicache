@@ -1,0 +1,162 @@
+{
+  "version": 2,
+  "kind": "grammar",
+  "lang": "de",
+  "source": "Grimm Grammar (COERLL, University of Texas at Austin), the reference grammar of Deutsch im Blick",
+  "license": "CC BY 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Noun gender",
+      "summary": "Every German noun is masculine (der), feminine (die) or neuter (das), and you must learn the gender with the noun. Natural gender often matches, but many genders are arbitrary, and some endings give strong hints.",
+      "example": "Der Vater und die Mutter kaufen das Messer.",
+      "translation": "The father and the mother buy the knife.",
+      "detail": "Step 1: Learn every noun together with its article: der Tisch (table), die Tür (door), das Messer (knife). Step 2: For people, grammatical gender usually matches natural gender: der Vater, die Mutter, der Sohn, die Tochter. Step 3: For things, gender is often random, so memorise it like a spelling. Step 4: Use endings as hints. Nouns ending in -ling, -us, -mus or -or are often masculine (der Materialismus). Nouns ending in -in, -ion, -ung, -heit, -keit, -schaft, -ei, -ur, -ik, -tät, -anz, -enz or -ie are feminine (die Nation, die Gesundheit). Nouns ending in -chen, -lein, -tum, -ment or -um are neuter (das Medikament, das Käppchen). Step 5: Expect a few nouns with disputed gender, especially loanwords: in northern Germany people say das Joghurt, in the south der Joghurt.",
+      "url": "https://coerll.utexas.edu/gg/gr/no_02.html"
+    },
+    {
+      "level": "A1",
+      "title": "Present tense of regular verbs",
+      "summary": "Regular verbs keep their stem and add the endings -e, -st, -t, -en, -t, -en. If the stem ends in -d or -t, add an extra -e- before -st and -t.",
+      "example": "Ich spiele nicht. Ich arbeite.",
+      "translation": "I am not playing. I am working.",
+      "detail": "Step 1: Take the infinitive and remove -en to find the stem: spielen gives spiel-. Step 2: Add the personal endings: ich spiele, du spielst, er/sie/es spielt, wir spielen, ihr spielt, sie spielen. Step 3: If the stem ends in -d or -t, insert -e- so the ending can be heard: du arbeitest, er arbeitet, ihr findet. Step 4: Use formal Sie with the same form as the third person plural: Sie arbeiten. Step 5: Remember that German has only one present tense. Der Esel singt means both 'the donkey sings' and 'the donkey is singing'. Step 6: To stress that something is happening right now, add a word such as gerade, im Moment or zur Zeit: Sie jagt im Moment zwei Mäuse (she is chasing two mice at the moment).",
+      "url": "https://coerll.utexas.edu/gg/gr/v_02.html"
+    },
+    {
+      "level": "A1",
+      "title": "Accusative case",
+      "summary": "The direct object of a sentence is in the accusative case. Only the masculine article changes (der becomes den, ein becomes einen); feminine, neuter and plural look the same as the nominative.",
+      "example": "Und natürlich gibt es auch einen süßen Königssohn!",
+      "translation": "And of course there is also a cute prince!",
+      "detail": "Step 1: Find the direct object, the person or thing that directly receives the action: Aschenputtel verliert ihre Mutter (Cinderella loses her mother). Step 2: Put its article in the accusative. Masculine: den Königssohn, einen Königssohn, keinen Königssohn. Feminine stays die/eine/keine Mutter. Neuter stays das/ein/kein Mädchen. Plural stays die/keine Kleider, and there is no plural form of ein. Step 3: Remember that es gibt (there is, there are) always takes the accusative: Es gibt einen Königssohn. Step 4: Use the accusative after the prepositions durch, für, gegen, ohne and um, even when there is no direct object: durch die Hintertür (through the back door), ohne den Schuh (without the shoe). Step 5: When in doubt, ask 'wen oder was?' (whom or what?) about the verb; the answer is the accusative.",
+      "url": "https://coerll.utexas.edu/gg/gr/cas_03.html"
+    },
+    {
+      "level": "A1",
+      "title": "Separable verbs",
+      "summary": "Many verbs have a prefix such as an-, auf-, ein- or mit- that splits off and goes to the end of a main clause. In a subordinate clause, or after a modal verb, the prefix stays attached.",
+      "example": "Er lädt natürlich auch Schneewittchen ein.",
+      "translation": "He invites Snow White as well, of course.",
+      "detail": "Step 1: Recognise the prefix. Most separable prefixes were originally prepositions: ab- (away), an- (towards), auf- (up), aus- (out), ein- (in), mit- (along), nach- (after), vor- (forward), weg- (away). Step 2: In a statement or question, conjugate the verb stem in its normal place and move the prefix to the very end: einladen gives Er lädt Schneewittchen ein. Step 3: Questions work the same way: Wer spielt den Film vor? Step 4: With a modal verb, the whole verb stays together as an infinitive at the end: Chef will den Film vorspielen. Step 5: After a subordinating conjunction such as bevor or nachdem, the verb goes to the end and joins its prefix again: Bevor Chef den Film vorspielt, lädt er Schneewittchen ein. Step 6: Learn each verb with its meaning, because the prefix often changes the meaning in ways you cannot fully predict.",
+      "url": "https://coerll.utexas.edu/gg/gr/v_04.html"
+    },
+    {
+      "level": "A1",
+      "title": "Modal verbs",
+      "summary": "The modal verbs dürfen, können, mögen/möchten, müssen, sollen and wollen are conjugated in second position and send the main verb to the end as an infinitive. The ich and er/sie/es forms have no ending and usually a vowel change.",
+      "example": "Du musst zuerst drei Proben bestehen.",
+      "translation": "First you have to pass three tests.",
+      "detail": "Step 1: Learn the six modals: dürfen (be allowed to), können (be able to), mögen (like) with möchten (would like), müssen (have to), sollen (be supposed to), wollen (want to). Step 2: Conjugate them irregularly in the singular: ich darf, du darfst, er darf; ich kann, du kannst, er kann. The plural is regular: wir dürfen, ihr dürft. Step 3: Put the modal in second position and the other verb as an infinitive at the end: Das Mädchen kann die Spule nicht waschen. Step 4: Do not confuse können (ability) with dürfen (permission). Step 5: Note that nicht dürfen means 'must not', a prohibition. Step 6: mögen is used mainly with nouns: Ich mag Tee. Step 7: In a subordinate clause, the modal goes last, after the infinitive: dass du alle drei Proben bestehen musst. Step 8: With a clear goal of motion, the infinitive can be left out: Ich muss nach Hause.",
+      "url": "https://coerll.utexas.edu/gg/gr/vm_01.html"
+    },
+    {
+      "level": "A1",
+      "title": "Word order: verb in second place",
+      "summary": "In a German statement the conjugated verb is always the second element, whatever comes first. In yes/no questions and commands the verb comes first.",
+      "example": "Wo wohnen sie nochmal?",
+      "translation": "Where do they live again?",
+      "detail": "Step 1: Find the conjugated (finite) verb, the one with a personal ending. Step 2: In a statement, place it in position two: Die Zwerge lieben die junge Prinzessin. Step 3: If something other than the subject comes first, such as a time phrase or object, the verb still stays second and the subject moves after it. Step 4: In a question with a question word (wer, wann, wo, wie, was), the question word comes first, the verb second and the subject third: Was tut sie den ganzen Tag? Step 5: In a yes/no question, start with the verb: Wohnen die Zwerge in der Mitte des Waldes? Step 6: In a command, the verb also comes first: Mach die Tür auf! Step 7: In a clause introduced by a subordinating conjunction such as dass or weil, the finite verb goes to the end of that clause instead.",
+      "url": "https://coerll.utexas.edu/gg/gr/con_06.html"
+    },
+    {
+      "level": "A2",
+      "title": "Subordinate clauses",
+      "summary": "Subordinating conjunctions such as weil, dass, ob, obwohl, wenn and als send the conjugated verb to the end of their clause. If the subordinate clause comes first, the main clause starts with its verb.",
+      "example": "Obwohl die Geschichte ein Happy End hat, finde ich den Vater recht doof.",
+      "translation": "Although the story has a happy ending, I think the father is a real fool.",
+      "detail": "Step 1: Learn the common subordinating conjunctions: bevor (before), bis (until), da and weil (because), damit (so that), dass (that), nachdem (after), ob (whether), obwohl (although), seitdem (since), sobald (as soon as), während (while). Step 2: Put a comma before the conjunction and move the conjugated verb to the end of that clause: Der Vater musste seine Kinder wegschicken, weil er eine selbstsüchtige Frau hatte. Step 3: If the subordinate clause comes first, it fills position one, so the main clause begins with its verb: Obwohl die Geschichte ein Happy End hat, finde ich ... Step 4: Question words (wo, wie, warum, was) also work as conjunctions after verbs like wissen and fragen: Ich weiß, wo die Hexe wohnt. Step 5: All three words mean 'when' in English, so choose carefully: als for a single event in the past, wenn for repeated events, the present or future, or for 'if', and wann for questions.",
+      "url": "https://coerll.utexas.edu/gg/gr/con_04.html"
+    },
+    {
+      "level": "A2",
+      "title": "Perfekt: the conversational past",
+      "summary": "Form the Perfekt with a present-tense form of haben or sein plus a past participle at the end of the clause. Use sein for verbs of motion or change of state, and also for bleiben and sein; most other verbs use haben.",
+      "example": "Die arme Oma ist in Ohnmacht gefallen.",
+      "translation": "Poor Granny fainted.",
+      "detail": "Step 1: Use the Perfekt to talk about the past in conversation and informal writing; it usually means the same as the English simple past. Step 2: Choose the helping verb. Use haben when the verb has or can have a direct object: Der Jäger hat Rotkäppchen gerettet. Step 3: Use sein when the verb expresses a change of place or of physical or mental state: Sie ist erst vier Stunden später aufgewacht. The verbs bleiben and sein also take sein even though nothing changes. Step 4: Conjugate the helping verb in second position and put the participle at the end. Step 5: Learn irregular participles by heart: gegangen, gekommen, geblieben, gegessen, gelesen. They have ge- and usually end in -en. Step 6: With haben, sein, wissen and the modal verbs, prefer the simple past in standard German: Wolfgang war traurig rather than ist traurig gewesen.",
+      "url": "https://coerll.utexas.edu/gg/gr/vcp_01.html"
+    },
+    {
+      "level": "A2",
+      "title": "Dative case",
+      "summary": "The indirect object, the person who receives something, is in the dative. Articles change to dem (masculine and neuter), der (feminine) and den (plural), and plural nouns add -n unless they already end in -n.",
+      "example": "Das kleine Mädchen gibt dem alten Mann sein Stück Brot.",
+      "translation": "The little girl gives the old man her piece of bread.",
+      "detail": "Step 1: In a sentence with giving, showing or telling, find who receives the thing. That person is the indirect object and goes in the dative. Step 2: Change the article: der Mann becomes dem Mann or einem Mann, die Frau becomes der Frau or einer Frau, das Kind becomes dem Kind or einem Kind, and plural die becomes den. Step 3: Add -n to a plural noun in the dative: den Kindern, den Männern, den Sternen. Nouns whose plural already ends in -n do not change: den Eltern, den Frauen. Step 4: Always use the dative after aus, außer, bei, mit, nach, seit, von, zu and gegenüber: mit seinem Kleid, aus ihrer Tasche, von der ganzen Welt. Step 5: A few verbs, such as danken, also take a dative object.",
+      "url": "https://coerll.utexas.edu/gg/gr/cas_07.html"
+    },
+    {
+      "level": "A2",
+      "title": "Two-way prepositions",
+      "summary": "The prepositions an, auf, hinter, in, neben, über, unter, vor and zwischen take the accusative for movement towards a destination and the dative for a location. Ask wohin? (where to?) for accusative and wo? (where?) for dative.",
+      "example": "Der Mann musste zuerst auf die Mauer klettern. Er saß eine Weile auf der Mauer.",
+      "translation": "The man first had to climb onto the wall. He sat on the wall for a while.",
+      "detail": "Step 1: Learn the nine two-way prepositions: an (at, on a vertical surface), auf (on top of), hinter (behind), in (in), neben (next to), über (above, across), unter (under), vor (in front of), zwischen (between). Step 2: Decide whether the sentence describes movement from one place to another. If it does, use the accusative: Er kletterte in den Garten. Step 3: If there is no movement, or the movement stays within one place, use the dative: In dem Garten fand er die Hexe. Step 4: Contract common combinations: an das becomes ans, in das becomes ins, an dem becomes am, and in dem becomes im. Step 5: Check with a question: wohin? (where to?) needs the accusative, wo? (where?) needs the dative.",
+      "url": "https://coerll.utexas.edu/gg/gr/cas_09.html"
+    },
+    {
+      "level": "A2",
+      "title": "Comparative and superlative",
+      "summary": "Add -er for the comparative (with als for 'than') and -(e)st for the superlative (am ...sten after a verb). Many short adjectives with a, o or u also take an umlaut.",
+      "example": "Thilo ist viel niedlicher als der Froschkönig.",
+      "translation": "Thilo is much cuter than the Frog Prince.",
+      "detail": "Step 1: To say two things are equal, use so ... wie or genauso ... wie with the basic adjective: Die Hexe ist genauso böse wie die Königin. Use nicht so ... wie for 'not as ... as'. Step 2: To say one thing is more, add -er to the adjective and use als: klein becomes kleiner als. German never uses a word for 'more' here, even with long adjectives: fleißiger. Step 3: For the superlative, add -st (or -est after s, t and similar sounds). Before a noun it takes an article and an ending: die schönste Frau. After a verb, use am ...sten: Schneewittchen ist am schönsten. Step 4: Many one-syllable adjectives with a, o or u add an umlaut: alt, älter, am ältesten; jung, jünger, am jüngsten. Step 5: Adjectives ending in -el, -en or -er drop the e in the comparative but keep it in the superlative. Step 6: Use immer with the comparative for 'more and more': immer gieriger.",
+      "url": "https://coerll.utexas.edu/gg/gr/adj_05.html"
+    },
+    {
+      "level": "B1",
+      "title": "Adjective endings",
+      "summary": "An adjective in front of a noun takes an ending that depends on the noun's gender, case and number and on the word before it. After der-words the endings are weak (mostly -e or -en); after ein-words and with no article the adjective shows more of the gender and case itself.",
+      "example": "Ein weißes Vöglein kam jeden Tag zum Baum.",
+      "translation": "A little white bird came to the tree every day.",
+      "detail": "Step 1: Decide whether the adjective comes before the noun (attributive) or after a verb like sein (predicate). Only attributive adjectives take endings: Die Frau war krank, but die kranke Frau. Step 2: Look at the word before the adjective. After a definite article or der-word (dieser, jeder, welcher), the article already shows gender and case, so the adjective takes a weak ending: der schöne Baum, für das arme Mädchen. Step 3: After ein, kein or a possessive (mein, sein), the article sometimes shows too little, so the adjective carries the signal: ein weißes Vöglein, einen alten König. Step 4: With no article at all, or after viele, einige or wenige, the adjective takes the endings the article would have had: mit klebrigem Pech, viele schöne Frauen. Step 5: A few adjectives, mostly colours and loanwords such as rosa, lila and prima, never take endings.",
+      "url": "https://coerll.utexas.edu/gg/gr/adj_01.html"
+    },
+    {
+      "level": "B1",
+      "title": "Simple past of irregular verbs",
+      "summary": "Irregular verbs change their stem vowel in the simple past (Präteritum), and the ich and er/sie/es forms have no ending. The new stem must be memorised for each verb.",
+      "example": "Als ich noch eine Märchenfigur war, ging ich zu einem Stübchen im Turm.",
+      "translation": "When I was still a fairy-tale character, I went to a little room in the tower.",
+      "detail": "Step 1: Remember that regular verbs form the simple past with -te: ich machte. Irregular verbs work differently. Step 2: Find the past stem, which usually has a new vowel: laufen gives lief, geben gives gab, trinken gives trank. There is no rule, so learn it with the verb. Step 3: Add the endings: ich gab, du gabst, er gab, wir gaben, ihr gabt, sie gaben. The ich and er/sie/es forms have no ending. Step 4: Note that a verb can be irregular in one tense and regular in another: beginnen and kommen are regular in the present but begann and kam in the past. Step 5: Separable verbs still split in main clauses: Ich hielt an, Ich lud ihn nicht ein. In a subordinate clause they join again: weil der Jäger vorbeikam. Step 6: Inseparable prefixes such as be-, ent- and ver- never split: Ich vergaß fast alles.",
+      "url": "https://coerll.utexas.edu/gg/gr/vsp_02.html"
+    },
+    {
+      "level": "B1",
+      "title": "Relative clauses",
+      "summary": "A relative clause describes a noun and starts with a relative pronoun (der, die, das and their forms) that takes its gender and number from the noun and its case from its job in the relative clause. The conjugated verb goes to the end.",
+      "example": "Rotkäppchen geht immer tiefer in den Wald, der natürlich immer dunkler wird.",
+      "translation": "Little Red Riding Hood goes deeper and deeper into the forest, which of course gets darker and darker.",
+      "detail": "Step 1: Start with two sentences that share a noun: Rotkäppchen geht in den Wald. Der Wald wird dunkler. Step 2: Take the gender and number of the shared noun (Wald is masculine singular). Step 3: Find the case that noun has in the second sentence (here nominative, because it is the subject). Step 4: Choose the relative pronoun. Masculine: der, den, dem, dessen. Feminine: die, die, der, deren. Neuter: das, das, dem, dessen. Plural: die, die, denen, deren. Step 5: Put a comma, the pronoun, and send the conjugated verb to the end: ..., der immer dunkler wird. Step 6: If the noun was used with a preposition, the preposition comes first: das Haus, in dem die Großmutter wohnt. Step 7: Place the relative clause right after its noun, unless only a short verb would follow, in which case it can go to the end of the sentence.",
+      "url": "https://coerll.utexas.edu/gg/gr/pro_05.html"
+    },
+    {
+      "level": "B1",
+      "title": "Konjunktiv II: would, could, if only",
+      "summary": "Use Konjunktiv II for hypothetical situations, wishes and polite requests. Most verbs use würde + infinitive; sein, haben, wissen, the modal verbs and a few others use their own forms such as wäre, hätte and wüsste.",
+      "example": "Wenn ich wieder Prinz wäre, würde ich nie mehr mit Frauen flirten.",
+      "translation": "If I were a prince again, I would never flirt with women again.",
+      "detail": "Step 1: Decide whether you are describing something unreal or hypothetical, a wish, or a polite request. These need Konjunktiv II. Step 2: For most verbs, conjugate würden and put the infinitive at the end: ich würde küssen, du würdest küssen, er würde küssen, wir würden küssen. Step 3: For sein, haben, wissen and the modal verbs, use the one-word form built from the simple past, usually with an umlaut: war becomes wäre, hatte becomes hätte, wusste becomes wüsste, gab becomes gäbe. Step 4: Build 'if' sentences with wenn and put the verb at the end of that clause: Wenn ich kein Frosch wäre, ... Step 5: Use hätte gern for polite requests: Ich hätte gern einen Kuss. Step 6: For regular verbs the one-word form looks the same as the simple past, which is why würde + infinitive is preferred.",
+      "url": "https://coerll.utexas.edu/gg/gr/vsub_02.html"
+    },
+    {
+      "level": "B2",
+      "title": "Passive voice (present)",
+      "summary": "Form the passive with werden plus the past participle at the end; the person or thing acted upon becomes the subject. Add the agent with von + dative, or durch + accusative for an impersonal force.",
+      "example": "Leider wird der Mann von der alten Hexe erwischt.",
+      "translation": "Unfortunately, the man is caught by the old witch.",
+      "detail": "Step 1: Start from an active sentence: Der Mann stiehlt einige Rapunzeln. Step 2: Make the direct object the new subject: einige Rapunzeln. Step 3: Conjugate werden in the present to agree with the new subject: ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie werden. Step 4: Put the past participle of the main verb at the end: Einige Rapunzeln werden aus dem Garten gestohlen. Step 5: Leave out the person doing the action if it is obvious, unimportant or unknown; that is the main reason to use the passive. Step 6: If you want to name the agent, use von with the dative: von der alten Hexe. For an impersonal means or force, the source uses durch with the accusative: durch Zauberei (by magic). Step 7: The passive exists in every tense, but present, simple past and Perfekt are the most common.",
+      "url": "https://coerll.utexas.edu/gg/gr/vpass_01.html"
+    },
+    {
+      "level": "B2",
+      "title": "Konjunktiv I: reported speech",
+      "summary": "Konjunktiv I marks reported speech, mainly in news writing. It is built from the infinitive stem + -e and is mostly used in the third person singular; sein has full forms (ich sei, er sei, sie seien).",
+      "example": "Chef sagte, er habe heute Morgen eine Menge Gold gefunden.",
+      "translation": "Doc said he had found a lot of gold this morning.",
+      "detail": "Step 1: Use Konjunktiv I to report what someone else said without claiming it is true. You meet it mostly in newspapers and news broadcasts. Step 2: Take the infinitive stem and add -e: haben gives habe, sollen gives solle, geben gives gebe. Step 3: Use it mainly in the third person singular: Sie meint, er habe kein Herz. For other persons, German speakers usually switch to Konjunktiv II. Step 4: Learn sein separately, because all its forms are used: ich sei, du seiest, er sei, wir seien, ihr seiet, sie seien. Step 5: For a past statement, combine habe or sei with the past participle: er habe gefunden, sie sei gewesen. Step 6: The conjunction dass is optional; without it, the reported clause keeps main-clause word order: Er sagte, er habe Gold gefunden.",
+      "url": "https://coerll.utexas.edu/gg/gr/vsub_04.html"
+    }
+  ]
+}

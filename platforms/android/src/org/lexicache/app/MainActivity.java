@@ -111,6 +111,7 @@ public final class MainActivity extends Activity {
         if (path.endsWith(".png")) return "image/png";
         if (path.endsWith(".svg")) return "image/svg+xml";
         if (path.endsWith(".json") || path.endsWith(".webmanifest")) return "application/json";
+        if (path.endsWith(".tsv")) return "text/tab-separated-values";
         return "application/octet-stream";
     }
 
@@ -144,6 +145,10 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void saveAsset(String path) {
             if (path != null && path.matches("(packs|sources)/[a-zA-Z0-9_.-]+") && !path.contains(".."))
                 runOnUiThread(() -> save(path.substring(path.lastIndexOf('/')+1), path, null));
+        }
+        @JavascriptInterface public void saveText(String name, String text) {
+            if (name != null && name.matches("[A-Za-z0-9_.-]{1,80}\\.tsv") && text != null && text.length() <= 10000000)
+                runOnUiThread(() -> save(name, null, text));
         }
         @JavascriptInterface public void savePack(String json) {
             if (json != null && json.length() <= 10000000)

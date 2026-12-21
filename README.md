@@ -22,11 +22,13 @@ Choose the sliders icon **Settings** in the header to import a local file or dow
 
 ## Language pairs and downloads
 
-Choose **From** and **To** in Dictionary. All 12 directions between Hungarian, English, German and Spanish load automatically. Use **To → All** for every distinct translation of the headword. Use **From → All** to include other languages with the same spelling. Choose the same language twice for definition-only lookup. Use ⇄ to exchange the two selectors.
+Choose **From** and **To** in Dictionary. All 12 directions between Hungarian, English, German and Spanish load automatically. Other languages appear as soon as you install a dictionary for them, for example a Finnish–French file from FreeDict, WikDict or a TSV list. Use **To → All** for every distinct translation of the headword. Use **From → All** to include other languages with the same spelling. Choose the same language twice for definition-only lookup. Use ⇄ to exchange the two selectors.
 
 Try **ház** with Hungarian selected and the target set to All. Tap **Haus** to look it up in German. Each direction has different coverage. Terms are grouped by headword across senses. A reverse lookup may have different results.
 
-Below the definitions, **Synonyms and antonyms** lists similar and opposite words for each sense, from Wiktionary. Tap one to look it up. The [source register](docs/SOURCES.md#thesaurus) explains how the thesaurus files are built.
+Below the definitions, **Synonyms and antonyms** lists similar and opposite words for each sense, from Wiktionary.
+
+**Cards** turns words into flashcards. Build a deck from one of about 28 topics, at random, from your saved words, or add words one by one with **+ Card** on any entry. Study a few minutes a day: cards you know come back less often. Decks import and export as CSV or TSV, which also works with Anki. See the [card guide](app/packs/PACKS.md#word-cards). Tap one to look it up. The [source register](docs/SOURCES.md#thesaurus) explains how the thesaurus files are built.
 
 [Format guide, converters and upstream sources](app/packs/PACKS.md) · [JSON Schema](app/packs/lexicache.schema.json)
 
@@ -49,7 +51,7 @@ Use the moon or sun in the header to change themes. LexiCache starts with the sy
 
 Open Grammar directly, select a language and choose A1 through C2. The app remembers both choices. Dictionary entries have a separate Grammar tab for word-specific notes and a link into the full language guide.
 
-The four Wikibooks supplements add 24 lessons for a total of 97. The 73 original topics in [grammar.js](app/grammar.js) and [guide.js](app/guide.js) each begin with a rule and an example. Expand **Step by step** for a beginner explanation. Suggested levels are editorial estimates. A complete curriculum requires language-specific review against [reference level descriptions](https://www.coe.int/en/web/common-european-framework-reference-languages/reference-level-descriptions). Prioritize Spanish. Track coverage of sentence structure, questions, negation, agreement, pronouns, tense, aspect, mood, subordination and register at each relevant level. Keep lessons short with a rule, an example and an English translation where needed.
+Twelve lesson packs add 148 lessons adapted from openly licensed textbooks and grammars: Grimm Grammar (Deutsch im Blick) and Willkommen for German, Trayectos and Spanish Grammar in Context for Spanish, three open ESL textbooks for English, a modernized edition of Ginever's public-domain Hungarian grammar, and four Wikibooks supplements. Each lesson names its source and license and links to the page it adapts. See the [source register](docs/SOURCES.md#grammar). The 73 original topics in [grammar.js](app/grammar.js) and [guide.js](app/guide.js) each begin with a rule and an example. Expand **Step by step** for a beginner explanation. Suggested levels are editorial estimates. A complete curriculum requires language-specific review against [reference level descriptions](https://www.coe.int/en/web/common-european-framework-reference-languages/reference-level-descriptions). Prioritize Spanish. Track coverage of sentence structure, questions, negation, agreement, pronouns, tense, aspect, mood, subordination and register at each relevant level. Keep lessons short with a rule, an example and an English translation where needed.
 
 ## Browser preview
 
@@ -94,11 +96,11 @@ Import the resulting file in **Settings**. For English, German or Hungarian use 
 
 ## Data credits and licensing
 
-The [LexiCache Free Use License 1.0](LICENSE) permits personal, educational and community use, free forks and collaboration with open-source projects. LexiCache is source-available. The restriction on sales means it does not meet the [Open Source Definition](https://opensource.org/osd).
+The [LexiCache Free Use License 1.1](LICENSE) permits personal, educational and community use, free forks and collaboration with open-source projects. LexiCache is noncommercial: it may not be sold or built into a paid or otherwise commercial product or service, including subscriptions and bundles. It is source-available. The noncommercial restriction means it does not meet the [Open Source Definition](https://opensource.org/osd). Open-source projects must preserve the terms for LexiCache components. They cannot simply relicense them under their own terms.
 
-Before selling LexiCache or building it into a paid product or service, obtain an explicit written agreement from the original creator, **BKris2315**, and any other necessary permissions. This includes subscriptions and bundles. Open-source projects must preserve the terms for LexiCache components. They cannot simply relicense them under their own terms.
+Because LexiCache is noncommercial, it can include learning materials under Creative Commons NonCommercial licenses. Those materials keep their own licenses and credits.
 
-The license applies to original project materials. Previously granted MIT permissions remain in effect for copies received under those terms. Imported dictionaries, grammar adaptations and vendor libraries retain their own licenses. See [third-party notices](THIRD_PARTY.md).
+The license applies to original project materials. Previously granted MIT permissions remain in effect for copies received under those terms, and version 1.0 remains in effect for copies received under it. Imported dictionaries, grammar adaptations and vendor libraries retain their own licenses. See [third-party notices](THIRD_PARTY.md).
 
 See the [source notices](app/packs/PACKS.md#upstream-sources-and-notices) for WikDict, FreeDict, native-edition Kaikki and Wikibooks data. FreeDict dictionaries retain their GPL licenses and source archives.
 

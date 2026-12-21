@@ -50,7 +50,7 @@ steps = iter([
     """(()=>{
       input.value=''
       setPair('','')
-      if(grammarPacks.length!==4||!grammarPacks.every(p=>p.lessons.length===6))return 'grammar packs'
+      if(grammarPacks.length!==12||!['en','es','de','hu'].every(l=>grammarPacks.filter(p=>p.lang===l).length>=2)||grammarPacks.some(p=>p.lessons.length<6))return 'grammar packs '+grammarPacks.length
       return 'ok'
     })()""",
     """(()=>{
@@ -71,7 +71,7 @@ steps = iter([
         }
       }
       $('[data-page=Packs]').click()
-      if(document.querySelectorAll('a[download][href^="packs/"]').length!==26)return 'download links'
+      if(document.querySelectorAll('a[download][href^="packs/"]').length!==38)return 'download links'
       return 'ok'
     })()""",
     *[f"""(()=>{{
@@ -133,7 +133,86 @@ steps = iter([
       $('[data-extra]').click()
       return 'ok'
     })()""",
-    "additions.length?'wait':'ok'"
+    "additions.length?'wait':'ok'",
+    """(()=>{
+      if(topicPacks.length!==4||!topicsFor('es').Animals?.includes('perro'))return 'topics'
+      decks=[];saveDecks()
+      $('[data-page=Cards]').click()
+      $('#deck-lang').value='es';$('#deck-target').value='en'
+      $('#deck-lang').dispatchEvent(new Event('change',{bubbles:true}))
+      $('#deck-target').value='en'
+      $('#deck-topic').value='Animals'
+      $('[data-deck-action=create]').click()
+      const deck=decks[0]
+      if(!deck||deck.cards.length!==20||deck.target!=='en')return 'topic deck: '+article.innerText.slice(0,200)
+      $('[data-deck-action=study]').click()
+      if(cardView.ask!=='choose'||document.querySelectorAll('.choices button').length!==4)return 'choose mode'
+      const right=[...$('.choices').children].findIndex(b=>b.textContent.slice(1)===cardView.options.find(o=>o===shownAnswer(deck)))
+      $('[data-choice="'+right+'"]').click()
+      if(cardView.result!==2||!$('.choices .right'))return 'choose result'
+      $('[data-grade="2"]').click()
+      cardView={mode:'deck',deckId:deck.id};deck.mode='flip';deck.cards.forEach(c=>Object.assign(c,{reps:0,lapses:0,due:0,ivl:0}));deck.newCount=0;saveDecks();render()
+      $('[data-deck-action=study]').click()
+      if(!$('.card-word'))return 'study view'
+      $('[data-deck-action=show]').click()
+      return 'ok'
+    })()""",
+    "/*cards-preview*/'ok'",
+    """(()=>{
+      const deck=decks[0]
+      if(!$('.card-answer'))return 'card back: '+article.innerText.slice(0,200)
+      $('[data-grade="2"]').click()
+      if(deck.cards.filter(c=>c.reps).length!==1||cardView.queue.length!==19)return 'grading'
+      $('[data-grade]')?.click()
+      $('[data-deck-action=show]').click();$('[data-grade="0"]').click()
+      if(!cardView.queue.length)return 'again requeue'
+      $('[data-deck-action=home]').click()
+      $('[data-deck-build=random]').click()
+      $('[data-deck-action=create]').click()
+      if(decks.length!==2||decks[1].cards.length!==20||!decks[1].name.includes('Random'))return 'random deck'
+      input.value='casa';$('[data-page=Dictionary]').click();input.value='casa';setPair('es','en')
+      const pick=$('#add-deck')
+      if(!pick)return 'deck picker'
+      pick.value=decks[0].id;pick.dispatchEvent(new Event('change',{bubbles:true}))
+      if(!decks[0].cards.some(c=>c.word==='casa'))return 'add from entry'
+      JSON.parse(localStorage.lexicacheDecks)
+      decks=[];saveDecks()
+      return 'ok'
+    })()""",
+    """(()=>{
+      // tests/fixtures/mini.apkg, inlined: the desktop host only serves app files.
+      const bytes=Uint8Array.from(atob('UEsDBBQAAAAIAFySlV02x8e1WAIAAABAAAAQAAAAY29sbGVjdGlvbi5hbmtpMu3bTU8TQRgH8FlaIdFgNRx68LBPVg8CTaHdhEB5UdBeFGIElAPhMO0O25XdnWZfEgjpoY1JP44H734PL34I7ybObAJlC8SLCZr8f9luZ56ZZ6Y7l9lt0733214i6FhGAU/IZo+YYbCXRIyxgnoV2cjEWN1gf1Zg1YM30zr54TIr7aoTAAAAAAAA/FcG5YmpcrlsfJ5OeMsXoUxEnJ0Kr3abm/tN2t/c2m5SFqLn9+mS51COFybCFRF1Iy/g0RmdiLOKCi/M0SLNLVxJdNN8aiJOEz0+hanvVy7DKrGWTwzGpryYcSxXJdbzice+E9864yisEu1R4mx/3pgqz8wYg/VsZdrSV8dEblVUYHxNblyG64sQSEf48fVrv37VjmifxDd85Pxlzupnc6O0xdQBAAAAAAAAALfqrxqTbFDoG+dWza6v2HZtaWXZatC55Tnq7WqwQlbIA6GjH2Wbt3RAf8mgAofnl00HMnKsXoVGkR3BQy9088HmKQ+6vrB6R72emjqb8aLttTjmqZ/oBKuea9nrqqHiTqOx44We1evp5//i1DdW+l76WhKqAAAAAP+4L0+GJ5PscfHHvGu/W/310+eRK01fhi6dAgAAwJ1Ru3Tx7fCT3qX7D9y63qXbPObmWmujI9NYrC20NirUkYFYa0Ubh7FMQ6ehe1SDrn1k7nikKyRiStKsWH069O6p0dbdmh7M5Yk02zwxmz7pMjmpiAJRfTbs6F4v3EXdqyuiSJqOdHW3rEI+dyJe1XcRd71EAAAAAAAAAPD3mB/C7A8BkoL0jLLfCqq/AVBLAwQUAAAACABckpVdQ7+mowQAAAACAAAABQAAAG1lZGlhq64FAFBLAQIUAxQAAAAIAFySlV02x8e1WAIAAABAAAAQAAAAAAAAAAAAAACAAQAAAABjb2xsZWN0aW9uLmFua2kyUEsBAhQDFAAAAAgAXJKVXUO/pqMEAAAAAgAAAAUAAAAAAAAAAAAAAIABhgIAAG1lZGlhUEsFBgAAAAACAAIAcQAAAK0CAAAAAA=='),c=>c.charCodeAt(0))
+      window.ankiDone='wait'
+      $('[data-page=Cards]').click()
+      importDeck(new File([bytes],'mini.apkg')).then(()=>{
+        const a=cardView.anki
+        if(!a||a.front!==0||a.back!==1||a.extra!==2)return window.ankiDone='fields '+JSON.stringify(a&&[a.front,a.back,a.extra])
+        if(localStorage.cardLang!=='es')return window.ankiDone='language guess'
+        $('[data-deck-action=anki-import]').click()
+        const deck=decks[0]
+        if(!deck||deck.cards.length!==4||deck.cards[2].back!=='house, home'||deck.cards[0].note!=='El perro ladra.')
+          return window.ankiDone='import '+JSON.stringify(deck&&deck.cards.slice(0,3))
+        decks=[];saveDecks();cardView={mode:'home'}
+        window.ankiDone='ok'
+      }).catch(e=>window.ankiDone=e.message)
+      return 'ok'
+    })()""",
+    "window.ankiDone",
+    """(()=>{
+      window.langDone='wait'
+      const p={version:2,kind:'translations',lang:'fi',target:'fr',source:'LexiCache test',license:'CC0',url:null,
+        entries:{koira:['chien'],kissa:['chat']}}
+      install(new Blob([JSON.stringify(p)]),'fi-fr.json').then(async()=>{
+        if(!codes.includes('fi')||!codes.includes('fr'))return window.langDone='codes '+codes
+        if(![...language.options].some(o=>o.value==='fi'&&o.textContent==='Finnish'))return window.langDone='menu'
+        $('[data-page=Dictionary]').click();input.value='koira';setPair('fi','fr')
+        if(selected?.word!=='koira'||!lookupTerms('fi','koira').get('fr')?.has('chien'))return window.langDone='lookup'
+        await store('delete','fi-fr.json');await refresh()
+        window.langDone=codes.includes('fi')?'not removed':'ok'
+      }).catch(e=>window.langDone=e.message)
+      return 'ok'
+    })()""",
+    "window.langDone"
 ])
 step = next(steps)
 
@@ -145,6 +224,9 @@ def run():
     if "for(const lang in library)" in step and "--preview" in sys.argv:
         from gi.repository import Gdk
         Gdk.pixbuf_get_from_window(window.get_window(), 0, 0, *window.get_size()).savev("grammar-preview.png", "png", [], [])
+    if "cards-preview" in step and "--cards" in sys.argv:
+        from gi.repository import Gdk
+        Gdk.pixbuf_get_from_window(window.get_window(), 0, 0, *window.get_size()).savev("cards-preview.png", "png", [], [])
     view.evaluate_javascript(step, -1, None, None, None, checked)
 
 

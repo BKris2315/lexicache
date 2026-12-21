@@ -1,20 +1,41 @@
 // Downloadable resources use plain JSON. Imported strings are always rendered as text.
-const codes=["en","es","de","hu"]
-const resources=codes.flatMap(lang=>[
-  "grammar-"+lang,"thesaurus-"+lang,...codes.filter(t=>t!==lang).map(t=>lang+"-"+t)
+// Languages are open-ended. Any ISO 639 code (optionally with a region or script, e.g.
+// pt-BR) is accepted; the four below ship with LexiCache.
+const BUILTIN=["en","es","de","hu"]
+let codes=[...BUILTIN]
+const isLang=value=>typeof value==="string"&&/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(value)
+// ISO 639-1 codes, for choosing the language of an imported file.
+const ISO_CODES=("aa ab af ak am an ar as av ay az ba be bg bi bm bn bo br bs ca ce ch co cr cs cu cv cy da de dv dz ee el en eo es et eu fa ff fi fj fo fr fy ga gd gl gn gu gv ha he hi ho hr ht hu hy hz ia id ie ig ii ik io is it iu ja jv ka kg ki kj kk kl km kn ko kr ks ku kv kw ky la lb lg li ln lo lt lu lv mg mh mi mk ml mn mr ms mt my na nb nd ne ng nl nn no nr nv ny oc oj om or os pa pi pl ps pt qu rm rn ro ru rw sa sc sd se sg si sk sl sm sn so sq sr ss st su sv sw ta te tg th ti tk tl tn to tr ts tt tw ty ug uk ur uz ve vi vo wa wo xh yi yo za zh zu").split(" ")
+const languageNames={es:"Spanish",en:"English",de:"German",hu:"Hungarian"}
+let displayNames=null
+try{displayNames=new Intl.DisplayNames(["en"],{type:"language"})}catch{}
+function langName(code){
+  if(Object.hasOwn(languageNames,code))return languageNames[code]
+  try{const name=displayNames?.of(code);if(name&&name!==code)return name}catch{}
+  return code.toUpperCase()
+}
+// Every language code, named, sorted by name; the current one first if it is unusual.
+function languageOptions(selected,extra=""){
+  const list=[...new Set([...codes,...ISO_CODES,...(isLang(selected)?[selected]:[])])]
+    .map(c=>[c,langName(c)]).sort((a,b)=>a[1].localeCompare(b[1]))
+  return extra+list.map(([c,n])=>`<option value="${c}" ${c===selected?"selected":""}>${escapeText(n)}</option>`).join("")
+}
+// Built-in files are listed in packs/index.json; older builds fall back to this list.
+let resources=BUILTIN.flatMap(lang=>[
+  "grammar-"+lang,"thesaurus-"+lang,"topics-"+lang,...BUILTIN.filter(t=>t!==lang).map(t=>lang+"-"+t)
 ])
 const builtin=new Map()
 const failedResources=[]
-let resourcesReady=false, additions=[], translationPacks=[], grammarPacks=[], thesaurusPacks=[]
+let resourcesReady=false, additions=[], translationPacks=[], grammarPacks=[], thesaurusPacks=[], topicPacks=[]
 let prefixes={}
 const isText=value=>typeof value==="string" && value.trim().length>0
 const isLink=value=>isText(value) && /^https:\/\/[a-z0-9.-]+\//i.test(value) && !/[\s<>"']/.test(value)
 const isRecord=value=>value!==null && typeof value==="object" && !Array.isArray(value)
 
 function validateResource(p){
-  if(!isRecord(p)||p.version!==2||!codes.includes(p.lang)||!isText(p.source)||!isText(p.license))throw Error("Invalid metadata")
+  if(!isRecord(p)||p.version!==2||!isLang(p.lang)||!isText(p.source)||!isText(p.license))throw Error("Invalid metadata")
   if(p.kind==="translations"){
-    if(!codes.includes(p.target)||p.lang===p.target||(p.url!==null&&!isLink(p.url))||!isRecord(p.entries))throw Error("Invalid pair")
+    if(!isLang(p.target)||p.lang===p.target||(p.url!==null&&!isLink(p.url))||!isRecord(p.entries))throw Error("Invalid pair")
     const keys=Object.keys(p.entries)
     if(!keys.length||keys.length>200000)throw Error("Invalid number of headwords")
     for(const word of keys){
@@ -34,6 +55,14 @@ function validateResource(p){
            !terms(g.synonyms)||!terms(g.antonyms)||!(g.synonyms||g.antonyms))throw Error("Invalid thesaurus group")
       }
     }
+  }else if(p.kind==="topics"){
+    if((p.url!==null&&!isLink(p.url))||!isRecord(p.entries))throw Error("Invalid topics")
+    const topics=Object.keys(p.entries)
+    if(!topics.length||topics.length>500)throw Error("Invalid number of topics")
+    for(const topic of topics){
+      const words=p.entries[topic]
+      if(!isText(topic)||!Array.isArray(words)||!words.length||words.length>5000||!words.every(isText))throw Error("Invalid topic")
+    }
   }else if(p.kind==="grammar"){
     if(!Array.isArray(p.lessons)||!p.lessons.length||p.lessons.length>1000)throw Error("Invalid lesson count")
     for(const l of p.lessons){
@@ -45,6 +74,10 @@ function validateResource(p){
 }
 
 async function loadResources(){
+  try{
+    const list=JSON.parse(await (await readPack("packs/index.json")).text()).resources
+    if(Array.isArray(list)&&list.every(id=>/^[a-z0-9-]+$/.test(id)))resources=list
+  }catch{}
   // Limit concurrent reads to avoid buffering the entire catalog as text.
   const queue=[...resources]
   async function worker(){
@@ -68,6 +101,13 @@ function indexResources(){
   grammarPacks=all.filter(p=>p.kind==="grammar")
   translationPacks=all.filter(p=>p.kind==="translations")
   thesaurusPacks=all.filter(p=>p.kind==="thesaurus")
+  topicPacks=all.filter(p=>p.kind==="topics")
+  // The language list follows the installed data: a Finnish-French file adds both.
+  const found=new Set(BUILTIN)
+  for(const p of all){found.add(p.lang);if(p.target)found.add(p.target)}
+  if(typeof packs!=="undefined")for(const p of packs)found.add(p.lang)
+  codes=[...found].filter(isLang)
+  if(typeof fillLanguageSelects==="function")fillLanguageSelects()
   prefixes={}
   for(const lang of codes){
     const words=new Set()
@@ -206,11 +246,11 @@ function resourceList(){
     const p=builtin.get(id)
     if(!p)return `<p>${escapeText(id)} · ${failedResources.includes(id)?"Unavailable":"Loading…"}</p>`
     const label=languages[p.lang]+(p.target?" → "+languages[p.target]:" "+p.kind)
-    const amount=p.lessons?p.lessons.length+" lessons":Object.keys(p.entries).length.toLocaleString()+" headwords"
+    const amount=p.lessons?p.lessons.length+" lessons":Object.keys(p.entries).length.toLocaleString()+(p.kind==="topics"?" topics":" headwords")
     return `<div class="resource row"><div><strong>${label}</strong> · ${amount}<br><small>${p.url?packLink(p.url,p.source):escapeText(p.source)} · ${escapeText(p.license)}</small></div>
       <a download href="packs/${id}.json">Download JSON</a></div>`
   })
-  return `<h2 id="included">Translations, thesaurus and grammar</h2><p>Included automatically. Each dictionary direction has its own coverage. Reverse indexes list the original headwords for a translation. Thesaurus files list synonyms and antonyms by sense.</p>
+  return `<h2 id="included">Translations, thesaurus, topics and grammar</h2><p>Included automatically. Each dictionary direction has its own coverage. Reverse indexes list the original headwords for a translation. Thesaurus files list synonyms and antonyms by sense. Topic files supply the word card topics.</p>
     ${rows.join("")}
     <p><a download href="sources/build_translations.py">Converter</a> · <a download href="sources/GPL-2.txt">GPL 2</a> · <a download href="sources/eng-hun.tar.xz">English–Hungarian source</a> · <a download href="sources/hun-eng.tar.xz">Hungarian–English source</a></p>`
 }

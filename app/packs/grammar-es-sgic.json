@@ -1,0 +1,153 @@
+{
+  "version": 2,
+  "kind": "grammar",
+  "lang": "es",
+  "source": "Spanish Grammar in Context (Barbara E. Bullock and Almeida Jacqueline Toribio, COERLL, UT Austin)",
+  "license": "CC BY-NC-SA 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Noun gender",
+      "summary": "Every Spanish noun is masculine or feminine. For people, gender usually follows the person's sex (el amigo, la amiga); for things and ideas it is arbitrary but endings help, though nouns in -ista and -ante use one form for both.",
+      "example": "La oportunidad de aprender música fue enorme para mí.",
+      "translation": "The opportunity to learn music was enormous for me.",
+      "detail": "Step 1: Learn each noun with its article. The article (el or la) shows the gender. Step 2: For people, the feminine is usually made with -a: el doctor, la doctora; el presidente, la presidenta. Step 3: Some pairs change more: el actor, la actriz; el padre, la madre. Step 4: Many nouns ending in -ista or -ante have one form. Only the article shows gender: el/la estudiante, el/la periodista, el/la artista. Step 5: Most animals have one fixed gender (la hormiga, el leopardo), but some have pairs: el perro, la perra; el gallo, la gallina. Step 6: For things and ideas, use endings. Usually masculine: -aje, -mento, -miento, -ismo (el lenguaje, el sentimiento, el turismo). Usually feminine: -ción, -sión, -ad, -ancia, -encia, -eza, -ía, -ia, -ura (la canción, la oportunidad, la belleza).",
+      "url": "https://grammar.spanishintexas.org/nouns/gender/"
+    },
+    {
+      "level": "A1",
+      "title": "Definite articles",
+      "summary": "El, la, los and las match the noun in gender and number, and de + el and a + el contract to del and al. Unlike English, Spanish uses the article for general ideas, with gustar-type verbs and with days of the week, but not with months or most country names.",
+      "example": "Me gustan mucho los animales.",
+      "translation": "I like animals a lot.",
+      "detail": "Step 1: Pick the form that matches the noun: el (masculine singular), la (feminine singular), los (masculine plural), las (feminine plural). Step 2: Contract de + el to del and a + el to al: al fin del mundo. Step 3: A feminine singular noun that starts with a stressed a- or ha- takes el: el agua, el hambre, el águila. In the plural it goes back to las: las aguas. Step 4: Use the article for a specific noun, as in English. Step 5: Also use it for general truths, where English has no article: la vida aquí era difícil (life here was difficult). Step 6: Use it with verbs of liking such as gustar, encantar and preferir: me gustan los animales. Step 7: Use it with days to show a habit: los viernes (on Fridays). Step 8: Do not use it with months (en diciembre) or, usually, with cities and countries (en México). Months are not capitalized.",
+      "url": "https://grammar.spanishintexas.org/determiners/definite-articles/"
+    },
+    {
+      "level": "A2",
+      "title": "Reflexive verbs",
+      "summary": "A reflexive verb uses a pronoun (me, te, se, nos, se) that matches the subject, for actions done to oneself, personal care and emotions. Some verbs change meaning when reflexive, and a few, like quejarse, are only reflexive.",
+      "example": "Me lavo las manos con jabón todos los días.",
+      "translation": "I wash my hands with soap every day.",
+      "detail": "Step 1: Conjugate the verb for the subject and add the matching pronoun: me llamo, te llamas, se llama, nos llamamos, se llaman. Step 2: Put the pronoun before a conjugated verb, or attach it to an infinitive, a gerund or an affirmative informal command: te levantabas a bañarte. Step 3: Use reflexive verbs for actions on oneself (bañarse, despertarse, sentarse) and for emotional reactions (enojarse, aburrirse, preocuparse). Step 4: Many of these verbs also work non-reflexively when the action affects someone else: Nos preocupamos (we worry) versus Eso no me preocupa (that does not worry me). Step 5: Some verbs change meaning: dormir (to sleep) and dormirse (to fall asleep); ir (to go) and irse (to leave). Step 6: Some verbs exist only as reflexives: quejarse, arrepentirse, darse cuenta de. Step 7: With body parts, use the article, not a possessive: me lavo las manos.",
+      "url": "https://grammar.spanishintexas.org/verbs/reflexive/"
+    },
+    {
+      "level": "A2",
+      "title": "Direct object pronouns",
+      "summary": "Direct object pronouns (me, te, lo, la, nos, los, las) replace the noun that answers what? or whom? and agree with it in gender and number. They go before a conjugated verb or are attached to an infinitive, a gerund or an affirmative command.",
+      "example": "Me cuesta trabajo hablarlo, pero sí lo entiendo.",
+      "translation": "It is hard for me to speak it, but I do understand it.",
+      "detail": "Step 1: Find the direct object: the noun after the verb that answers what? or whom? In Compro el libro, el libro is the direct object. Step 2: Choose the pronoun. First and second person: me, te, nos. Third person: lo (masculine singular), la (feminine singular), los (masculine plural), las (feminine plural). Lo and la can also mean you (formal). Step 3: Match the gender and number of the noun you replace: Son muy buenos hijos. No los cambiaría. Step 4: Put the pronoun before a conjugated verb: lo entiendo. Step 5: Attach it to the end of an infinitive, a gerund or an affirmative informal command: hablarlo.",
+      "url": "https://grammar.spanishintexas.org/pronouns/direct-object/"
+    },
+    {
+      "level": "A2",
+      "title": "Indirect object pronouns",
+      "summary": "Indirect object pronouns (me, te, le, nos, les) show to whom or for whom something is done. Spanish usually keeps the pronoun even when the person is also named with a: les dan privilegios a los hijos.",
+      "example": "Aquí les dan más privilegios a los hijos.",
+      "translation": "Here they give children more privileges.",
+      "detail": "Step 1: The indirect object is the person who receives the action indirectly. Ask to whom? or for whom? Step 2: Choose the pronoun by person and number: me, te, le (him, her, you formal), nos, les (them, you plural). There is no gender difference. Step 3: In Spanish the indirect object noun is usually introduced by a: a los hijos. Step 4: When the noun is present, the pronoun normally appears too. This feels doubled to English speakers but is normal: les dan privilegios a los hijos. Step 5: You can drop the noun and keep only the pronoun: les dan más privilegios. Step 6: Place the pronoun before a conjugated verb (me daban mi lonche) or attach it to an infinitive, gerund or affirmative informal command (decirle).",
+      "url": "https://grammar.spanishintexas.org/pronouns/indirect-object/"
+    },
+    {
+      "level": "A2",
+      "title": "The preterite",
+      "summary": "The preterite is used for completed past actions. Regular endings are -é, -aste, -ó, -amos, -aron for -ar verbs and -í, -iste, -ió, -imos, -ieron for -er/-ir verbs, but many common verbs are irregular.",
+      "example": "Yo comencé prácticamente de cero.",
+      "translation": "I started practically from zero.",
+      "detail": "Step 1: Learn the regular endings. Hablar: hablé, hablaste, habló, hablamos, hablaron. Comer: comí, comiste, comió, comimos, comieron. Step 2: Stem changes: only -ir verbs change, only in the third person, and only e to i or o to u: pidió, durmieron. Acostar keeps its stem: acostó. Step 3: Spelling changes in the yo form keep the sound: tocar to toqué, jugar to jugué, comenzar to comencé. Step 4: Strong preterites have new stems. I group: hice, quise, vine. U group: tuve, estuve, pude, puse, supe. J group: dije, traje, conduje. Step 5: Ser and ir share the same forms: fui, fuiste, fue, fuimos, fueron. Dar and ver are short: di, dio; vi, vio. Step 6: You may hear an extra -s in the tú form (hablastes). It is common in Latin America but not standard.",
+      "url": "https://grammar.spanishintexas.org/verbs/preterite/"
+    },
+    {
+      "level": "A2",
+      "title": "The imperfect",
+      "summary": "The imperfect describes ongoing or habitual past actions, states and background. Endings are -aba for -ar verbs and -ía for -er/-ir verbs, and only ser, ir and ver are irregular.",
+      "example": "A mí me gustaba negociar.",
+      "translation": "I used to like trading.",
+      "detail": "Step 1: For -ar verbs, add -aba, -abas, -aba, -ábamos, -aban: hablaba, hablábamos. Step 2: For -er and -ir verbs, add -ía, -ías, -ía, -íamos, -ían: comía, comíamos. Step 3: Learn the only three irregular verbs. Ser: era, eras, era, éramos, eran. Ir: iba, ibas, iba, íbamos, iban. Ver: veía, veías, veía, veíamos, veían. Step 4: Use the imperfect to describe people, places, conditions and situations in the past. Verbs of state such as ser, tener, estar and gustar are common in the imperfect. Step 5: Use it for past habits, often translated as used to: nos íbamos de compras (we used to go shopping). Step 6: English may translate it with a simple past, so use context and time words to spot a habit.",
+      "url": "https://grammar.spanishintexas.org/verbs/imperfect/"
+    },
+    {
+      "level": "B1",
+      "title": "Preterite or imperfect?",
+      "summary": "The preterite answers What happened? and moves a story forward; the imperfect answers What was going on? and sets the background, states and habits. Context, not a single adverb, decides which to use.",
+      "example": "Cuando yo tenía dieciséis años, un día salí y me picó una víbora.",
+      "translation": "When I was sixteen, one day I went out and a snake bit me.",
+      "detail": "Step 1: Separate the story into foreground and background. Events in the plot take the preterite. Description and setting take the imperfect. Step 2: Use the imperfect for age, states, descriptions and what was in progress: tenía dieciséis años. Step 3: Use the preterite for each event in sequence: salí, me picó, grité. Step 4: Use the preterite for a precise length of time or a set number of times (trabajé un año y medio) and the imperfect for indefinite periods (trabajaba part-time). Step 5: Some verbs change meaning. Sabía means I knew; supe means I found out. Conocía means I knew; conocí means I met. Quería means I wanted; no quise means I refused. Step 6: Time words help: todos los días and siempre often go with the imperfect, and un día and de repente with the preterite. But siempre can take either, so let the whole context decide.",
+      "url": "https://grammar.spanishintexas.org/verbs/narration/"
+    },
+    {
+      "level": "B1",
+      "title": "Por or para?",
+      "summary": "Para looks ahead to a goal: purpose, destination, recipient, deadline. Por looks at cause, exchange, duration, movement through a place and means. Swapping them can change the meaning.",
+      "example": "Juan compró el regalo para María.",
+      "translation": "Juan bought the gift for María (to give to her).",
+      "detail": "Step 1: Use para for purpose or goal, often with an infinitive: Caminaba una hora para llegar a la escuela. Step 2: Use para for a destination (vine para acá), a recipient (para mi hermana), a deadline (para el lunes) and a contrast with what is expected (para un niño lee muy bien). Step 3: Use por for cause or reason (por el frío), thanks or apology (gracias por la entrevista), exchange (por ochocientos dólares), duration (por cinco años), and movement through or around a place (por todo el mundo). Step 4: Use por for means of communication or transport (por teléfono), frequency (dos veces por semana), on behalf of someone, and the agent of a passive (escrito por Octavio Paz). Step 5: Compare: el regalo para María is a gift for her; el regalo por María was bought because she could not. Step 6: ¿Por qué? asks for the reason. ¿Para qué? asks for the purpose.",
+      "url": "https://grammar.spanishintexas.org/prepositions/por-vs-para/"
+    },
+    {
+      "level": "B1",
+      "title": "Commands (the imperative)",
+      "summary": "Usted, ustedes and nosotros commands, and all negative commands, use present subjunctive forms. Affirmative tú commands use the él/ella form of the present (habla), except for eight short irregular forms: sé, pon, ten, sal, ven, ve, di, haz.",
+      "example": "No lo compres, por favor.",
+      "translation": "Please don't buy it.",
+      "detail": "Step 1: For usted, ustedes and nosotros, take the yo form of the present, drop -o and add the opposite vowel: hago gives haga, hagan, hagamos; hablo gives hable. Step 2: Verbs whose yo form does not end in -o are irregular: sea, esté, vaya, sepa, dé. Step 3: For an affirmative tú command, use the él/ella present form: habla, come. Step 4: Learn the irregular tú forms: sé, pon, ten, sal, ven, ve, di, haz. Step 5: For any negative command, use no plus the subjunctive form, including for tú: no hables, no mires. Step 6: In affirmative commands, attach pronouns to the end of the verb, indirect or reflexive before direct: cuéntame, arrímamelo. Add a written accent to keep the original stress. Step 7: In negative commands, put the pronouns before the verb as separate words: no me lo compres. Step 8: Commands are very direct. The conditional is often more polite.",
+      "url": "https://grammar.spanishintexas.org/verbs/imperative-mood/"
+    },
+    {
+      "level": "B1",
+      "title": "The future tense",
+      "summary": "Form the simple future by adding -é, -ás, -á, -emos, -án to the whole infinitive; a few verbs use a shortened stem (tendré, haré, diré). The simple future can also express a guess about the present, which ir a + infinitive cannot.",
+      "example": "¿Crees que algún día tendrás hijos?",
+      "translation": "Do you think you will have children some day?",
+      "detail": "Step 1: Keep the whole infinitive and add the endings: hablaré, hablarás, hablará, hablaremos, hablarán. The same endings work for -ar, -er and -ir verbs. Step 2: Learn the irregular stems: tener gives tendr-, venir vendr-, poner pondr-, salir saldr-, poder podr-, querer querr-, saber sabr-, decir dir-, hacer har-, haber habr-. Step 3: Compounds of tener follow it: mantendremos, obtendrán. Step 4: Spanish also has a periphrastic future: ir + a + infinitive (voy a hablar). Both talk about future events. Step 5: Only the simple future can express a guess or probability about the present: Será por los ingredientes (it is probably because of the ingredients). Step 6: Translate the simple future with will, and the guessing use with probably or might.",
+      "url": "https://grammar.spanishintexas.org/verbs/future/"
+    },
+    {
+      "level": "B1",
+      "title": "The conditional",
+      "summary": "The conditional (would) adds -ía, -ías, -ía, -íamos, -ían to the infinitive and uses the same irregular stems as the future. It is used for polite requests and wishes, hypothetical results after si + past subjunctive, and the future seen from the past in reported speech.",
+      "example": "Si fuera un lugar o un objeto, yo diría que la televisión.",
+      "translation": "If it were a place or an object, I would say television.",
+      "detail": "Step 1: Add the endings to the whole infinitive: hablaría, hablarías, hablaría, hablaríamos, hablarían. These endings match the -er/-ir imperfect. Step 2: Use the irregular future stems: tendría, vendría, pondría, saldría, podría, querría, sabría, diría, haría, habría. Step 3: Use the conditional to make requests and suggestions softer than a command. Podría means I could, debería means I should, querría means I would like. Step 4: Use it for a hypothetical result that depends on a condition that is not true now. The si clause takes the past subjunctive: Si fuera..., diría.... Step 5: In reported speech, use it for what was future from a past point of view: Laura me dijo que vendría (Laura told me she would come).",
+      "url": "https://grammar.spanishintexas.org/verbs/conditional/"
+    },
+    {
+      "level": "B1",
+      "title": "Present subjunctive: forms",
+      "summary": "Take the yo form of the present, drop -o, and add -e endings for -ar verbs or -a endings for -er/-ir verbs. Verbs whose yo form does not end in -o (soy, voy, estoy, sé, doy) are irregular, as is haber (haya).",
+      "example": "Es muy importante que usted hable el inglés aquí.",
+      "translation": "It is very important that you speak English here.",
+      "detail": "Step 1: Start from the yo form of the present indicative: hablo, digo, pido. Step 2: Drop the -o: habl-, dig-, pid-. Step 3: Add the opposite vowel. For -ar verbs: -e, -es, -e, -emos, -en (hable, hables). For -er and -ir verbs: -a, -as, -a, -amos, -an (diga, digamos). Step 4: Irregular yo forms carry over: digo gives diga, tengo gives tenga. Step 5: Verbs with o to ue or e to ie keep the same boot pattern as in the present, so nosotros has no change: pueda but podamos. Step 6: Verbs with e to i keep the change in every form, including nosotros: pida, pidamos. Step 7: Learn the irregular verbs: ser (sea), estar (esté), ir (vaya), saber (sepa), dar (dé), haber (haya).",
+      "url": "https://grammar.spanishintexas.org/verbs/subjunctive-present/"
+    },
+    {
+      "level": "B2",
+      "title": "When to use the subjunctive",
+      "summary": "Use the subjunctive in a que clause after wishes, emotions, opinions with es + adjective, and doubt or negative opinions, when the two clauses have different subjects. Expressions of certainty (es verdad que, creo que) take the indicative, unless they are negated.",
+      "example": "No creo que eso sea correcto.",
+      "translation": "I don't think that is right.",
+      "detail": "Step 1: Check for two clauses joined by que, with a different subject in each: Quieren que yo les haga un trabajo. Step 2: Use the subjunctive after will and desire: querer que, pedir que, preferir que, esperar que. Step 3: Use it after emotions and evaluations: me gusta que, me molesta que, es importante que, es bueno que. Step 4: Use it after doubt and negative opinion: dudar que, no creer que, no pensar que. Step 5: Use the indicative after certainty: es verdad que, es obvio que, creo que. If you negate these, switch to the subjunctive: No es evidente que tengas razón. Step 6: When para que, sin que, a menos que or antes de que introduce a clause with a new subject, use the subjunctive. Step 7: Time words such as cuando, hasta que and en cuanto take the subjunctive when the event is still in the future.",
+      "url": "https://grammar.spanishintexas.org/verbs/subjunctive/"
+    },
+    {
+      "level": "B2",
+      "title": "The past subjunctive",
+      "summary": "Take the ellos form of the preterite, drop -on, and add -a, -as, -a, -amos, -an (hablaran gives hablara). It is used after the same triggers as the present subjunctive when the main verb is in the past, and in si clauses with the conditional.",
+      "example": "Si estudiaras más, sacarías mejores notas.",
+      "translation": "If you studied more, you would get better grades.",
+      "detail": "Step 1: Find the ellos form of the preterite: hablaron, comieron, fueron, durmieron. Step 2: Drop -on: hablar-, comier-, fuer-, durmier-. Step 3: Add the endings -a, -as, -a, -amos, -an: hablara, hablaras, habláramos, hablaran. The nosotros form has a written accent: comiéramos. Step 4: Because it is built on the preterite, preterite irregularities carry over: ser and ir both give fuera; dormir gives durmiera. Step 5: Use it after the same triggers as the present subjunctive when the main clause is in the past: Prendían una lumbre para que no se congelara la fruta. Step 6: Use it in the si clause of a hypothetical sentence, with the conditional in the result: Si estudiaras más, sacarías mejores notas.",
+      "url": "https://grammar.spanishintexas.org/verbs/subjunctive-past/"
+    },
+    {
+      "level": "B2",
+      "title": "Si clauses",
+      "summary": "The tense in the si clause sets the tense of the result: si + present gives present, future or a command; si + past subjunctive gives the conditional; si + pluperfect subjunctive gives the past conditional. Never use the conditional inside the si clause.",
+      "example": "Si hubiera estudiado más, habría sacado mejores notas.",
+      "translation": "If I had studied more, I would have got better grades.",
+      "detail": "Step 1: A si sentence has two parts: the condition (si clause) and the result. Either part can come first. Step 2: For a real possibility, use si + present indicative. The result can be present, future or imperative: Si veo que me contestan en inglés, sigo hablando en inglés. Step 3: For something contrary to fact now, use si + past subjunctive and the conditional: Si fuera rico, viajaría. Step 4: For something contrary to fact in the past, use si + pluperfect subjunctive (hubiera + participle) and the past conditional (habría + participle). Step 5: If the result is still true now, the simple conditional can replace the past conditional: Si hubiera estudiado más, ahora tendría un trabajo mejor. Step 6: In everyday speech, many speakers use hubiera in both clauses: Si yo te hubiera dicho que no hablo inglés, me hubieras despedido.",
+      "url": "https://grammar.spanishintexas.org/verbs/si-clauses/"
+    }
+  ]
+}

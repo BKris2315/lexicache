@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "kind": "grammar",
+  "lang": "en",
+  "source": "Advanced Academic Grammar for ESL Students (Rebecca Al Haider, Reedley College)",
+  "license": "CC BY 4.0",
+  "lessons": [
+    {
+      "level": "B2",
+      "title": "Independent and dependent clauses",
+      "summary": "An independent clause has a subject and a verb and is a complete thought. A dependent clause also has a subject and a verb, but it cannot stand alone.",
+      "example": "The dog barked at the jogger because the jogger was near the fence.",
+      "translation": "",
+      "detail": "Step 1: Find each subject and its verb. In the example, the dog barked and the jogger was are two clauses. Step 2: Ask whether each clause makes sense alone. The dog barked at the jogger is complete, so it is independent. Because the jogger was near the fence leaves the reader asking so what, so it is dependent. Step 3: Look for a signal word at the start of the clause. Dependent clauses usually begin with a subordinator, such as after, although, as, because, before, even though, if, since, unless, until, when, while or whereas, or with a relative pronoun, such as which, who, that, whose or whom. Step 4: Join every dependent clause to an independent clause so that the thought is complete. Dependent clauses are also called subordinate clauses.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "B2",
+      "title": "Fixing sentence fragments",
+      "summary": "A fragment is a piece of a sentence written as if it were complete: a dependent clause on its own, or a group of words with no subject or no verb. Fix it by completing the idea or adding the missing part.",
+      "example": "Because you went to sleep late, you were tired this morning.",
+      "translation": "",
+      "detail": "Step 1: Check each sentence for a subject, a verb and a complete idea. Step 2: If a dependent clause stands alone, as in Because you went to sleep late. You were tired this morning, join it to the independent clause next to it. When the dependent clause comes first, put a comma after it. Step 3: If the verb is missing, add one. Making dinner every day is not a sentence, but Making dinner every day can save money is. Step 4: If the subject is missing, add one. Is studying for her exam becomes Lulu is studying for her exam. Fragments are a common error in academic writing, so read your drafts slowly and test each sentence on its own.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "B1",
+      "title": "Compound sentences with FANBOYS",
+      "summary": "Join two independent clauses with a comma and a coordinating conjunction: for, and, nor, but, or, yet or so (FANBOYS). Each conjunction shows a different relationship.",
+      "example": "Fahad studied hard for his geography class, so he received high results.",
+      "translation": "",
+      "detail": "Step 1: Write two complete sentences that are related, for example Fahad studied hard and He received high results. Step 2: Choose the conjunction that matches the relationship: for gives a cause, and adds information, nor adds another negative, but shows contrast, or gives an alternative, yet introduces an unexpected idea, and so gives a result. Step 3: Put a comma after the first clause, then the conjunction, then the second clause. Step 4: Watch word order after nor. The verb comes before the subject, as in Fahad did not attend a university first, nor did his brother enroll at a university. A compound sentence gives the two ideas equal weight. Mixing simple, compound and complex sentences adds variety to your writing.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "B2",
+      "title": "Run-ons and comma splices",
+      "summary": "A run-on joins two sentences with no punctuation. A comma splice joins them with only a comma. Both are errors; separate or connect the clauses correctly.",
+      "example": "The grass was tall; therefore, I cut it.",
+      "translation": "",
+      "detail": "Step 1: Find the two independent clauses, for example The grass was tall and I cut it. Writing The grass was tall I cut it is a run-on. The grass was tall, I cut it is a comma splice. Step 2: Choose one of five fixes. Use a period: The grass was tall. I cut it. Use a semicolon: The grass was tall; I cut it. Use a comma and a coordinating conjunction: The grass was tall, so I cut it. Use a semicolon, a conjunctive adverb such as therefore or however, and a comma. Or make one clause dependent with a subordinating conjunction: Because the grass was tall, I cut it. Step 3: Check the comma. Put a comma after a dependent clause that begins the sentence, but do not add one when the subordinator is in the middle: The grass was tall before I cut it.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "B2",
+      "title": "Restrictive and non-restrictive relative clauses",
+      "summary": "A restrictive clause tells the reader which noun you mean and takes no commas. A non-restrictive clause adds extra information about a noun the reader can already identify, and it goes between commas.",
+      "example": "My car, which needs to be washed, rides smoothly.",
+      "translation": "",
+      "detail": "Step 1: Find the adjective (relative) clause. It describes a noun and usually starts with who, which, that, whose, whom, when or where. Step 2: Ask whether the reader could identify the noun without the clause. In The girl who is sitting in the front is new, the listener would ask which girl, so the clause is restrictive and needs no commas. Step 3: If the noun is already clear, for example a name or my car, the clause is non-restrictive. Put commas around it: Mariam, who is absent today, speaks K'iche. Step 4: Choose the pronoun. For things, use that in a restrictive clause, as in The car that is in my driveway is my brother's, and which with commas in a non-restrictive clause. Who works for people in both types.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "C1",
+      "title": "Who or whom? Subject and object relative pronouns",
+      "summary": "Use who when the relative pronoun is the subject of its clause, so a verb follows it. Use whom when it is the object, so a noun or pronoun and then a verb follow it.",
+      "example": "The woman whom you met at the party on Friday likes square dancing.",
+      "translation": "",
+      "detail": "Step 1: Cut out the relative clause and look at the word right after the pronoun. Step 2: If a verb comes next, the pronoun is the subject: The woman who drove me home last night works for a taxi company. Here drove follows who. Step 3: If a noun or pronoun and then a verb come next, the pronoun is the object: The woman whom you met at the party likes square dancing. Here you met follows whom. Step 4: Apply the same test to that. In The class that Ahmad took last semester is only offered once a year, Ahmad took follows that, so that is the object. Remember the patterns: subject relative pronoun plus verb, and object relative pronoun plus noun or pronoun plus verb. Whom is used only for people.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "C1",
+      "title": "Leaving out the relative pronoun",
+      "summary": "An object relative pronoun can usually be omitted, but whose and when cannot. In academic writing it is better to keep the pronoun; omitting it is most common in speech.",
+      "example": "The class (that) Ahmad took last semester is only offered once a year.",
+      "translation": "",
+      "detail": "Step 1: Decide whether the relative pronoun is a subject or an object. A subject pronoun is followed by a verb. An object pronoun is followed by a noun or pronoun and then a verb. Step 2: Only object pronouns can be dropped. The woman whom you met at the party likes square dancing can become The woman you met at the party likes square dancing. Step 3: Keep subject pronouns. The job that pays well cannot lose that, because the clause would have no subject. Step 4: Keep whose and when even when they are objects. The teacher whose name I will never forget needs whose. Step 5: Think about your reader. Dropping the pronoun sounds natural in conversation, but in essays and reports, keep it so that the structure stays clear.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "C1",
+      "title": "Reducing relative clauses that contain be",
+      "summary": "When who, which or that is followed by a form of be, you can often delete both words to make a shorter phrase. Do not reduce the clause if only a single adjective would be left.",
+      "example": "The girl sitting in the front is new.",
+      "translation": "",
+      "detail": "Step 1: Find a relative clause that starts with who, which or that plus am, is, are, was or were. Step 2: Delete the pronoun and the be verb. The girl who is sitting in the front is new becomes The girl sitting in the front is new, an adjective phrase. Step 3: Check what is left. A noun gives an appositive: The author, Dr. Bettina L. Love, is a professor. A prepositional phrase also works: The car in my driveway is my brother's. Step 4: Do not reduce when only an adjective would remain. The fruit, which is fresh, stays in the refrigerator cannot become The fruit fresh stays in the refrigerator. Move the adjective before the noun instead: The fresh fruit stays in the refrigerator. Keep commas around a reduced phrase if the original clause was non-restrictive.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "C1",
+      "title": "Reducing relative clauses with other verbs",
+      "summary": "When who, which or that is followed by a verb other than be, delete the pronoun and change the verb to its -ing form. The result is an adjective phrase.",
+      "example": "Anyone wanting to participate should contact a counselor.",
+      "translation": "",
+      "detail": "Step 1: Find a relative clause whose pronoun is the subject and whose verb is not be, for example Anyone who wants to participate should contact a counselor. Step 2: Delete the relative pronoun. Step 3: Change the verb to the -ing form: wants becomes wanting. The sentence is now Anyone wanting to participate should contact a counselor. Step 4: Read the sentence again to check that the meaning has not changed. Glaciers, which consist of 75 percent of the Earth's fresh water becomes glaciers consisting of 75 percent of the Earth's fresh water. Step 5: Use this only when the pronoun is the subject of the clause. In an object clause, such as The book that I bought, there is no verb directly after the pronoun to change. Reduced clauses are common in textbooks, so recognizing them also helps your reading.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "B2",
+      "title": "Common errors in relative clauses",
+      "summary": "The verb in a relative clause must agree with the noun the clause describes. Do not repeat the subject or object inside the clause, and put the clause next to its noun.",
+      "example": "The cars that are in the street need to be moved.",
+      "translation": "",
+      "detail": "Step 1: Find the noun the clause describes, called the antecedent. Make the verb in the clause agree with it: The car that is in the driveway needs a new tire, but The cars that are in the street need to be moved. Step 2: Remember that the relative pronoun replaces a subject or object. Do not keep both. The man who he drove us home is wrong; write The man who drove us home. The book that I bought it online is wrong; write The book that I bought online. Step 3: Place the clause directly after its noun. The restaurant served a plate to the woman that was dirty seems to say the woman was dirty. Write The restaurant served a plate that was dirty to the woman. Check these three points whenever you edit a sentence with who, which or that.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "B2",
+      "title": "Keeping verb tenses consistent",
+      "summary": "Use the same tense throughout a sentence or paragraph. Shift tense only when there is a good reason, such as a real change in time.",
+      "example": "The crowd started cheering as Melina approached the finish line.",
+      "translation": "",
+      "detail": "Step 1: Decide the main time frame of your sentence or paragraph, for example a story about the past. Step 2: Check every verb against that frame. The crowd starts cheering as Melina approached the finish line mixes the simple present and the simple past for one event, so it is inconsistent. Step 3: Make the verbs match. The crowd starts cheering as Melina approaches the finish line is consistent in the present. The crowd started cheering as Melina approached the finish line is consistent in the past. Step 4: When you do change tense, make sure the time really changes, for example moving from a past event to a fact that is still true now. Step 5: Reread your draft looking only at verbs. Tense shifts are easy to miss when you are focused on ideas.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "C1",
+      "title": "Time is not the same as tense",
+      "summary": "A verb's tense name does not always tell you its time. The present perfect often refers to past time, and the present simple or continuous can refer to the future.",
+      "example": "She leaves on Monday.",
+      "translation": "",
+      "detail": "Step 1: Separate the form of the verb (its tense) from the time it refers to. Step 2: Notice that the present simple in She leaves on Monday refers to the future, and Chen is taking her to the airport on Monday uses the present continuous for a future plan. Step 3: Notice that the present perfect in I have eaten sushi refers to an experience in the past. Step 4: Use signal words, but carefully. Every day and usually go with the present simple, ago and yesterday with the past simple, already, yet, for and since with the present perfect, and by the time with perfect tenses. Signal words can belong to several tenses: by the time works with past perfect and future perfect forms. Step 5: When you read, ask what time the writer means, not just which tense you see.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "B2",
+      "title": "When to use a, an and the",
+      "summary": "A singular count noun needs an article or another determiner: a or an if it is not specific, the if it is. Plural and noncount nouns need no article unless they are specific.",
+      "example": "I am from a small rural town.",
+      "translation": "",
+      "detail": "Step 1: Decide whether the noun is count or noncount. Count nouns can take a number: one camel, two camels. Noncount nouns, such as information, freedom, water and sugar, take a singular verb and have no plural. Step 2: For a singular count noun, always use an article or determiner. Use a or an for any one thing (I saw a concert) and the for a specific one (I saw the U2 concert last night). Step 3: Use the when the thing is unique (the sun), specific (the book that I read) or already mentioned (a cat, then the cat). Step 4: For general facts, use plural count nouns or noncount nouns with no article: Camels can store fat. Intelligence can be developed. Add the only when you mean particular ones.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    },
+    {
+      "level": "B2",
+      "title": "Common article errors",
+      "summary": "Learners often leave out a or an before a singular count noun, or add an article where English uses none: before many names, before abstract noncount nouns in general statements, and a or an before plural or noncount nouns.",
+      "example": "Betty gave advice to me.",
+      "translation": "",
+      "detail": "Step 1: Check every singular count noun. I am from small rural town needs a: I am from a small rural town. Step 2: Check names. The source's example is The Reedley College provides great opportunities, which should be Reedley College provides great opportunities. Step 3: Check abstract noncount nouns used in a general sense. The intelligence can be developed should be Intelligence can be developed. Step 4: Never use a or an with a plural or noncount noun. Betty gave an advice to me should be Betty gave advice to me, because advice is noncount. Keep a personal list of the article errors your teachers mark, and check it when you edit.",
+      "url": "https://drive.google.com/file/d/1sh7sP1aM3yoz6sctnuMViQhCI1vT2GwE/view"
+    }
+  ]
+}

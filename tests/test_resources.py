@@ -43,6 +43,14 @@ class ResourceTests(unittest.TestCase):
             path.write_text(xml, encoding="utf8")
             self.assertEqual(list(read_tei(path,"en","hu")["forest"]), ["erdő"])
 
+    def test_manifest_lists_every_resource(self):
+        listed = json.loads((PACKS / "index.json").read_text())["resources"]
+        catalog = json.loads((ROOT / "app/catalog.js").read_text().split("=", 1)[1])
+        skip = {"index.json", "lexicache.schema.json", "spanish.json"} | {Path(c["path"]).name for c in catalog}
+        shipped = {path.stem for path in PACKS.glob("*.json") if path.name not in skip}
+        self.assertEqual(set(listed), shipped)
+        self.assertEqual(len(listed), len(set(listed)))
+
     def test_converter_included(self):
         self.assertEqual((ROOT/"build_translations.py").read_bytes(),
                          (ROOT/"app/sources/build_translations.py").read_bytes())

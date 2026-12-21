@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "kind": "grammar",
+  "lang": "en",
+  "source": "Explorations 1: Grammar for the Experienced Beginner (Susan Caisse, Jennifer Rueda and Kristee Emens-Hesslink, Clackamas Community College; Open Oregon Educational Resources)",
+  "license": "CC BY-NC-SA 4.0",
+  "lessons": [
+    {
+      "level": "A1",
+      "title": "Am, is, are",
+      "summary": "The verb be has three present forms: am with I, is with he, she and it, and are with you, we and they. The form must agree with the subject.",
+      "example": "I am a student. She is a teacher. They are hungry.",
+      "translation": "",
+      "detail": "Step 1: Find the subject of the sentence. The subject is the person, place or thing that does the action or is described by the verb. Step 2: Match the subject to the form of be. Use am only with I. Use is with he, she, it, and with one person or thing, such as Ana or the park. Use are with you, we, they, and with two or more people or things, such as Ana and Pedro. Step 3: Remember that every English sentence needs a subject and a verb. Do not leave out be: say She is young, not She young. Step 4: When you change a singular subject to plural, change the verb too: She is a teacher becomes They are teachers.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-1/"
+    },
+    {
+      "level": "A1",
+      "title": "What comes after be",
+      "summary": "Be links the subject to more information about it. After be you can use an adjective, a noun, a prepositional phrase, a location word, or from plus a place.",
+      "example": "Ana's apartment is near a park.",
+      "translation": "",
+      "detail": "Step 1: Start with the subject and the correct form of be. Step 2: Choose what you want to say about the subject. Use an adjective to describe it: I am happy, The dogs are playful. Age also follows be: Ana is 20 years old. Step 3: Use a noun to define or name it: I am a student, Ana and Pedro are Guatemalans. Step 4: Use a preposition plus a noun for time, dates and places: Our class is at 9:00 am. Christmas is on December 25th. Step 5: Use a location word such as here, there, near, upstairs or outside: Pedro is upstairs. Step 6: Use from to say where someone comes from: Ana and Pedro are from Guatemala. In each case, the words after be tell you more about the words before it.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-1/"
+    },
+    {
+      "level": "A1",
+      "title": "There is and there are",
+      "summary": "Use there is or there are to say that something exists or is in a place. In these sentences the subject comes after be: is for one thing, are for more than one.",
+      "example": "There are trees near our apartment.",
+      "translation": "",
+      "detail": "Step 1: Decide what you want to say exists. In There is a dog in the park, the subject is a dog, not there. Step 2: Look at the noun after be to choose the verb. If it is singular, use is: There is a patio outside our back door. If it is plural, use are: There are paths for walking. Step 3: Add the place at the end: in the park, near our apartment. Step 4: To make the sentence negative, add not after is or are: There are not many trees. There is not much shade. This is the one kind of be sentence where the words after be do not describe the words before it, because there is only a starting word.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-1/"
+    },
+    {
+      "level": "A1",
+      "title": "Negative be and contractions",
+      "summary": "To make a be sentence negative, put not after am, is or are. Most forms have two contractions, for example he's not and he isn't, but I am not has only I'm not.",
+      "example": "We aren't tall, and we aren't thin.",
+      "translation": "",
+      "detail": "Step 1: Write the affirmative sentence: Chicago is a country. Step 2: Put not right after the be verb: Chicago is not a country. Do not use no in this position. Step 3: To contract, choose one of two patterns. Join the subject and the verb: he is not becomes he's not, they are not becomes they're not. Or join the verb and not: he is not becomes he isn't, they are not becomes they aren't. Step 4: For I, use only I'm not. Step 5: Contractions are very common in English, especially in speech. Use the full forms when you want to sound more formal or when a teacher asks for them.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-1/"
+    },
+    {
+      "level": "A1",
+      "title": "Yes/no questions and short answers with be",
+      "summary": "To ask a yes/no question with be, put am, is or are before the subject. Answer with a short answer; affirmative short answers never use contractions.",
+      "example": "Are cats soft? Yes, they are.",
+      "translation": "",
+      "detail": "Step 1: Start with a statement: Cats are soft. Step 2: Change the places of the subject and the verb, so be comes first: Are cats soft? Step 3: Answer with yes or no, a pronoun, and the same be verb. Answer a question with you using I or we: Are you hungry? Yes, I am. Step 4: Do not contract an affirmative short answer. Say Yes, they are, not Yes, they're. Step 5: In a negative short answer you may contract. No, they aren't and No, they're not are both common. No, they are not is the full form and sounds stronger. Short answers are very common in spoken English and sound more natural than repeating the whole sentence.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-1/"
+    },
+    {
+      "level": "A1",
+      "title": "Present progressive: form and uses",
+      "summary": "Form the present progressive with am, is or are plus a verb ending in -ing. Use it for actions happening now, for actions over a period around now, and for temporary changes.",
+      "example": "I usually drive to school. This week, I am taking the bus.",
+      "translation": "",
+      "detail": "Step 1: Choose am, is or are to agree with the subject. Step 2: Add the main verb with -ing, called the present participle: She is sleeping. You need both parts. She sleeping is wrong. Step 3: Use it for something in progress right now: I am learning grammar right now. Step 4: Use it for an action continuing over a longer time around the present: I am taking English classes this term. Step 5: Use it for a temporary change from a routine. The simple present shows the habit and the progressive shows the change, as in the example. Step 6: Signal words include now, right now, at the moment and this week, month or term. They can go at the beginning or end of the sentence.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-2/"
+    },
+    {
+      "level": "A1",
+      "title": "Spelling the -ing form",
+      "summary": "Usually just add -ing. Double a final consonant after one vowel (hit, hitting), drop a final -e (come, coming), and never double w, x or y.",
+      "example": "The children are swimming and the dog is running.",
+      "translation": "",
+      "detail": "Step 1: Look at the last letters of the base verb. Step 2: If it ends in consonant, one vowel, consonant, double the last consonant before -ing: plan becomes planning, stop becomes stopping, run becomes running. If there are two vowels before the last consonant, do not double: rain becomes raining. Step 3: Never double w, x or y: play becomes playing. A final n is usually not doubled in verbs ending in -en: happen becomes happening. Step 4: If the verb ends in -e, remove the e and add -ing: write becomes writing, dance becomes dancing, leave becomes leaving. Step 5: For all other verbs, just add -ing: sleep becomes sleeping, watch becomes watching.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-2/"
+    },
+    {
+      "level": "A1",
+      "title": "Present progressive: negatives and questions",
+      "summary": "For a negative, put not between am, is or are and the -ing verb. For a question, put am, is or are before the subject; add a wh- word at the start for an information question.",
+      "example": "Why is he shopping today? He isn't shopping; he's working.",
+      "translation": "",
+      "detail": "Step 1: For a negative, use subject plus be plus not plus the -ing verb: I am not shopping. You can contract: he isn't shopping or he's not shopping. Step 2: For a yes/no question, move the helping verb be before the subject: Are you feeling OK? Step 3: Answer with a short answer using be: Yes, I am. No, I'm not. Step 4: For an information question, put a question word before the yes/no question: wh- word plus be plus subject plus -ing verb. Where is he going? What are they eating? Step 5: Make sure be still agrees with the subject in every form. Common mistakes are missing parts of the verb, wrong word order, and wrong agreement.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-2/"
+    },
+    {
+      "level": "A1",
+      "title": "Simple present: uses and the -s ending",
+      "summary": "Use the simple present for routines, habits, repeated actions and facts. Add -s or -es to the verb only with he, she, it or one person or thing.",
+      "example": "She starts work at 7:00 am.",
+      "translation": "",
+      "detail": "Step 1: Decide whether you are talking about something regular or always true. Routines happen every day, week or year: I brush my teeth two times a day. Habits happen regularly: My husband reads in bed. Facts are always true: Water boils at 212 degrees Fahrenheit. Step 2: Find the subject. With I, you, we and they, use the base form: They walk. Step 3: With he, she, it, or a singular noun, add -s: He walks, She starts work at 7:00 am. Step 4: Look for signal words, such as every day, in the summer, and adverbs like always, sometimes and never. Remember that have is irregular: She has two children.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-3/"
+    },
+    {
+      "level": "A1",
+      "title": "Spelling and saying -s and -es",
+      "summary": "Add -es after s, z, ch, sh and x sounds, and change consonant plus y to -ies. The ending sounds like s, like z, or like an extra syllable, depending on the last sound of the verb.",
+      "example": "She watches TV, studies, and then plays the piano.",
+      "translation": "",
+      "detail": "Step 1: Spelling. If the verb ends in an s, z, ch, sh or x sound, add -es: watch becomes watches, wash becomes washes, kiss becomes kisses. Step 2: If it ends in a consonant plus y, change y to i and add -es: cry becomes cries, study becomes studies. If it ends in a vowel plus y, just add -s: pay becomes pays, buy becomes buys. Step 3: Pronunciation. After the sounds f, k, p, t and th as in bath, the ending sounds like s: laughs, drinks, sleeps, writes. Step 4: After voiced sounds such as b, d, g, l, m, n, r, v and all vowels, it sounds like z: rides, comes, runs, sees, goes, plays. Step 5: After s, z, sh, ch, j and x sounds, it adds a syllable, pronounced iz: changes, fixes, kisses, teaches, pushes. The same rules apply to plural nouns.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-3/"
+    },
+    {
+      "level": "A2",
+      "title": "Where adverbs of frequency go",
+      "summary": "Adverbs of frequency such as always, usually, often, sometimes, rarely and never say how often. Put them after the verb be, but before all other verbs.",
+      "example": "He is always on time. He always eats breakfast.",
+      "translation": "",
+      "detail": "Step 1: Choose the adverb for how often something happens. Always means every time and never means not at all. Usually, often, sometimes and seldom or rarely fall in between, from most frequent to least frequent. Step 2: Look at the main verb. If it is be, put the adverb after it: I am never late. They are sometimes early. Step 3: If it is any other verb, put the adverb before the verb: I always eat breakfast. They never walk to school. Step 4: Keep the -s ending on the verb after the adverb: He usually cooks dinner. Step 5: Ask questions with how often: How often do you come to class? I always come to class. The position changes because with an action verb you are saying how often the action happens.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-3/"
+    },
+    {
+      "level": "A1",
+      "title": "Simple present: do and does",
+      "summary": "For negatives and questions with verbs other than be, use the helping verb do or does. After do, does, don't or doesn't, the main verb is always in the base form with no -s.",
+      "example": "Does he sing in the shower? No, he doesn't.",
+      "translation": "",
+      "detail": "Step 1: Choose the helping verb. Use does with he, she and it. Use do with I, you, we and they. Step 2: For a negative, use subject plus do or does plus not plus base verb: He does not sing in the shower. The contractions are don't and doesn't. Step 3: Do not put -s on the main verb, because does already shows it: He doesn't sings is wrong. Step 4: For a yes/no question, put do or does before the subject: Do you eat breakfast? Does she drink coffee? Step 5: Answer with the same helping verb: Yes, I do. No, she doesn't. Step 6: If the question uses be, answer with be: Are you a teacher? Yes, I am. The base form is the infinitive without to, such as sing from to sing.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-3/"
+    },
+    {
+      "level": "A2",
+      "title": "Simple present or present progressive?",
+      "summary": "Use the simple present for facts, habits and routines. Use the present progressive for actions happening now, over a period around now, or as a temporary arrangement.",
+      "example": "Ahmed always eats cake at his party, but right now he is dancing.",
+      "translation": "",
+      "detail": "Step 1: Ask whether the action is usual or happening at this time. Step 2: Choose the simple present for general truths, such as Everyone gets older, and for routines and repeated actions, such as Juan has a big party every year. Step 3: Choose the present progressive for what is happening now, such as You are reading this sentence, for an extended time around now, such as We are studying grammar this term, and for temporary situations, such as Jose is working the night shift this week only. Step 4: Use signal words. Always, usually, every day, on Mondays and on the weekend point to the simple present. Now, right now, at the moment, Listen! and Look! point to the progressive, and so do today, this week and this year for extended time.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-4/"
+    },
+    {
+      "level": "A2",
+      "title": "Stative verbs",
+      "summary": "Stative verbs describe an inner state rather than an action, so they are rarely used in the progressive. Some verbs, such as think, can be stative or active depending on meaning.",
+      "example": "I think that Thai food is too spicy. I'm thinking about my sister today.",
+      "translation": "",
+      "detail": "Step 1: Ask whether the verb shows a physical action that others can see, such as walk, talk or study, or an internal or mental state. Step 2: Learn the main groups of stative verbs: attitudes (want, like, hate), beliefs (believe, know, think, understand), senses (see, hear, feel), possession (have, own, belong), emotions (doubt, wish, care) and thinking (remember, forget). Step 3: Use the simple present with these verbs even when you mean right now: I want some water now, not I am wanting some water. Step 4: Watch verbs with two meanings. Think is stative when it gives an opinion, as in I think that Thai food is too spicy. It is active when it means having someone in your mind, as in I'm thinking about my sister today.",
+      "url": "https://openoregon.pressbooks.pub/explorations1/chapter/chapter-4/"
+    }
+  ]
+}

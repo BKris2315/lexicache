@@ -10,7 +10,7 @@ const onlineCatalog=[
 let pendingFiles=[], busy=false
 
 function importPanel(){
-  const options=code=>codes.map(c=>`<option value="${c}" ${c===code?"selected":""}>${languages[c]}</option>`).join("")
+  const options=code=>languageOptions(code)
   return `<section class="import-panel">
     <h2>Import a file</h2>
     <p>Choose a LexiCache JSON pack, FreeDict or WikDict TEI, TMX, CSV, TSV or Kaikki JSONL. ZIP and gzip are supported, including plain-text StarDict ZIPs. Maximum input 32 MB, converted pack 10 MB.</p>

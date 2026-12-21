@@ -11,7 +11,7 @@ validator = Draft202012Validator(schema)
 for example in re.findall(r"```json\n(.*?)\n```", (packs / "PACKS.md").read_text(), re.S):
     validator.validate(json.loads(example))
 for path in sorted(packs.glob("*.json")):
-    if path.name.endswith(".schema.json"):
+    if path.name.endswith(".schema.json") or path.name == "index.json":
         continue
     pack = json.loads(path.read_text(encoding="utf8"))
     error = next(validator.iter_errors(pack), None)

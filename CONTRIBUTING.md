@@ -23,4 +23,4 @@ Create a topic branch from main, keep changes focused and run the relevant check
 
 When a shared remote is configured, send a pull request. For local collaboration, `git format-patch -1` exports your last commit. Keep credentials, signing files and generated installations out of Git. Avoid attaching private dictionaries to bug reports.
 
-Submit original code and documentation under the [LexiCache Free Use License 1.0](LICENSE). You retain copyright. Any permission to sell your contributions beyond these terms requires your separate agreement or authorization. The project is source-available and accepts free community forks. Data contributions retain their stated licenses. See [third-party notices](THIRD_PARTY.md).
+Submit original code and documentation under the [LexiCache Free Use License 1.1](LICENSE). You retain copyright. The license is noncommercial, so contributions may not be sold or used in commercial products under these terms. The project is source-available and accepts free community forks. Data contributions retain their stated licenses. See [third-party notices](THIRD_PARTY.md).
