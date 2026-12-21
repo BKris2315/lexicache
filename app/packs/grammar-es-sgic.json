@@ -1,6 +1,7 @@
 {
   "version": 2,
   "kind": "grammar",
+  "title": "Spanish Grammar in Context",
   "lang": "es",
   "source": "Spanish Grammar in Context (Barbara E. Bullock and Almeida Jacqueline Toribio, COERLL, UT Austin)",
   "license": "CC BY-NC-SA 4.0",

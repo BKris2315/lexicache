@@ -67,7 +67,7 @@ Use a JDK with javac and keytool (11 or 17), Python 3 and Android SDK platform 3
 ```sh
 sdkmanager "platforms;android-35" "build-tools;35.0.0"
 python3 package_android.py
-adb install -r dist/LexiCache-debug.apk
+adb install -r dist/LexiCache-Android.apk
 ```
 
 The Python build invokes javac, D8, aapt2, zipalign and apksigner directly. The package ID is org.foliodict.app. Minimum Android API 26, target 35. Use a current Android System WebView. The host serves packaged assets under https://appassets.androidplatform.net/, permits the FreeDict download path and opens other HTTPS links outside LexiCache. Native file handling uses ACTION_OPEN_DOCUMENT and ACTION_CREATE_DOCUMENT. No broad storage permission is needed.

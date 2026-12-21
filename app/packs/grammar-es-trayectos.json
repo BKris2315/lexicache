@@ -1,6 +1,7 @@
 {
  "version": 2,
  "kind": "grammar",
+ "title": "Trayectos",
  "lang": "es",
  "source": "Trayectos: A Global Spanish Curriculum (Gabriela C. Zapata et al., COERLL, UT Austin)",
  "license": "CC BY-SA 4.0; some sections adapted from Spanish Grammar in Context, CC BY-NC-SA 4.0",

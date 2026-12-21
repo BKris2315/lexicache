@@ -1,6 +1,7 @@
 {
   "version": 2,
   "kind": "grammar",
+  "title": "Ginever's Hungarian Grammar (modernized)",
   "lang": "hu",
   "source": "Hungarian Grammar (C. A. Ginever and I. de Györy Ginever, Project Gutenberg), modernized",
   "license": "Public domain",

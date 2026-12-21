@@ -51,8 +51,8 @@ jobs:
           python3 package_android.py
       - uses: actions/upload-artifact@v4
         with:
-          name: android-test
-          path: dist/LexiCache-debug.apk
+          name: android
+          path: dist/LexiCache-Android.apk
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [linux, windows, android]

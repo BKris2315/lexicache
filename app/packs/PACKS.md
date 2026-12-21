@@ -138,6 +138,7 @@ python3 -m unittest discover -s tests
 {
   "version": 2,
   "kind": "grammar",
+  "title": "Example grammar",
   "lang": "en",
   "source": "Example grammar contributors",
   "license": "CC BY-SA 4.0",
@@ -155,9 +156,9 @@ python3 -m unittest discover -s tests
 }
 ```
 
-All shown fields are required. Use 1–1,000 lessons per file. Each lesson needs a level from A1, A2, B1, B2, C1 and C2, a title, a compact summary, an example, a translation string, a detailed explanation and an HTTPS citation. The translation string can be empty, for example for English. Other strings must be nonblank. Put the rule and core exception in the summary. Use detail for a worked explanation suitable for a first encounter. Cite a stable revision where possible.
+All shown fields are required except title, a short name for the Source menu; without it the source text is shown. Use 1–1,000 lessons per file. Each lesson needs a level from A1, A2, B1, B2, C1 and C2, a title, a compact summary, an example, a translation string, a detailed explanation and an HTTPS citation. The translation string can be empty, for example for English. Other strings must be nonblank. Put the rule and core exception in the summary. Use detail for a worked explanation suitable for a first encounter. Cite a stable revision where possible.
 
-Lessons appear in Grammar under their language and level, after the original guide. The title, summary and example are immediately visible. Detail is shown under Step by step. Multiple files can add lessons to a level. Repeated titles are not used to overwrite built-in content. Level assignments are editorial suggestions.
+Lessons appear in Grammar under their language and level. Choose **Source** to read one pack, the built-in guide or all of them together; each level shows how many lessons the chosen source has. An imported file becomes a new source for its language. The title, summary and example are immediately visible. Detail is shown under Step by step. Multiple files can add lessons to a level. Repeated titles are not used to overwrite built-in content. Level assignments are editorial suggestions.
 
 ## Version 2 · Thesaurus
 
@@ -207,7 +208,7 @@ The entries object maps 1–500 topic names to lists of 1–5,000 headwords, mos
 
 Each deck has a study mode. **Mixed**, the default, asks new words as multiple choice and words you have seen twice as typing. **Choose** always offers four answers taken from the deck. **Type** asks you to type the answer: case, accents, punctuation and a leading article (the, der, el, a, az…) are ignored, and about one slip per eight letters counts as nearly right. **Flip** shows the answer for you to grade yourself, as Anki does by default. Choose and Type suggest a grade, Good when right, Hard when nearly right and Again when wrong, and you can pick another one before moving on.
 
-Study grades are Again, Hard, Good and Easy. The schedule follows SM-2: a card you know comes back after 1, 3, then roughly 2.5 times as many days; a missed card returns within the session. Each deck introduces 20 new cards a day unless you change **New cards per day** on the deck page; 0 pauses new cards. **Repeat missed cards** decides whether a card graded Again comes back in the same session. **Practice all** goes through every card in random order at any time without changing when cards are due. Decks and progress are stored on the device in localStorage and are not part of pack exports.
+Study grades are Again, Hard, Good and Easy. The schedule follows SM-2: a card you know comes back after 1, 3, then roughly 2.5 times as many days; a missed card returns within the session. Each deck introduces 20 new cards a day unless you change **New cards per day** on the deck page; 0 pauses new cards. **Repeat missed cards** decides whether a card graded Again comes back in the same session. **Cards per session** (20 by default) caps how many cards one **Study** session takes. **Draw** picks that many random cards from the whole deck at any time, as practice that does not change when cards are due; set the number to the deck size to go through everything. The end of a session offers to study more or draw again. Decks and progress are stored on the device in localStorage and are not part of pack exports.
 
 **Import cards** opens Anki packages (.apkg and .colpkg) directly, including the compressed format of Anki 2.1.50 and later. LexiCache reads the note text only: pictures, audio and Anki's own scheduling are left out, and the cards start as new. After choosing the file, pick the fields for the front, the back and an optional extra line such as an example sentence. The fields are guessed from their names and the studied language from the deck name. Repeated words are merged into one card.
 

@@ -1,6 +1,7 @@
 {
   "version": 2,
   "kind": "grammar",
+  "title": "Willkommen: Deutsch für alle",
   "lang": "de",
   "source": "Willkommen: Deutsch für alle (Claudia Kost and Crystal Sawatzky, University of Alberta)",
   "license": "CC BY-NC-SA 4.0",

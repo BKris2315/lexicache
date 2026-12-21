@@ -1,6 +1,7 @@
 {
   "version": 2,
   "kind": "grammar",
+  "title": "ESL Grammar: The Way You Like It",
   "lang": "en",
   "source": "ESL Grammar: The Way You Like It, Books 1-3 (Don Bissonnette, South Seattle Community College; LibreTexts)",
   "license": "CC BY-NC 4.0",

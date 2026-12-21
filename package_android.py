@@ -11,7 +11,7 @@ SDK = Path(os.environ.get("ANDROID_HOME", os.environ.get("ANDROID_SDK_ROOT", "An
 TOOLS = Path(os.environ.get("LEXICACHE_BUILD_TOOLS", SDK / "build-tools/35.0.0"))
 JAR = Path(os.environ.get("LEXICACHE_ANDROID_JAR", SDK / "platforms/android-35/android.jar"))
 SRC = ROOT / "platforms/android"
-OUT = ROOT / "dist/LexiCache-debug.apk"
+OUT = ROOT / "dist/LexiCache-Android.apk"
 KEY = ROOT / "build/lexicache-debug.jks"
 if not KEY.exists() and (ROOT / "build/folio-debug.jks").exists():
     (ROOT / "build/folio-debug.jks").rename(KEY)

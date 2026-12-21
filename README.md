@@ -11,7 +11,7 @@ An offline pocket dictionary prototype. Search for a word as you encountered it,
 | Platform | Run a build | Build from source |
 |---|---|---|
 | Windows x64 | Extract LexiCache-Windows-x64.zip and launch LexiCache.exe. Keep the folder together. Requires .NET Framework 4.8 and WebView2. | `python package_windows.py` |
-| Android 8+ | Install LexiCache-debug.apk for testing. Use an up-to-date Android System WebView. | `python3 package_android.py` |
+| Android 8+ | Install LexiCache-Android.apk (signed with a development key). Use an up-to-date Android System WebView. | `python3 package_android.py` |
 | Linux | Install lexicache-linux.deb or launch `./linux.py` with GTK and WebKitGTK installed. | `python3 package_linux.py` |
 
 Builds go to `dist/`. The Git repository contains source and data. There is no public release URL yet. The workflow in [.github/workflows/build.yml](.github/workflows/build.yml) builds test artifacts when run on GitHub Actions.

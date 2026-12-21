@@ -1,5 +1,6 @@
 {
   "kind": "grammar",
+  "title": "Wikibooks Hungarian",
   "version": 2,
   "lang": "hu",
   "source": "Wikibooks contributors",

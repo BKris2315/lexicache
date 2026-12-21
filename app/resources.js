@@ -68,6 +68,7 @@ function validateResource(p){
     }
   }else if(p.kind==="grammar"){
     if(!Array.isArray(p.lessons)||!p.lessons.length||p.lessons.length>1000)throw Error("Invalid lesson count")
+    if(p.title!==undefined&&!isText(p.title))throw Error("Invalid title")
     for(const l of p.lessons){
       if(!isRecord(l)||!levels.includes(l.level)||!isLink(l.url)||
          ![l.title,l.summary,l.example,l.detail].every(isText)||typeof l.translation!=="string")throw Error("Invalid lesson")
@@ -89,6 +90,7 @@ async function loadResources(){
       try{
         const blob=await readPack("packs/"+id+".json")
         const p=validateResource(JSON.parse(await blob.text()))
+        p.id=id
         builtin.set(id,p)
       }catch{failedResources.push(id)}
     }
@@ -235,12 +237,15 @@ function thesaurus(e){
     <small>${packs.map(p=>packLink(p.url,p.source)+" · "+escapeText(p.license)).join(" · ")}</small></section>`
 }
 
-function externalLessons(lang,level){
-  return grammarPacks.filter(p=>p.lang===lang).map(p=>p.lessons.filter(l=>l.level===level).map(l=>
+// A grammar pack's key and display name: imports are keyed by file name, built-ins by id.
+const grammarKey=p=>p.id||p.name||p.source
+const grammarTitle=p=>p.title||p.source
+function externalLessons(lang,level,source="all"){
+  return grammarPacks.filter(p=>p.lang===lang&&(source==="all"||source===grammarKey(p))).map(p=>p.lessons.filter(l=>l.level===level).map(l=>
     `<section class="lesson"><h2>${escapeText(l.title)}</h2><p>${escapeText(l.summary)}</p>
       ${example([escapeText(l.example),escapeText(l.translation)])}
       <details><summary>Step by step</summary><p>${escapeText(l.detail)}</p></details>
-      <small>Adapted from ${packLink(l.url,p.source)} · ${escapeText(p.license)}</small></section>`
+      <small>${escapeText(grammarTitle(p))} · Adapted from ${packLink(l.url,p.source)} · ${escapeText(p.license)}</small></section>`
   ).join("")).join("")
 }
 

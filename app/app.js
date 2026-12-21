@@ -128,13 +128,26 @@ function render(){
     const withGrammar=[...new Set([...Object.keys(library),...grammarPacks.map(p=>p.lang)])]
     aside.innerHTML='<h3>Pocket grammar</h3>'+withGrammar.map(id=>[id,languages[id]]).sort((a,b)=>a[1].localeCompare(b[1]))
       .map(([id,name])=>`<button class="${id===lang?"active":""}" data-lang="${id}">${escapeText(name)}</button>`).join("")
+    // One source at a time, or all of them: the built-in guide and each lesson pack.
+    const packsHere=grammarPacks.filter(p=>p.lang===lang)
+    const sources=[["all","All sources"],...(library[lang]?[["guide","LexiCache guide"]]:[]),...packsHere.map(p=>[grammarKey(p),grammarTitle(p)])]
+    let source=(JSON.parse(localStorage.grammarSources||"{}"))[lang]||"all"
+    if(!sources.some(([k])=>k===source))source="all"
+    const showGuide=source==="all"||source==="guide"
+    const count=l=>(showGuide?(library[lang]?.[l]||[]).length:0)+
+      packsHere.filter(p=>source==="all"||source===grammarKey(p)).reduce((n,p)=>n+p.lessons.filter(x=>x.level===l).length,0)
     article.innerHTML=`<h2>${languages[lang]} grammar</h2>
-      <p class="muted">Choose a level. Review each rule or open the step-by-step explanation.</p>
-      <div class="levels" role="group" aria-label="Grammar level">${levels.map(l=>
-        `<button data-level="${l}" aria-pressed="${level===l}" class="${level===l?"active":""}">${l}</button>`).join("")}</div>
-      ${(library[lang]?.[level]||[]).map(([title,rule,...ex])=>
+      <p class="muted">Choose a source and a level. Review each rule or open the step-by-step explanation.</p>
+      <label class="grammar-source">Source<select id="grammar-source">${sources.map(([k,t])=>
+        `<option value="${escapeText(k)}" ${k===source?"selected":""}>${escapeText(t)}</option>`).join("")}</select></label>
+      <div class="levels" role="group" aria-label="Grammar level">${levels.map(l=>{
+        const n=count(l)
+        return `<button data-level="${l}" aria-pressed="${level===l}" class="${level===l?"active":""}${n?"":" empty"}">${l}<small>${n}</small></button>`
+      }).join("")}</div>
+      ${showGuide?(library[lang]?.[level]||[]).map(([title,rule,...ex])=>
         `<section class="lesson"><h2>${title}</h2><p>${rule}</p>${example(ex)}
-          <details><summary>Step by step</summary><p>${guide[title]}</p></details></section>`).join("")}${externalLessons(lang,level)}`
+          <details><summary>Step by step</summary><p>${guide[title]}</p></details></section>`).join(""):""}${externalLessons(lang,level,source==="guide"?"none":source)}
+      ${count(level)?"":'<p class="muted">No lessons at this level in this source. Try another level or source.</p>'}`
     return
   }
   aside.innerHTML=`<h3>${page==="Saved"?"Saved":input.value?"Results":"Word list"} · ${matches.length>100?"100+":matches.length}</h3>`+
@@ -297,6 +310,13 @@ async function install(blob,name){
     render()
   }
 }
+document.addEventListener("change",event=>{
+  if(event.target.id!=="grammar-source")return
+  const chosen=JSON.parse(localStorage.grammarSources||"{}")
+  chosen[grammarLang]=event.target.value
+  localStorage.grammarSources=JSON.stringify(chosen)
+  render()
+})
 document.addEventListener("click",async event=>{
   if(event.target.id==="included-link"||event.target.id==="sources-link"){
     event.preventDefault()
