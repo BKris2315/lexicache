@@ -58,7 +58,7 @@ dog,eb
 
 **From All** searches every source language. **To All** lists all available target languages and distinct translations for the selected spelling. When From is All, matching spellings in additional source languages appear under separate headings. The suggestion list is capped at 100. There is no 100-term cap on the selected word's translations. A missing pair can mean the source lacks that word or spelling. Searches also consider inflected forms from installed definition packs.
 
-Spelling and prefix lookup ignore case and combining marks, with exact spelling preferred. Data joins use the original headword. Translations are grouped by headword across parts of speech and senses. They are alternatives, not guarantees of interchangeability in a sentence. Reverse indexes invert attested pairs. No machine translation or automatic chaining through a third language is performed.
+Spelling and prefix lookup ignore case and combining marks, with exact spelling preferred. Data joins use the original headword. Translations are grouped by headword across parts of speech and senses. They are alternatives, not guarantees of interchangeability in a sentence. Reverse indexes invert attested pairs. Every installed or imported dictionary also works the other way round: an English→Japanese file answers Japanese→English lookups, labelled "reversed". Japanese words written in kana show Hepburn romaji and can be found by typing it; words with kanji need a reading, which these dictionaries do not include. No machine translation or automatic chaining through a third language is performed.
 
 ## Version 1 · English Wiktionary definitions and inflections
 

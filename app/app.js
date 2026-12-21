@@ -97,7 +97,7 @@ function search(reset=true){
     .map(e=>[e,rank(e,q,raw)]).filter(([,score])=>score<4)
     .filter(([e])=>!dest || (source===dest && e.lang===dest) ||
       (e.lang!==dest && (e.pos==="translation"||translationPacks.some(p=>
-        p.lang===e.lang && p.target===dest && Object.hasOwn(p.entries,e.word)))))
+        p.lang===e.lang && p.target===dest && hasHeadword(p,e.word)))))
     .sort((a,b)=>a[1]-b[1]||a[0].word.localeCompare(b[0].word)).map(([e])=>e)
   if(!reset && selected && !matches.includes(selected)){
     const old=selected

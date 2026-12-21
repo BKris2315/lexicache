@@ -52,6 +52,8 @@ input[type=file]::-webkit-file-upload-button{font:inherit;font-weight:600;font-s
 *{-webkit-tap-highlight-color:transparent}
 :focus:not(:focus-visible){outline:none}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* The search card already shows focus with its border. */
+form[role=search] input:focus,form[role=search] input:focus-visible{outline:none}
 .deck-settings{gap:18px;flex-wrap:wrap;justify-content:flex-start;margin:14px 0 4px}
 .deck-settings label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 .deck-settings input[type=number]{width:84px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:15px;color:var(--ink);background:var(--surface)}
@@ -202,11 +204,12 @@ form #swap{background:var(--mint);color:var(--green);font-size:20px;padding:4px 
 .source-decks small{color:var(--muted);font-weight:400}
 .conj-mood{font-size:20px;margin:22px 0 8px}
 .conj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.conj{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+/* section.conj: the generic section rules (padding, last-child without border) must not apply. */
+section.conj,section.conj:last-child{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);padding:0}
 .conj h3{margin:0;padding:7px 12px;font-size:14px;background:var(--mint);color:var(--green);letter-spacing:0}
 .conj h3 small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
 .conj table{width:100%;border-collapse:collapse;font-size:15px}
-.conj :is(th,td){padding:4px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.conj :is(th,td){padding:4px 12px;border-top:1px solid var(--line);border-bottom:0;text-align:left;vertical-align:top}
 .conj th{font-weight:500;color:var(--muted);white-space:nowrap;width:1%}
 .conj td small{color:var(--muted);font-size:12px}
 .decl{margin-top:12px;overflow-x:auto}

@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -34,6 +35,35 @@ def read_tei(path, src, dst):
     return table
 
 
+def english_key(term):
+    """The headword an English translation stands for: "to write, wrote, written" is "write"."""
+    term = " ".join(term.split())
+    parts = re.match(r"^to ([a-z][a-z' -]*?)(?:, [a-z']+){1,2}$", term)
+    if parts:
+        return parts.group(1)
+    if term.startswith("to ") and len(term.split()) <= 3:
+        return term[3:]
+    return term
+
+
+def merge_reverse(table, other, key=lambda t: t, words=2):
+    """Add the short pairs of the opposite direction, e.g. hu→en "ír: to write" as en→hu "write: ír".
+
+    FreeDict's two Hungarian files cover different words: eng-hun has no entry for "write",
+    while hun-eng lists it under "ír". Phrases on either side are left out.
+    """
+    added = 0
+    for word, terms in other.items():
+        if len(word.split()) > words:
+            continue
+        for term in terms:
+            head = key(term)
+            if head and len(head.split()) <= words and word not in table[head]:
+                table[head][word] = None
+                added += 1
+    return added
+
+
 def read_kaikki(path, lang):
     direct, reverse = defaultdict(dict), defaultdict(dict)
     with gzip.open(path,"rb") as stream:
@@ -64,14 +94,37 @@ def write(src, dst, table, source, url, license=CC):
     print(path, len(table), sum(map(len,table.values())), path.stat().st_size, flush=True)
 
 
+FREEDICT_HU = {}
+
+
+def write_freedict_hungarian():
+    """Write eng-hun and hun-eng, each extended with the other read backwards.
+
+    The merged files contain GPL-2.0-only material from hun-eng, so both carry that licence
+    (eng-hun's GPL-2.0-or-later permits it).
+    """
+    en_hu, hu_en = FREEDICT_HU["en"], FREEDICT_HU["hu"]
+    forward = {k: dict(v) for k, v in en_hu.items()}
+    backward = {k: dict(v) for k, v in hu_en.items()}
+    en_hu, hu_en = defaultdict(dict, forward), defaultdict(dict, backward)
+    print("en-hu +", merge_reverse(en_hu, backward, english_key), "pairs from hun-eng")
+    print("hu-en +", merge_reverse(hu_en, {english_key(k): v for k, v in forward.items()}), "pairs from eng-hun")
+    base = "https://download.freedict.org/dictionaries/"
+    write("en", "hu", en_hu, "FreeDict 0.2.1 + hun-eng 0.4.1 reversed",
+          base + "eng-hun/0.2.1/freedict-eng-hun-0.2.1.src.tar.xz", "GPL-2.0-only")
+    write("hu", "en", hu_en, "FreeDict 0.4.1 + eng-hun 0.2.1 reversed",
+          base + "hun-eng/0.4.1/freedict-hun-eng-0.4.1.src.tar.xz", "GPL-2.0-only")
+
+
 def convert(path):
     if path.suffix==".tei":
         src,dst = [ISO[c] for c in path.stem.split("-")]
         table = read_tei(path,src,dst)
         if "hu" in [src,dst]:
-            ver = "0.4.1" if src=="hu" else "0.2.1"
-            url = f"https://download.freedict.org/dictionaries/{path.stem}/{ver}/freedict-{path.stem}-{ver}.src.tar.xz"
-            write(src,dst,table,"FreeDict "+ver,url,"GPL-2.0-only" if src=="hu" else "GPL-2.0-or-later")
+            FREEDICT_HU[src] = table
+            if len(FREEDICT_HU) == 2:
+                write_freedict_hungarian()
+            return
         else:
             folder="recommended" if path.stem=="spa-eng" else "no-infl"
             url=f"https://download.wikdict.com/dictionaries/tei/{folder}/{path.name}"

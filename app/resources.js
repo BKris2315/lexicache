@@ -101,10 +101,72 @@ async function loadResources(){
   if(page!=="Settings")search(false)
 }
 
+// Hepburn romaji for words written only in kana; null when kanji (or anything else) appears.
+const KANA=(()=>{
+  const rows="a i u e o|ka ki ku ke ko|sa shi su se so|ta chi tsu te to|na ni nu ne no|ha hi fu he ho|ma mi mu me mo|ya  yu  yo|ra ri ru re ro|wa   wo|ga gi gu ge go|za ji zu ze zo|da ji zu de do|ba bi bu be bo|pa pi pu pe po"
+  const hira="あいうえお|かきくけこ|さしすせそ|たちつてと|なにぬねの|はひふへほ|まみむめも|や゛ゆ゛よ|らりるれろ|わ゛゛゛を|がぎぐげご|ざじずぜぞ|だぢづでど|ばびぶべぼ|ぱぴぷぺぽ"
+  const map={}
+  hira.split("|").forEach((r,i)=>{const sy=rows.split("|")[i].split(" ");[...r].forEach((k,j)=>{if(k!=="゛"&&sy[j])map[k]=sy[j]})})
+  Object.assign(map,{"ん":"n","ゃ":"ya","ゅ":"yu","ょ":"yo","ぁ":"a","ぃ":"i","ぅ":"u","ぇ":"e","ぉ":"o","ゔ":"vu","ゐ":"i","ゑ":"e"})
+  return map
+})()
+const KANA_PAIRS={"てぃ":"ti","でぃ":"di","でゅ":"dyu","ふぁ":"fa","ふぃ":"fi","ふぇ":"fe","ふぉ":"fo","うぃ":"wi","うぇ":"we","うぉ":"wo",
+  "しぇ":"she","じぇ":"je","ちぇ":"che","ゔぁ":"va","ゔぃ":"vi","ゔぇ":"ve","ゔぉ":"vo","とぅ":"tu","どぅ":"du","つぁ":"tsa"}
+function romaji(text){
+  // Katakana to hiragana first: the tables are written once.
+  const kana=String(text).replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))
+  if(!/^[\u3041-\u3096\u30fc\s・ー]+$/.test(kana)||!/[\u3041-\u3096]/.test(kana))return null
+  let out="", double=false
+  for(let i=0;i<kana.length;i++){
+    const c=kana[i], pair=KANA_PAIRS[c+kana[i+1]]
+    let syl
+    if(c==="っ"){double=true;continue}
+    if(c==="ー"){out+=out.slice(-1)==="n"?"":(out.match(/[aeiou]$/)||[""])[0];continue}
+    if(c==="・"||/\s/.test(c)){out+=" ";continue}
+    if(pair){syl=pair;i++}
+    else if("ゃゅょ".includes(kana[i+1])&&/i$/.test(KANA[c]||"")&&KANA[c]!=="i"){
+      const base=KANA[c].slice(0,-1), y=KANA[kana[i+1]]
+      syl=/(sh|ch|j)$/.test(base)?base+y.slice(1):base+y
+      i++
+    }else syl=KANA[c]
+    if(!syl)return null
+    if(double){out+=syl.startsWith("ch")?"t":syl[0];double=false}
+    if(out.endsWith("n")&&kana[i-1]==="ん"&&/^[aeiouy]/.test(syl))out+="'"
+    out+=syl
+  }
+  return out.trim()||null
+}
+// The word an English translation stands for: "to write, wrote, written" is "write".
+function englishHead(term){
+  const t=String(term).replace(/\s+/g," ").trim()
+  const parts=t.match(/^to ([A-Za-z][A-Za-z' -]*?)(?:, [A-Za-z']+){1,2}$/)
+  if(parts)return parts[1]
+  return /^to /.test(t)&&t.split(" ").length<=3?t.slice(3):t
+}
+// Comparable form of a term: case, accents, "to " and principal parts ignored.
+const termKey=term=>fold(englishHead(term))
+// A pack read the other way round: "house → ház" also answers "ház → house".
+function reversed(p){
+  const entries=Object.create(null)
+  const head=p.target==="en"?englishHead:t=>String(t).trim()
+  for(const [word,terms] of Object.entries(p.entries))for(const term of terms){
+    const key=head(term)
+    if(key)(entries[key]??=[]).push(word)
+  }
+  for(const key of Object.keys(entries))entries[key]=[...new Set(entries[key])]
+  return {version:2,kind:"translations",lang:p.target,target:p.lang,source:p.source+" · reversed",license:p.license,url:p.url,entries,reversed:true}
+}
+
 function indexResources(){
   const all=[...resources.map(id=>builtin.get(id)).filter(Boolean),...additions]
   grammarPacks=all.filter(p=>p.kind==="grammar")
   translationPacks=all.filter(p=>p.kind==="translations")
+  // Installed and imported dictionaries work in both directions. Built-in pairs ship both already.
+  for(const p of additions)if(p.kind==="translations"){
+    // Not enumerable, so "Save JSON" exports only the original pack.
+    if(!p._reversed)Object.defineProperty(p,"_reversed",{value:reversed(p)})
+    translationPacks.push(p._reversed)
+  }
   thesaurusPacks=all.filter(p=>p.kind==="thesaurus")
   topicPacks=all.filter(p=>p.kind==="topics")
   // The language list follows the installed data: a Finnish-French file adds both.
@@ -120,16 +182,32 @@ function indexResources(){
       if(pack.lang===lang) for(const key of Object.keys(pack.entries)) words.add(key)
     }
     // A sorted spelling index avoids scanning hundreds of thousands of keys per keystroke.
-    prefixes[lang]=Array.from(words,w=>fold(w)+"\0"+w).sort()
+    const keys=Array.from(words,w=>fold(w)+"\0"+w)
+    // Japanese kana words can also be found by typing their romaji.
+    if(lang==="ja")for(const w of words){const r=romaji(w);if(r)keys.push(fold(r)+"\0"+w)}
+    prefixes[lang]=keys.sort()
   }
 }
 
+// Sources capitalize headwords differently ("English" in one, "english" in another). Use the
+// exact spelling when a pack has it, otherwise its lowercase or capitalized form, so German
+// "Essen" (food) and "essen" (to eat) stay apart while "English" still finds "english".
+function packKey(p,word){
+  if(Object.hasOwn(p.entries,word))return word
+  if(!word)return null
+  for(const v of [word.toLowerCase(),word[0].toUpperCase()+word.slice(1)])
+    if(v!==word&&Object.hasOwn(p.entries,v))return v
+  return null
+}
+const hasHeadword=(p,word)=>packKey(p,word)!==null
 function lookupTerms(lang,word){
   const found=new Map()
   for(const p of translationPacks){
-    if(p.lang!==lang||!Object.hasOwn(p.entries,word))continue
+    if(p.lang!==lang)continue
+    const key=packKey(p,word)
+    if(key===null)continue
     if(!found.has(p.target))found.set(p.target,new Set())
-    for(const t of p.entries[word])found.get(p.target).add(t)
+    for(const t of p.entries[key])found.get(p.target).add(t)
   }
   return found
 }
@@ -159,7 +237,7 @@ function translationMatches(q,source,destination,savedOnly){
       const [term,word]=list[i].split("\0")
       if(count>=101 && term!==q)break
       const key=JSON.stringify([lang,word,"translation"])
-      if(destination&&!translationPacks.some(p=>p.lang===lang&&p.target===destination&&Object.hasOwn(p.entries,word)))continue
+      if(destination&&!translationPacks.some(p=>p.lang===lang&&p.target===destination&&hasHeadword(p,word)))continue
       rows.push({lang,word,key,terms:[term],pos:"translation",forms:{},senses:[]})
       count++
     }
@@ -194,11 +272,13 @@ function translationBlock(e){
   return `<section class="translations"><h2>${language.value?"Translations":"From "+languages[e.lang]}</h2>
     <small>All translations for ${escapeText(e.word)} · Choose a term to look it up</small>
     ${groups.map(lang=>{
-      const sources=translationPacks.filter(p=>p.lang===e.lang&&p.target===lang&&Object.hasOwn(p.entries,e.word))
+      const sources=translationPacks.filter(p=>p.lang===e.lang&&p.target===lang&&hasHeadword(p,e.word))
       const ranked=[...terms.get(lang)].map(word=>{
         // Corroboration changes display order only. Every term comes from this pair.
         const back=lookupTerms(lang,word)
-        let score=back.get(e.lang)?.has(e.word)?1:0
+        // Back-translations count even when written "to write, wrote, written".
+        const wordKey=termKey(e.word)
+        let score=[...(back.get(e.lang)||[])].some(t=>termKey(t)===wordKey)?1:0
         for(const [code,alternatives] of back){
           const other=terms.get(code)
           if(!other)continue
@@ -208,7 +288,10 @@ function translationBlock(e){
         }
         return {word,score}
       }).sort((a,b)=>b.score-a.score)
-      const termsHtml=ranked.map(item=>item.word).map(w=>`<button data-translation="${lang}" data-origin="${e.lang}" lang="${lang}">${escapeText(w)}</button>`).join("")
+      const termsHtml=ranked.map(item=>item.word).map(w=>{
+        const r=lang==="ja"?romaji(w):null
+        return `<button data-translation="${lang}" data-origin="${e.lang}" lang="${lang}">${escapeText(w)}${r?` <small lang="ja-Latn">${escapeText(r)}</small>`:""}</button>`
+      }).join("")
       return `<div class="translation-group"><strong>${languages[lang]}</strong><div class="terms">${termsHtml}</div>
         <small>${sources.map(p=>packLink(p.url,p.source)+" · "+escapeText(p.license)).join(" · ")}</small></div>`
     }).join("")}</section>`
@@ -217,7 +300,8 @@ function translationBlock(e){
 function lookupThesaurus(lang,word){
   const found=[]
   for(const p of thesaurusPacks){
-    if(p.lang===lang&&Object.hasOwn(p.entries,word))for(const g of p.entries[word])found.push({...g,pack:p})
+    const key=p.lang===lang?packKey(p,word):null
+    if(key!==null)for(const g of p.entries[key])found.push({...g,pack:p})
   }
   return found
 }
