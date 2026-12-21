@@ -71,7 +71,7 @@ steps = iter([
         }
       }
       $('[data-page=Packs]').click()
-      if(document.querySelectorAll('a[download][href^="packs/"]').length!==22)return 'download links'
+      if(document.querySelectorAll('a[download][href^="packs/"]').length!==26)return 'download links'
       return 'ok'
     })()""",
     *[f"""(()=>{{

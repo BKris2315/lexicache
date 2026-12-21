@@ -123,6 +123,12 @@ form #swap{background:var(--mint);color:var(--green);font-size:20px;padding:4px 
 .terms{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .terms button{background:var(--mint);color:var(--green);padding:5px 10px;font-weight:500;overflow-wrap:anywhere}
 .terms button:hover{text-decoration:underline}
+.thesaurus{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
+.thesaurus-group{margin-top:14px}
+.thesaurus-group>small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--muted)}
+.terms>.muted{font-size:12px;align-self:center;min-width:58px}
+.terms.antonyms button{background:transparent;border:1px solid var(--line)}
+.thesaurus>small:last-child{display:block;margin-top:12px;font-size:12px}
 .resource{padding:14px 0;border-bottom:1px solid var(--line)}
 .resource a{font-size:14px}
 @media(max-width:740px){

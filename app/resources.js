@@ -1,11 +1,11 @@
 // Downloadable resources use plain JSON. Imported strings are always rendered as text.
 const codes=["en","es","de","hu"]
 const resources=codes.flatMap(lang=>[
-  "grammar-"+lang,...codes.filter(t=>t!==lang).map(t=>lang+"-"+t)
+  "grammar-"+lang,"thesaurus-"+lang,...codes.filter(t=>t!==lang).map(t=>lang+"-"+t)
 ])
 const builtin=new Map()
 const failedResources=[]
-let resourcesReady=false, additions=[], translationPacks=[], grammarPacks=[]
+let resourcesReady=false, additions=[], translationPacks=[], grammarPacks=[], thesaurusPacks=[]
 let prefixes={}
 const isText=value=>typeof value==="string" && value.trim().length>0
 const isLink=value=>isText(value) && /^https:\/\/[a-z0-9.-]+\//i.test(value) && !/[\s<>"']/.test(value)
@@ -20,6 +20,19 @@ function validateResource(p){
     for(const word of keys){
       const terms=p.entries[word]
       if(!isText(word)||word.includes("\0")||!Array.isArray(terms)||!terms.length||!terms.every(isText))throw Error("Invalid translations")
+    }
+  }else if(p.kind==="thesaurus"){
+    if((p.url!==null&&!isLink(p.url))||!isRecord(p.entries))throw Error("Invalid thesaurus")
+    const keys=Object.keys(p.entries)
+    if(!keys.length||keys.length>200000)throw Error("Invalid number of headwords")
+    const terms=list=>list===undefined||(Array.isArray(list)&&list.length>0&&list.every(isText))
+    for(const word of keys){
+      const groups=p.entries[word]
+      if(!isText(word)||word.includes("\0")||!Array.isArray(groups)||!groups.length)throw Error("Invalid thesaurus entry")
+      for(const g of groups){
+        if(!isRecord(g)||!isText(g.pos)||(g.sense!==undefined&&!isText(g.sense))||
+           !terms(g.synonyms)||!terms(g.antonyms)||!(g.synonyms||g.antonyms))throw Error("Invalid thesaurus group")
+      }
     }
   }else if(p.kind==="grammar"){
     if(!Array.isArray(p.lessons)||!p.lessons.length||p.lessons.length>1000)throw Error("Invalid lesson count")
@@ -54,6 +67,7 @@ function indexResources(){
   const all=[...resources.map(id=>builtin.get(id)).filter(Boolean),...additions]
   grammarPacks=all.filter(p=>p.kind==="grammar")
   translationPacks=all.filter(p=>p.kind==="translations")
+  thesaurusPacks=all.filter(p=>p.kind==="thesaurus")
   prefixes={}
   for(const lang of codes){
     const words=new Set()
@@ -155,6 +169,29 @@ function translationBlock(e){
     }).join("")}</section>`
 }
 
+function lookupThesaurus(lang,word){
+  const found=[]
+  for(const p of thesaurusPacks){
+    if(p.lang===lang&&Object.hasOwn(p.entries,word))for(const g of p.entries[word])found.push({...g,pack:p})
+  }
+  return found
+}
+function thesaurus(e){
+  const all=lookupThesaurus(e.lang,e.word)
+  if(!all.length)return ""
+  // Show the groups for this part of speech. Translation-only rows have none, so show every group.
+  const same=all.filter(g=>g.pos===e.pos)
+  const groups=same.length?same:all
+  const chips=(words,kind)=>words?`<div class="terms ${kind}"><span class="muted">${kind==="synonyms"?"Similar":"Opposite"}</span>${
+    words.map(w=>`<button data-synonym="${e.lang}" lang="${e.lang}">${escapeText(w)}</button>`).join("")}</div>`:""
+  const packs=[...new Set(groups.map(g=>g.pack))]
+  return `<section class="thesaurus"><h2>Synonyms and antonyms</h2>
+    ${groups.map(g=>`<div class="thesaurus-group">
+      <small>${same.length?"":`<span class="pill">${escapeText(g.pos)}</span> `}${g.sense?escapeText(g.sense):"General"}</small>
+      ${chips(g.synonyms,"synonyms")}${chips(g.antonyms,"antonyms")}</div>`).join("")}
+    <small>${packs.map(p=>packLink(p.url,p.source)+" · "+escapeText(p.license)).join(" · ")}</small></section>`
+}
+
 function externalLessons(lang,level){
   return grammarPacks.filter(p=>p.lang===lang).map(p=>p.lessons.filter(l=>l.level===level).map(l=>
     `<section class="lesson"><h2>${escapeText(l.title)}</h2><p>${escapeText(l.summary)}</p>
@@ -168,12 +205,12 @@ function resourceList(){
   const rows=resources.map(id=>{
     const p=builtin.get(id)
     if(!p)return `<p>${escapeText(id)} · ${failedResources.includes(id)?"Unavailable":"Loading…"}</p>`
-    const label=languages[p.lang]+(p.target?" → "+languages[p.target]:" grammar")
-    const amount=p.target?Object.keys(p.entries).length.toLocaleString()+" headwords":p.lessons.length+" lessons"
+    const label=languages[p.lang]+(p.target?" → "+languages[p.target]:" "+p.kind)
+    const amount=p.lessons?p.lessons.length+" lessons":Object.keys(p.entries).length.toLocaleString()+" headwords"
     return `<div class="resource row"><div><strong>${label}</strong> · ${amount}<br><small>${p.url?packLink(p.url,p.source):escapeText(p.source)} · ${escapeText(p.license)}</small></div>
       <a download href="packs/${id}.json">Download JSON</a></div>`
   })
-  return `<h2 id="included">Translations and grammar</h2><p>Included automatically. Each dictionary direction has its own coverage. Reverse indexes list the original headwords for a translation.</p>
+  return `<h2 id="included">Translations, thesaurus and grammar</h2><p>Included automatically. Each dictionary direction has its own coverage. Reverse indexes list the original headwords for a translation. Thesaurus files list synonyms and antonyms by sense.</p>
     ${rows.join("")}
     <p><a download href="sources/build_translations.py">Converter</a> · <a download href="sources/GPL-2.txt">GPL 2</a> · <a download href="sources/eng-hun.tar.xz">English–Hungarian source</a> · <a download href="sources/hun-eng.tar.xz">Hungarian–English source</a></p>`
 }

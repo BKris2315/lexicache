@@ -41,6 +41,28 @@ WikDict publishes translations derived from [Wiktionary](https://www.wiktionary.
 
 The two Hungarian directions are also bundled. The optional Spanish → English file adds a FreeDict source alongside the built-in WikDict file. The online catalog contains dictionaries only.
 
+## Thesaurus
+
+The four thesaurus files list synonyms and antonyms by sense. They load automatically and are built with [build_thesaurus.py](../build_thesaurus.py) from the synonym and antonym sections of Wiktionary, through Kaikki extracts dated 30 October 2026. All four are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+| Headword language | Wiktionary edition and Kaikki file | Sense labels | LexiCache file |
+|---|---|---|---|
+| English | [English Wiktionary](https://en.wiktionary.org/) · [English extract](https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz) | English | [thesaurus-en.json](../app/packs/thesaurus-en.json) |
+| German | [German Wiktionary](https://de.wiktionary.org/) · [German edition](https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz) | German | [thesaurus-de.json](../app/packs/thesaurus-de.json) |
+| Hungarian | [English Wiktionary](https://en.wiktionary.org/) · [Hungarian extract](https://kaikki.org/dictionary/Hungarian/kaikki.org-dictionary-Hungarian.jsonl.gz) | English | [thesaurus-hu.json](../app/packs/thesaurus-hu.json) |
+| Spanish | [Spanish Wiktionary](https://es.wiktionary.org/) · [Spanish edition](https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz) | Spanish | [thesaurus-es.json](../app/packs/thesaurus-es.json) |
+
+German and Spanish use their native editions because those have larger synonym sections. Kaikki publishes no Hungarian edition, so Hungarian uses the English edition. English entries include terms from the Thesaurus namespace of English Wiktionary. A term from there is assigned to a sense only when Wiktextract's sense score clearly favors it. Otherwise it is listed under General.
+
+The builder keeps headwords that appear in the bundled definition or translation packs, up to 5 MB per language. It leaves out the headword itself, links to other pages, long phrases and terms labelled obsolete, archaic, rare, dated, offensive or similar. It keeps up to 12 synonyms and 8 antonyms per sense.
+
+```sh
+python3 build_thesaurus.py kaikki.org-dictionary-English.jsonl.gz --lang en
+python3 build_thesaurus.py de-extract.jsonl.gz --lang de
+python3 build_thesaurus.py kaikki.org-dictionary-Hungarian.jsonl.gz --lang hu
+python3 build_thesaurus.py es-extract.jsonl.gz --lang es
+```
+
 ## Grammar
 
 LexiCache contains 73 original topics in [grammar.js](../app/grammar.js) and [guide.js](../app/guide.js), plus 24 lessons adapted from [English Wikibooks](https://en.wikibooks.org/) by Wikibooks contributors. Each supplement contains six lessons. The lessons were condensed and reorganized, with new examples, under CC BY-SA 4.0. Several lessons can share a source chapter.

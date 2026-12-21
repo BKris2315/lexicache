@@ -156,7 +156,7 @@ function notes(e){
   return intro+`<button class="library-link" data-page="Grammar" data-guide="${e.lang}">Explore ${languages[e.lang]} grammar →</button>`
 }
 function meanings(e){
-  return translations(e)+e.senses.map((sense,i)=>`<section class="meaning"><span class="number">${i+1}</span><div>${escapeText(sense)}${e.examples?.[i]?example(e.examples[i]):""}</div></section>`).join("")+
+  return translations(e)+e.senses.map((sense,i)=>`<section class="meaning"><span class="number">${i+1}</span><div>${escapeText(sense)}${e.examples?.[i]?example(e.examples[i]):""}</div></section>`).join("")+thesaurus(e)+
     (e.related?`<div class="meta">Related ${e.related.map(w=>`<button class="pill" data-word="${w}">${w}</button>`).join("")}</div>`:"")
 }
 function formLabel(e,label,words){
@@ -269,6 +269,11 @@ document.addEventListener("click",async event=>{
     input.value=button.textContent
     const reverse=lookupTerms(d.translation,input.value)
     setPair(d.translation,target.value && reverse.has(d.origin)?d.origin:"")
+    window.scrollTo(0,0)
+  }else if(d.synonym){
+    page="Dictionary"
+    input.value=button.textContent
+    setPair(d.synonym,target.value===d.synonym?"":target.value)
     window.scrollTo(0,0)
   }else if(d.word){
     input.value=d.word

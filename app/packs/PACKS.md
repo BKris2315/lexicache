@@ -8,7 +8,7 @@ Choose **Settings → Import a file**. Browse on your device, select a member fo
 
 | File | Interpretation | Required input |
 |---|---|---|
-| .json | LexiCache v1 definitions or v2 translations and grammar | One object matching the schema below |
+| .json | LexiCache v1 definitions or v2 translations, thesaurus and grammar | One object matching the schema below |
 | .csv, .tsv | Bilingual word lists | Headword followed by one or more translations in separate columns |
 | .tei, .xml | FreeDict or WikDict TEI P5 | Headword in entry/form/orth and translations in cit type="trans" / quote |
 | .tmx, .xml | Translation Memory eXchange | tu containing tuv elements with xml:lang or lang and a seg |
@@ -151,6 +151,29 @@ All shown fields are required. Use 1–1,000 lessons per file. Each lesson needs
 
 Lessons appear in Grammar under their language and level, after the original guide. The title, summary and example are immediately visible. Detail is shown under Step by step. Multiple files can add lessons to a level. Repeated titles are not used to overwrite built-in content. Level assignments are editorial suggestions.
 
+## Version 2 · Thesaurus
+
+```json
+{
+  "version": 2,
+  "kind": "thesaurus",
+  "lang": "en",
+  "source": "Example thesaurus contributors",
+  "url": "https://example.org/thesaurus",
+  "license": "CC BY-SA 4.0",
+  "entries": {
+    "happy": [
+      {"pos": "adj", "sense": "Feeling pleasure or contentment.", "synonyms": ["glad", "cheerful", "content"], "antonyms": ["sad", "unhappy"]},
+      {"pos": "adj", "synonyms": ["fortunate", "lucky"]}
+    ]
+  }
+}
+```
+
+The entries object maps 1–200,000 headwords to a nonempty list of sense groups. Each group needs a nonblank part of speech and at least one of synonyms or antonyms, each a nonempty list of nonblank terms. The optional sense is the gloss the group belongs to. Leave it out when the source does not say which sense a term belongs to. Use an HTTPS source URL or null.
+
+Groups appear under **Synonyms and antonyms** on the Meanings tab, after the definitions. Only groups with the entry's part of speech are shown, unless none match. Choose a term to look it up in the same language. The four shipped thesaurus files load automatically. They are built with build_thesaurus.py from Wiktionary synonym and antonym sections. Terms labelled obsolete, archaic, rare, dated, offensive or similar are left out.
+
 ## Downloadable LexiCache files
 
 Paths here are relative to the app/packs directory. The in-app download buttons work without a public hosting service in the desktop app.
@@ -164,11 +187,14 @@ Paths here are relative to the app/packs directory. The in-app download buttons 
 
 Grammar supplements are available in [English](grammar-en.json), [German](grammar-de.json), [Hungarian](grammar-hu.json) and [Spanish](grammar-es.json).
 
+Thesaurus files are available in [English](thesaurus-en.json), [German](thesaurus-de.json), [Hungarian](thesaurus-hu.json) and [Spanish](thesaurus-es.json).
+
 ## Upstream sources and notices
 
 Each resource keeps its own license. LexiCache's code license covers the application code. Preserve source, change and licensing notices with redistributed data.
 
 - **WikDict** by Karl Bartel, based on Wiktionary contributors through DBnary. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Reformatted TEI and deduplicated spellings. Download [EN → DE](https://download.wikdict.com/dictionaries/tei/no-infl/eng-deu.tei), [DE → EN](https://download.wikdict.com/dictionaries/tei/no-infl/deu-eng.tei), [EN → ES](https://download.wikdict.com/dictionaries/tei/no-infl/eng-spa.tei), [ES → EN](https://download.wikdict.com/dictionaries/tei/recommended/spa-eng.tei), [DE → ES](https://download.wikdict.com/dictionaries/tei/no-infl/deu-spa.tei) and [ES → DE](https://download.wikdict.com/dictionaries/tei/no-infl/spa-deu.tei).
 - **Wiktionary contributors via Kaikki and Wiktextract**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Extracted Hungarian translations and inverted both lists. Download [Spanish](https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz) or [German](https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz) source data. Source histories are available on the corresponding language editions of Wiktionary.
+- **Wiktionary thesaurus data via Kaikki and Wiktextract**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Selected synonym and antonym sections, grouped by sense, filtered and reformatted by build_thesaurus.py. English and Hungarian come from the [English edition](https://en.wiktionary.org/) through the [English](https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz) and [Hungarian](https://kaikki.org/dictionary/Hungarian/kaikki.org-dictionary-Hungarian.jsonl.gz) extracts. German and Spanish come from the [German](https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz) and [Spanish](https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz) native editions. Source histories are available on the corresponding Wiktionary pages.
 - **FreeDict**. Copyright 1999 Vony Attila and Bui Pol, 2000–2017 FreeDict Project. See the included change logs for individual contributors. [English–Hungarian 0.2.1](https://download.freedict.org/dictionaries/eng-hun/0.2.1/freedict-eng-hun-0.2.1.src.tar.xz) is GPL-2.0-or-later. [Hungarian–English 0.4.1](https://download.freedict.org/dictionaries/hun-eng/0.4.1/freedict-hun-eng-0.4.1.src.tar.xz) is GPL-2.0-only. Converted for LexiCache on 2026-12-21 as described above. Provided without warranty. The package includes the [license](../sources/GPL-2.txt), [English source archive](../sources/eng-hun.tar.xz), [Hungarian source archive](../sources/hun-eng.tar.xz) and [conversion script](../sources/build_translations.py). Keep the corresponding sources and notices with these dictionaries.
 - **Wikibooks contributors**. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Selected chapters from [English Grammar](https://en.wikibooks.org/wiki/English_Grammar), [German Grammar](https://en.wikibooks.org/wiki/German/Grammar), [Hungarian](https://en.wikibooks.org/wiki/Hungarian) and [Spanish](https://en.wikibooks.org/wiki/Spanish/Contents) were condensed, reorganized and supplemented with new examples. Each lesson links to its source revision and contributor history.

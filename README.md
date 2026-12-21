@@ -26,14 +26,16 @@ Choose **From** and **To** in Dictionary. All 12 directions between Hungarian, E
 
 Try **ház** with Hungarian selected and the target set to All. Tap **Haus** to look it up in German. Each direction has different coverage. Terms are grouped by headword across senses. A reverse lookup may have different results.
 
+Below the definitions, **Synonyms and antonyms** lists similar and opposite words for each sense, from Wiktionary. Tap one to look it up. The [source register](docs/SOURCES.md#thesaurus) explains how the thesaurus files are built.
+
 [Format guide, converters and upstream sources](app/packs/PACKS.md) · [JSON Schema](app/packs/lexicache.schema.json)
 
-| From | To Hungarian | To English | To Spanish | To German | Grammar |
-|---|---|---|---|---|---|
-| Hungarian | [Definitions](app/packs/hu.json) | [HU → EN](app/packs/hu-en.json) | [HU → ES](app/packs/hu-es.json) | [HU → DE](app/packs/hu-de.json) | [HU](app/packs/grammar-hu.json) |
-| English | [EN → HU](app/packs/en-hu.json) | [Definitions](app/packs/en.json) | [EN → ES](app/packs/en-es.json) | [EN → DE](app/packs/en-de.json) | [EN](app/packs/grammar-en.json) |
-| Spanish | [ES → HU](app/packs/es-hu.json) | [ES → EN](app/packs/es-en.json) | [Definitions](app/packs/es.json) | [ES → DE](app/packs/es-de.json) | [ES](app/packs/grammar-es.json) |
-| German | [DE → HU](app/packs/de-hu.json) | [DE → EN](app/packs/de-en.json) | [DE → ES](app/packs/de-es.json) | [Definitions](app/packs/de.json) | [DE](app/packs/grammar-de.json) |
+| From | To Hungarian | To English | To Spanish | To German | Grammar | Thesaurus |
+|---|---|---|---|---|---|---|
+| Hungarian | [Definitions](app/packs/hu.json) | [HU → EN](app/packs/hu-en.json) | [HU → ES](app/packs/hu-es.json) | [HU → DE](app/packs/hu-de.json) | [HU](app/packs/grammar-hu.json) | [HU](app/packs/thesaurus-hu.json) |
+| English | [EN → HU](app/packs/en-hu.json) | [Definitions](app/packs/en.json) | [EN → ES](app/packs/en-es.json) | [EN → DE](app/packs/en-de.json) | [EN](app/packs/grammar-en.json) | [EN](app/packs/thesaurus-en.json) |
+| Spanish | [ES → HU](app/packs/es-hu.json) | [ES → EN](app/packs/es-en.json) | [Definitions](app/packs/es.json) | [ES → DE](app/packs/es-de.json) | [ES](app/packs/grammar-es.json) | [ES](app/packs/thesaurus-es.json) |
+| German | [DE → HU](app/packs/de-hu.json) | [DE → EN](app/packs/de-en.json) | [DE → ES](app/packs/de-es.json) | [Definitions](app/packs/de.json) | [DE](app/packs/grammar-de.json) | [DE](app/packs/thesaurus-de.json) |
 
 The desktop Packs page provides individual downloads. Run `python3 package_packs.py` to recreate the ZIP. Use Settings to select one JSON pack inside the ZIP. Run `python3 tests/check_schema.py` with jsonschema 4.x installed to check all shipped files and documentation examples.
 
