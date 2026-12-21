@@ -214,6 +214,22 @@ Study grades are Again, Hard, Good and Easy. The schedule follows SM-2: a card y
 
 It also reads a CSV or TSV file with the word in the first column and the answer in the next. Lines starting with # are skipped, so Anki's plain-text exports work. **Export for Anki** saves a tab-separated file with the word and answer. In Anki choose **File → Import** and keep the tab separator.
 
+## Version 2 · Meaning table
+
+The meaning table links languages by sense. senses-en.json lists one row per meaning of an English word; each senses-<lang>.json gives that language's words for the rows it covers:
+
+```json
+{"version": 2, "kind": "senses", "lang": "en", "edition": "2026-10-30", "source": "Example", "url": null, "license": "CC BY-SA 4.0",
+ "rows": [["bank", "noun", "institution"], ["bank", "noun", "edge of river or lake"]]}
+```
+
+```json
+{"version": 2, "kind": "senses", "lang": "hu", "edition": "2026-10-30", "source": "Example", "url": null, "license": "CC BY-SA 4.0",
+ "rows": {"0": ["bank"], "1": ["part"]}, "roman": {}}
+```
+
+Row numbers refer to senses-en.json of the same edition; files of another edition are ignored. The optional roman object gives transliterations, such as Japanese romaji, which are shown next to the words and can be typed to search. Words that share a row translate each other in any pair of languages, so Spanish orilla and Hungarian part meet through "bank (edge of river or lake)" without ever meeting the financial "bank". Results appear under **By meaning** on the Meanings tab and merge into translations and search. The shipped tables cover German, Spanish and Hungarian for the 20,000 most common English words; **Packs → Get more from free sources → Meaning table languages** adds 15 more. build_senses.py builds them from English Wiktionary translation tables via Kaikki.
+
 ## Downloadable LexiCache files
 
 Paths here are relative to the app/packs directory. The in-app download buttons work without a public hosting service in the desktop app.

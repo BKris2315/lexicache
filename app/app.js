@@ -96,8 +96,7 @@ function search(reset=true){
   matches=base.concat(extra.filter(e=>!known.has(e.lang+"|"+e.word)))
     .map(e=>[e,rank(e,q,raw)]).filter(([,score])=>score<4)
     .filter(([e])=>!dest || (source===dest && e.lang===dest) ||
-      (e.lang!==dest && (e.pos==="translation"||translationPacks.some(p=>
-        p.lang===e.lang && p.target===dest && hasHeadword(p,e.word)))))
+      (e.lang!==dest && (e.pos==="translation"||translatesTo(e.lang,e.word,dest))))
     .sort((a,b)=>a[1]-b[1]||a[0].word.localeCompare(b[0].word)).map(([e])=>e)
   if(!reset && selected && !matches.includes(selected)){
     const old=selected
@@ -232,7 +231,7 @@ function notes(e){
   return intro+`<button class="library-link" data-page="Grammar" data-guide="${e.lang}">Explore ${languages[e.lang]} grammar →</button>`
 }
 function meanings(e){
-  return translations(e)+e.senses.map((sense,i)=>`<section class="meaning"><span class="number">${i+1}</span><div>${escapeText(sense)}${e.examples?.[i]?example(e.examples[i]):""}</div></section>`).join("")+thesaurus(e)+
+  return translations(e)+meaningSection(e)+e.senses.map((sense,i)=>`<section class="meaning"><span class="number">${i+1}</span><div>${escapeText(sense)}${e.examples?.[i]?example(e.examples[i]):""}</div></section>`).join("")+thesaurus(e)+
     (e.related?`<div class="meta">Related ${e.related.map(w=>`<button class="pill" data-word="${w}">${w}</button>`).join("")}</div>`:"")
 }
 function formLabel(e,label,words){
@@ -329,6 +328,8 @@ document.addEventListener("change",event=>{
   render()
 })
 document.addEventListener("click",async event=>{
+  const meaningLink=event.target.closest(".meaning-link")
+  if(meaningLink){event.preventDefault();$("#by-meaning")?.scrollIntoView({behavior:"smooth"});return}
   if(event.target.id==="included-link"||event.target.id==="sources-link"){
     event.preventDefault()
     $(event.target.id==="included-link"?"#included":"#sources").scrollIntoView()
@@ -353,7 +354,8 @@ document.addEventListener("click",async event=>{
     render()
   }else if(d.translation){
     page="Dictionary"
-    input.value=button.textContent
+    // The chip may also show a transliteration; look up the word itself.
+    input.value=d.term||button.textContent
     const reverse=lookupTerms(d.translation,input.value)
     setPair(d.translation,target.value && reverse.has(d.origin)?d.origin:"")
     window.scrollTo(0,0)

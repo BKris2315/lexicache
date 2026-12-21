@@ -10,7 +10,7 @@ Draft202012Validator.check_schema(schema)
 validator = Draft202012Validator(schema)
 for example in re.findall(r"```json\n(.*?)\n```", (packs / "PACKS.md").read_text(), re.S):
     validator.validate(json.loads(example))
-for path in sorted(packs.glob("*.json")):
+for path in sorted(packs.glob("*.json")) + sorted((packs.parents[1] / "meanings").glob("senses-*.json")):
     if path.name.endswith(".schema.json") or path.name == "index.json":
         continue
     pack = json.loads(path.read_text(encoding="utf8"))

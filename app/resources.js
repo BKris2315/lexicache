@@ -30,6 +30,8 @@ let resources=BUILTIN.flatMap(lang=>[
 const builtin=new Map()
 const failedResources=[]
 let resourcesReady=false, additions=[], translationPacks=[], grammarPacks=[], thesaurusPacks=[], topicPacks=[]
+// Meaning table: senses-en holds one row per meaning; senses-<lang> lists each language's words per row.
+let senseRows=null, senseLangs=new Map(), senseIndex=new Map(), senseEdition=null
 let prefixes={}
 const isText=value=>typeof value==="string" && value.trim().length>0
 const isLink=value=>isText(value) && /^https:\/\/[a-z0-9.-]+\//i.test(value) && !/[\s<>"']/.test(value)
@@ -65,6 +67,16 @@ function validateResource(p){
     for(const topic of topics){
       const words=p.entries[topic]
       if(!isText(topic)||!Array.isArray(words)||!words.length||words.length>5000||!words.every(isText))throw Error("Invalid topic")
+    }
+  }else if(p.kind==="senses"){
+    if((p.url!==null&&!isLink(p.url))||!isText(p.edition))throw Error("Invalid meaning table")
+    if(p.lang==="en"&&Array.isArray(p.rows)){
+      if(!p.rows.length||p.rows.length>500000||!p.rows.every(r=>Array.isArray(r)&&r.length===3&&isText(r[0])&&r.every(x=>typeof x==="string")))throw Error("Invalid meaning rows")
+    }else{
+      if(!isRecord(p.rows))throw Error("Invalid meaning table")
+      for(const [id,terms] of Object.entries(p.rows))
+        if(!/^\d+$/.test(id)||!Array.isArray(terms)||!terms.length||!terms.every(isText))throw Error("Invalid meaning row")
+      if(p.roman!==undefined&&(!isRecord(p.roman)||!Object.values(p.roman).every(isText)))throw Error("Invalid transliterations")
     }
   }else if(p.kind==="grammar"){
     if(!Array.isArray(p.lessons)||!p.lessons.length||p.lessons.length>1000)throw Error("Invalid lesson count")
@@ -169,6 +181,21 @@ function indexResources(){
   }
   thesaurusPacks=all.filter(p=>p.kind==="thesaurus")
   topicPacks=all.filter(p=>p.kind==="topics")
+  // Meaning tables count only when they belong to the same edition as the English rows.
+  const pivot=all.find(p=>p.kind==="senses"&&p.lang==="en"&&Array.isArray(p.rows))
+  senseRows=pivot?pivot.rows:null
+  senseEdition=pivot?.edition||null
+  senseLangs=new Map(pivot?all.filter(p=>p.kind==="senses"&&p.lang!=="en"&&p.edition===pivot.edition).map(p=>[p.lang,p]):[])
+  senseIndex=new Map()
+  const addSense=(lang,term,row)=>{
+    if(!senseIndex.has(lang))senseIndex.set(lang,new Map())
+    const map=senseIndex.get(lang), list=map.get(term)
+    if(list)list.push(row);else map.set(term,[row])
+  }
+  if(senseRows){
+    senseRows.forEach((r,i)=>addSense("en",r[0],i))
+    for(const [lang,p] of senseLangs)for(const [id,terms] of Object.entries(p.rows))for(const t of terms)addSense(lang,t,Number(id))
+  }
   // The language list follows the installed data: a Finnish-French file adds both.
   const found=new Set(BUILTIN)
   for(const p of all){found.add(p.lang);if(p.target)found.add(p.target)}
@@ -181,10 +208,12 @@ function indexResources(){
     for(const pack of translationPacks){
       if(pack.lang===lang) for(const key of Object.keys(pack.entries)) words.add(key)
     }
+    for(const term of senseIndex.get(lang)?.keys()||[])words.add(term)
     // A sorted spelling index avoids scanning hundreds of thousands of keys per keystroke.
     const keys=Array.from(words,w=>fold(w)+"\0"+w)
-    // Japanese kana words can also be found by typing their romaji.
-    if(lang==="ja")for(const w of words){const r=romaji(w);if(r)keys.push(fold(r)+"\0"+w)}
+    // Words in other scripts can also be found by their transliteration: Japanese romaji,
+    // Russian, Greek or Chinese romanizations from the meaning table.
+    if(lang==="ja"||senseLangs.get(lang)?.roman)for(const w of words){const r=romanOf(lang,w);if(r&&r!==w)keys.push(fold(r)+"\0"+w)}
     prefixes[lang]=keys.sort()
   }
 }
@@ -200,8 +229,26 @@ function packKey(p,word){
   return null
 }
 const hasHeadword=(p,word)=>packKey(p,word)!==null
+// Meaning rows a word belongs to, with the same case tolerance as dictionary lookups.
+function senseRowsFor(lang,word){
+  const map=senseIndex.get(lang)
+  if(!map||!word)return []
+  return map.get(word)||map.get(word.toLowerCase())||map.get(word[0].toUpperCase()+word.slice(1))||[]
+}
+// Transliteration of a word, e.g. Japanese 星 → hoshi, from the meaning table or kana rules.
+function romanOf(lang,term){
+  // Own properties only: a word such as Spanish "constructor" must not read Object.prototype.
+  const map=senseLangs.get(lang)?.roman
+  return (map&&Object.hasOwn(map,term)?map[term]:null)||(lang==="ja"?romaji(term):null)
+}
 function lookupTerms(lang,word){
   const found=new Map()
+  const add=(target,t)=>{if(!found.has(target))found.set(target,new Set());found.get(target).add(t)}
+  // Words that share a meaning row translate each other, in any pair of languages.
+  for(const row of senseRowsFor(lang,word)){
+    if(lang!=="en")add("en",senseRows[row][0])
+    for(const [other,p] of senseLangs)if(other!==lang)for(const t of p.rows[row]||[])add(other,t)
+  }
   for(const p of translationPacks){
     if(p.lang!==lang)continue
     const key=packKey(p,word)
@@ -211,6 +258,7 @@ function lookupTerms(lang,word){
   }
   return found
 }
+const translatesTo=(lang,word,target)=>lookupTerms(lang,word).has(target)
 
 function translationMatches(q,source,destination,savedOnly){
   const rows=[]
@@ -237,7 +285,7 @@ function translationMatches(q,source,destination,savedOnly){
       const [term,word]=list[i].split("\0")
       if(count>=101 && term!==q)break
       const key=JSON.stringify([lang,word,"translation"])
-      if(destination&&!translationPacks.some(p=>p.lang===lang&&p.target===destination&&hasHeadword(p,word)))continue
+      if(destination&&!translatesTo(lang,word,destination))continue
       rows.push({lang,word,key,terms:[term],pos:"translation",forms:{},senses:[]})
       count++
     }
@@ -273,6 +321,7 @@ function translationBlock(e){
     <small>All translations for ${escapeText(e.word)} · Choose a term to look it up</small>
     ${groups.map(lang=>{
       const sources=translationPacks.filter(p=>p.lang===e.lang&&p.target===lang&&hasHeadword(p,e.word))
+      const byMeaning=senseRowsFor(e.lang,e.word).some(r=>lang==="en"||senseLangs.get(lang)?.rows[r])
       const ranked=[...terms.get(lang)].map(word=>{
         // Corroboration changes display order only. Every term comes from this pair.
         const back=lookupTerms(lang,word)
@@ -289,11 +338,12 @@ function translationBlock(e){
         return {word,score}
       }).sort((a,b)=>b.score-a.score)
       const termsHtml=ranked.map(item=>item.word).map(w=>{
-        const r=lang==="ja"?romaji(w):null
-        return `<button data-translation="${lang}" data-origin="${e.lang}" lang="${lang}">${escapeText(w)}${r?` <small lang="ja-Latn">${escapeText(r)}</small>`:""}</button>`
+        const r=romanOf(lang,w)
+        return `<button data-translation="${lang}" data-origin="${e.lang}" data-term="${escapeText(w).replaceAll('"',"&quot;")}" lang="${lang}">${escapeText(w)}${r?` <small lang="ja-Latn">${escapeText(r)}</small>`:""}</button>`
       }).join("")
       return `<div class="translation-group"><strong>${languages[lang]}</strong><div class="terms">${termsHtml}</div>
-        <small>${sources.map(p=>packLink(p.url,p.source)+" · "+escapeText(p.license)).join(" · ")}</small></div>`
+        <small>${[...sources.map(p=>packLink(p.url,p.source)+" · "+escapeText(p.license)),
+          ...(byMeaning?[`<a href="#by-meaning" class="meaning-link">Wiktionary meanings ↓</a> · CC BY-SA 4.0`]:[])].join(" · ")}</small></div>`
     }).join("")}</section>`
 }
 
@@ -324,6 +374,32 @@ function thesaurus(e){
 // A grammar pack's key and display name: imports are keyed by file name, built-ins by id.
 const grammarKey=p=>p.id||p.name||p.source
 const grammarTitle=p=>p.title||p.source
+// The meaning rows of a word: one per Wiktionary sense, with that sense's words in each language.
+function meaningSection(e){
+  const rows=senseRowsFor(e.lang,e.word)
+  if(!rows.length)return ""
+  const dest=target.value
+  const langs=["en",...senseLangs.keys()].filter(l=>l!==e.lang&&(!dest||dest===l))
+  const groups=rows.map(row=>{
+    const [head,pos,gloss]=senseRows[row]
+    const cells=langs.map(l=>{
+      const words=l==="en"?[head]:senseLangs.get(l).rows[row]||[]
+      if(!words.length)return ""
+      return `<div class="terms"><span class="muted">${escapeText(languages[l])}</span>${words.map(w=>{
+        const r=romanOf(l,w)
+        return `<button data-translation="${l}" data-origin="${e.lang}" data-term="${escapeText(w).replaceAll('"',"&quot;")}" lang="${l}">${escapeText(w)}${r?` <small>${escapeText(r)}</small>`:""}</button>`
+      }).join("")}</div>`
+    }).join("")
+    return cells?`<div class="thesaurus-group"><small>${escapeText(pos)} · ${escapeText(gloss||head)}</small>${cells}</div>`:""
+  }).filter(Boolean)
+  if(!groups.length)return ""
+  return `<section class="thesaurus" id="by-meaning"><h2>By meaning</h2>
+    <small>Each group is one sense of the English word${e.lang==="en"?"":" it shares"}; its words in other languages mean the same thing.</small>
+    ${groups.slice(0,12).join("")}
+    <small>${packLink(URL_SENSES,"English Wiktionary translation tables via Kaikki")} · CC BY-SA 4.0</small></section>`
+}
+const URL_SENSES="https://kaikki.org/dictionary/English/"
+
 function externalLessons(lang,level,source="all"){
   return grammarPacks.filter(p=>p.lang===lang&&(source==="all"||source===grammarKey(p))).map(p=>p.lessons.filter(l=>l.level===level).map(l=>
     `<section class="lesson"><h2>${escapeText(l.title)}</h2><p>${escapeText(l.summary)}</p>
@@ -338,7 +414,8 @@ function resourceList(){
     const p=builtin.get(id)
     if(!p)return `<p>${escapeText(id)} · ${failedResources.includes(id)?"Unavailable":"Loading…"}</p>`
     const label=languages[p.lang]+(p.target?" → "+languages[p.target]:" "+p.kind)
-    const amount=p.lessons?p.lessons.length+" lessons":Object.keys(p.entries).length.toLocaleString()+(p.kind==="topics"?" topics":" headwords")
+    const amount=p.lessons?p.lessons.length+" lessons":p.kind==="senses"?Object.keys(p.rows).length.toLocaleString()+" meanings":
+      Object.keys(p.entries).length.toLocaleString()+(p.kind==="topics"?" topics":" headwords")
     return `<div class="resource row"><div><strong>${label}</strong> · ${amount}<br><small>${p.url?packLink(p.url,p.source):escapeText(p.source)} · ${escapeText(p.license)}</small></div>
       <a download href="packs/${id}.json">Download JSON</a></div>`
   })

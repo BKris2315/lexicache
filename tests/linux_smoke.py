@@ -26,19 +26,19 @@ steps = iter([
         for(const [dst,expected] of Object.entries(sample)){
           if(dst===src)continue
           setPair(src,dst)
-          const rendered=[...document.querySelectorAll('[data-translation]')]
+          const rendered=[...document.querySelectorAll('.translations [data-translation]')]
           if(!rendered.some(b=>b.textContent===expected)||rendered.some(b=>b.dataset.translation!==dst))
             return src+' to '+dst+': '+article.innerText.slice(0,200)
         }
         setPair(src,'')
         for(const [code,words] of lookupTerms(src,word)){
-          const rendered=[...document.querySelectorAll('[data-translation='+code+']')].map(b=>b.textContent)
+          const rendered=[...document.querySelectorAll('.translations [data-translation='+code+']')].map(b=>b.textContent)
           if(rendered.length!==words.size || !rendered.every(w=>words.has(w)))return 'All '+src+' '+code
         }
       }
       setPair('','')
       if(!['en','es','de'].every(code=>document.querySelector('[data-origin=hu][data-translation='+code+']')))return 'both All'
-      $('[data-origin=hu][data-translation=es]').click()
+      ;[...document.querySelectorAll('.translations [data-origin=hu][data-translation=es]')].find(b=>b.dataset.term==='casa').click()
       if(selected?.word!=='casa'||language.value!=='es')return 'translation link'
       setPair('hu','de')
       $('#swap').click()
@@ -71,7 +71,7 @@ steps = iter([
         }
       }
       $('[data-page=Packs]').click()
-      if(document.querySelectorAll('a[download][href^="packs/"]').length!==38)return 'download links'
+      if(document.querySelectorAll('a[download][href^="packs/"]').length!==42)return 'download links'
       return 'ok'
     })()""",
     *[f"""(()=>{{
@@ -212,7 +212,16 @@ steps = iter([
       }).catch(e=>window.langDone=e.message)
       return 'ok'
     })()""",
-    "window.langDone"
+    "window.langDone",
+    """(()=>{
+      // The meaning table connects languages by sense: Spanish orilla and Hungarian part share "bank (river)".
+      if(!senseRows||senseLangs.size!==3)return 'meaning tables'
+      if(!lookupTerms('es','orilla').get('hu')?.has('part'))return 'es-hu by meaning'
+      if(lookupTerms('hu','part').get('de')?.has('Bank'))return 'senses leaked'
+      input.value='bank';setPair('en','')
+      if(!$('#by-meaning'))return 'by meaning section'
+      return 'ok'
+    })()"""
 ])
 step = next(steps)
 

@@ -36,11 +36,36 @@ const FREE_SOURCES=[
       url:"https://www.reddit.com/r/languagelearning/comments/m307mm/80_free_anki_decks_across_69_languages_xefjords/"}]}
 ]
 
+// Meaning table languages beyond the built-in ones, published next to the app's source code.
+const MEANINGS="https://raw.githubusercontent.com/BKris2315/lexicache/main/meanings/"
+let meaningList=null
+function meaningsPanel(){
+  const installed=new Set(additions.filter(p=>p.kind==="senses").map(p=>p.lang))
+  const rows=meaningList?.files.map(f=>`<div class="resource row"><div><strong>${escapeText(languages[f.lang])}</strong><br><small>${f.rows.toLocaleString()} meanings · ${(f.size/1e6).toFixed(1)} MB</small></div>
+    ${installed.has(f.lang)?'<span class="pill">Installed</span>':`<button class="primary" data-meaning-lang="${escapeText(f.lang)}">Install</button>`}</div>`).join("")
+  return `<section class="sources" id="meaning-languages"><h3>Meaning table languages</h3>
+    <p class="muted">Add a language to the meaning table: its words then connect to every other language by sense, from English Wiktionary's translation tables (CC BY-SA 4.0). German, Spanish and Hungarian are included.</p>
+    ${meaningList?rows:'<button class="primary" data-meaning-list>Show languages</button>'}
+    <p id="meaning-status" role="status"></p></section>`
+}
+async function installMeaning(button){
+  const lang=button.dataset.meaningLang, status=$("#meaning-status")
+  button.disabled=true
+  try{
+    const bytes=await fetchRemote(MEANINGS+"senses-"+lang+".json",n=>{status.textContent=`Downloading ${languages[lang]}: ${(n/1e6).toFixed(1)} MB…`},12_000_000)
+    const pack=JSON.parse(decode(bytes))
+    assertPack(pack.edition===senseEdition,"This meaning table belongs to another edition. Update LexiCache first.")
+    await install(new Blob([bytes]),"Meanings · "+lang)
+    status.textContent=message
+  }catch(error){status.textContent="Could not install. "+error.message;button.disabled=false}
+}
+
 function sourcesPanel(){
   const link=(url,label)=>`<a href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">${escapeText(label)} ↗</a>`
   return `<h2 id="sources">Get more from free sources</h2>
     <p>Open a source to download files, or install directly where LexiCache reads the format.${nativeHost()?"":" Direct installs need the desktop or Android app, except FreeDict."}</p>
     <p id="source-status" role="status"></p>
+    ${meaningsPanel()}
     ${FREE_SOURCES.map(({group,items})=>`<section class="sources"><h3>${group}</h3>${items.map(item=>`<div class="source">
       <div><strong>${escapeText(item.name)}</strong> · ${link(item.url,"Open")}<br><small>${escapeText(item.text)}</small></div>
       ${item.action?`<button class="primary" data-source-settings="${item.action.settings}">${item.action.label}</button>`:""}
@@ -70,6 +95,11 @@ document.addEventListener("click",event=>{
   const button=event.target.closest("button")
   if(!button)return
   if(button.dataset.sourceDeck)installSourceDeck(button)
+  else if(button.dataset.meaningList!==undefined){
+    fetchRemote(MEANINGS+"index.json",null,200_000).then(b=>{meaningList=JSON.parse(decode(b));render();$("#meaning-languages")?.scrollIntoView()})
+      .catch(error=>{$("#meaning-status").textContent="Could not load the list. "+error.message})
+  }
+  else if(button.dataset.meaningLang)installMeaning(button)
   else if(button.dataset.sourceSettings){
     page="Settings"
     render()

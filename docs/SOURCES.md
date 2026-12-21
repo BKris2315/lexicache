@@ -65,6 +65,15 @@ python3 build_thesaurus.py kaikki.org-dictionary-Hungarian.jsonl.gz --lang hu
 python3 build_thesaurus.py es-extract.jsonl.gz --lang es
 ```
 
+## Meaning table
+
+[build_senses.py](../build_senses.py) turns the translation tables of English Wiktionary into a table with one row per sense, from the English-edition Kaikki extract for English dated 30 October 2026. It covers the 20,000 most common English words by [wordfreq](https://github.com/rspeer/wordfreq) and 38,617 senses. German, Spanish and Hungarian ship with the app; French, Italian, Portuguese, Dutch, Swedish, Finnish, Polish, Czech, Russian, Greek, Turkish, Japanese, Chinese (Mandarin), Korean and Arabic are optional downloads from the [meanings](../meanings/) folder of this repository. Transliterations such as Japanese romaji come from the same tables. Terms labelled archaic, obsolete, rare, vulgar or dialectal are left out. All files are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+```sh
+pip install wordfreq==3.1.1
+python3 build_senses.py kaikki.org-dictionary-English.jsonl.gz --edition 2026-10-30
+```
+
 ## Word card topics
 
 The four topic files group common words by subject for **Cards → By topic**. [build_topics.py](../build_topics.py) reads the topical categories of English Wiktionary, such as Foods, Clothing or Occupations, from the per-language English-edition Kaikki extracts dated 30 October 2026. They are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
