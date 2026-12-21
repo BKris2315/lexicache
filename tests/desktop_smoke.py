@@ -29,7 +29,7 @@ steps = iter([
       $('[data-tab=Grammar]').click()
       $('.library-link').click()
       if(!article.innerText.includes('Spanish grammar'))return false
-      $('[data-page=Packs]').click()
+      $('#settings').click();$('[data-page=Packs]').click()
       $('[data-install]').click()
       return true
     })()""",

@@ -16,7 +16,7 @@ An offline pocket dictionary prototype. Search for a word as you encountered it,
 
 Builds go to `dist/`. The Git repository contains source and data. There is no public release URL yet. The workflow in [.github/workflows/build.yml](.github/workflows/build.yml) builds test artifacts when run on GitHub Actions.
 
-Choose the sliders icon **Settings** in the header to import a local file or download a community dictionary. Under **Packs** you can install the bundled definition dictionaries without internet access and save individual language files. Saved files can be moved between platforms. Bookmarks and installed imports stay on the current device.
+Choose the sliders icon **Settings** in the header to import a local file or download a community dictionary. Under **Settings → Packs** you can install the bundled definition dictionaries without internet access and save individual language files. Saved files can be moved between platforms. Bookmarks and installed imports stay on the current device.
 
 [Developer setup and architecture](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [Format and license guide](app/packs/PACKS.md)
 
@@ -28,7 +28,7 @@ Try **ház** with Hungarian selected and the target set to All. Tap **Haus** to 
 
 Below the definitions, **Synonyms and antonyms** lists similar and opposite words for each sense, from Wiktionary.
 
-**More dictionaries:** Settings lists all of FreeDict's roughly 350 dictionaries for one-tap install, and imports FreeDict's .tar.xz downloads (TEI, dictd and StarDict) as they come. **Packs → Get more from free sources** links to dictionary, thesaurus, grammar and Anki deck downloads.
+**More dictionaries:** Settings lists all of FreeDict's roughly 350 dictionaries for one-tap install, and imports FreeDict's .tar.xz downloads (TEI, dictd and StarDict) as they come. **Settings → Packs → Get more from free sources** links to dictionary, thesaurus, grammar and Anki deck downloads.
 
 **Cards** turns words into flashcards. Build a deck from one of about 28 topics, at random, from your saved words, or add words one by one with **+ Card** on any entry. Study a few minutes a day: cards you know come back less often. Decks import and export as CSV or TSV, which also works with Anki. See the [card guide](app/packs/PACKS.md#word-cards). Tap one to look it up. The [source register](docs/SOURCES.md#thesaurus) explains how the thesaurus files are built.
 
@@ -76,7 +76,7 @@ python3 -m http.server 18372 --bind 127.0.0.1 --directory app
 On Windows use `py -3` in place of `python3`. Open [the local app](http://127.0.0.1:18372/). The browser preview needs only Python’s standard library.
 
 - Try **anduve**, **ging**, **went** and **erdők**. The first 17 entries are hand-written demonstrations. Only andar has an illustration.
-- Open **Packs** and install the **Spanish dictionary**. Search **hice** or **fui**. Look at both ir and ser for the latter. The 5,000 Spanish records include different senses and parts of speech for some headwords. Imported verbs display the source's grammatical tags.
+- Open **Settings → Packs** and install the **Spanish dictionary**. Search **hice** or **fui**. Look at both ir and ser for the latter. The 5,000 Spanish records include different senses and parts of speech for some headwords. Imported verbs display the source's grammatical tags.
 - Save a word. Once the service worker activates, reload offline at the same address. Packs live in IndexedDB and bookmarks in localStorage. Browser eviction or clearing site data can remove them.
 - Use the Wiktionary link to open an online entry. Queries stay local until you click that link. No remote lookup API or analytics.
 
@@ -84,7 +84,7 @@ Serve the contents of `app/` over HTTPS for other devices. Open that URL in an i
 
 ## Optional definition dictionaries
 
-Open Packs and choose Install pack. The desktop app ships with every file, so activation works without a connection. The browser preview fetches the bilingual and grammar data on first load, and optional definition files on first install. Removing a pack clears the indexed copy and retains the original desktop file.
+Open Settings → Packs and choose Install pack. The desktop app ships with every file, so activation works without a connection. The browser preview fetches the bilingual and grammar data on first load, and optional definition files on first install. Removing a pack clears the indexed copy and retains the original desktop file.
 
 | Language | Headwords | Entries |
 |---|---:|---:|

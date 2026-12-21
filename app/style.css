@@ -289,6 +289,8 @@ section.conj,section.conj:last-child{border:1px solid var(--line);border-radius:
  .pair :is(select,.select-button){min-width:88px;max-width:110px;font-size:14px}
 }
 #settings{padding:10px;color:var(--green);margin-right:8px}
+#settings.active{background:var(--mint)}
+.back{margin:0 0 4px -6px;padding:6px}
 .import-panel label{display:block;color:var(--muted);font-size:14px;flex:1}
 .import-panel :is(input,select,.select-button){display:block;width:100%;margin:6px 0 12px;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);font-size:16px}
 .import-panel input[type=file]{padding:16px;background:var(--mint)}

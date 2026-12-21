@@ -38,8 +38,7 @@ const icons = {
   Grammar:"M4 19V5Q4 3 7 3H20V17H7Q2 17 5 21H20M9 8H16M9 12H14",
   Saved:"M6 3H18V21L12 17L6 21Z",
   Cards:"M8 3H20V17H8ZM4 7V21H16",
-  Translate:"M3 5H12M7.5 3V5M5 9C6.5 11.5 8.5 13 11 14M10 5C9 9 6.5 12.5 3 14.5M13 21L17 11L21 21M14.3 18H19.7",
-  Packs:"M12 3V15M7 10L12 15L17 10M4 16V21H20V16"
+  Translate:"M3 5H12M7.5 3V5M5 9C6.5 11.5 8.5 13 11 14M10 5C9 9 6.5 12.5 3 14.5M13 21L17 11L21 21M14.3 18H19.7"
 }
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}"/></svg>`
 const escapeText = text => String(text).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
@@ -116,6 +115,8 @@ function search(reset=true){
 }
 function render(){
   $("nav").innerHTML=Object.keys(icons).map(name=>`<button data-page="${name}" class="${name===page?"active":""}">${icon(name)}${name}</button>`).join("")
+  // Packs is a page inside Settings, opened from there.
+  $("#settings").classList.toggle("active",page==="Settings"||page==="Packs")
   $("#layout").classList.toggle("wide",["Packs","Settings","Translate"].includes(page))
   $("form").hidden=["Packs","Grammar","Settings","Cards","Translate"].includes(page)
   const aside=$("aside")
@@ -278,7 +279,7 @@ async function refresh(){
 }
 function showPacks(){
   const extras=packs.filter(p=>!catalog.some(c=>c.name===p.name))
-  article.innerHTML=`<h2>Offline dictionaries</h2>
+  article.innerHTML=`<button class="link back" data-page="Settings">← Settings</button><h2>Offline dictionaries</h2>
     <p>Translation and grammar packs load automatically. Install a definition pack for English explanations and inflected forms.</p>
     <p role="status">${escapeText(message)}</p>
     <p><a href="#included" id="included-link">Browse included translation and grammar packs ↓</a> · <a href="#sources" id="sources-link">Get more from free sources ↓</a></p>

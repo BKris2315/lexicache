@@ -214,7 +214,7 @@ document.addEventListener("click",async event=>{
   if(!button||page!=="Translate")return
   const d=button.dataset
   if(d.trMode){localStorage.trMode=d.trMode;trResult="";render()}
-  else if(d.trSwap){localStorage.trFrom=$("#tr-to").value;localStorage.trTo=$("#tr-from").value;trText=trResult||trText;trResult="";render()}
+  else if(d.trSwap!==undefined){localStorage.trFrom=$("#tr-to").value;localStorage.trTo=$("#tr-from").value;trText=trResult||trText;trResult="";render()}
   else if(d.trGo!==undefined)runTranslation(button)
   else if(d.trCopy!==undefined)navigator.clipboard?.writeText(trResult)
   else if(d.trCatalog!==undefined){

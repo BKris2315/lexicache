@@ -122,7 +122,7 @@ function showSettings(){
   article.innerHTML=`<h2>Settings</h2>${appearancePanel()}<h2>Language packs</h2>
     <p role="status">${escapeText(message)}</p>
     <p>Translations and grammar are built in. Install extra material here or browse the bundled files for all four languages.</p>
-    <button class="library-link" data-page="Packs">Browse offline packs →</button>
+    <button class="library-link" data-page="Packs">Packs: offline dictionaries and downloads →</button>
     ${importPanel()}${remotePanel()}
     <section><h2>Installed imports</h2>${installed||"<p>No extra translations or grammar packs installed.</p>"}
     <p>Manage definitions in <button class="pill" data-page="Packs">Packs</button></p></section>`

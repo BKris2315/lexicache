@@ -51,6 +51,19 @@ function closeMenu(refocus=false){
   if(refocus)button.focus({preventScroll:true})
 }
 
+// Below the button if it fits, otherwise above; full width on narrow screens.
+function placeMenu(menu,button){
+  const r=button.getBoundingClientRect(), gap=6
+  const width=Math.max(r.width,Math.min(300,innerWidth-24))
+  const left=Math.min(Math.max(12,r.left),innerWidth-width-12)
+  menu.style.width=width+"px"
+  menu.style.left=left+"px"
+  menu.style.top=menu.style.bottom=""
+  const below=innerHeight-r.bottom-gap-12, above=r.top-gap-12
+  if(below>=220||below>=above){menu.style.top=(r.bottom+gap)+"px";menu.style.maxHeight=Math.max(160,below)+"px"}
+  else{menu.style.bottom=(innerHeight-r.top+gap)+"px";menu.style.maxHeight=Math.max(160,above)+"px"}
+}
+
 function toggleMenu(select,button){
   if(openMenu){const same=openMenu.select===select;closeMenu();if(same)return}
   const menu=document.createElement("div")
@@ -87,17 +100,9 @@ function toggleMenu(select,button){
   }
   menu.append(list)
   document.body.append(menu)
-  // Below the button if it fits, otherwise above; full width on narrow screens.
-  const r=button.getBoundingClientRect(), gap=6
-  const width=Math.max(r.width,Math.min(300,innerWidth-24))
-  const left=Math.min(Math.max(12,r.left),innerWidth-width-12)
-  menu.style.width=width+"px"
-  menu.style.left=left+"px"
-  const below=innerHeight-r.bottom-gap-12, above=r.top-gap-12
-  if(below>=220||below>=above){menu.style.top=(r.bottom+gap)+"px";menu.style.maxHeight=Math.max(160,below)+"px"}
-  else{menu.style.bottom=(innerHeight-r.top+gap)+"px";menu.style.maxHeight=Math.max(160,above)+"px"}
+  placeMenu(menu,button)
   button.setAttribute("aria-expanded","true")
-  openMenu={select,button,menu}
+  openMenu={select,button,menu,width:innerWidth}
   const current=list.querySelector('[aria-selected="true"]')
   current?.scrollIntoView({block:"nearest"})
   // Typing into the search box suits a keyboard; on touch screens it would pop up the keyboard.
@@ -115,7 +120,13 @@ document.addEventListener("keydown",event=>{
     items[Math.max(0,Math.min(items.length-1,i+(event.key==="ArrowDown"?1:-1)))]?.focus()
   }
 })
-addEventListener("resize",closeMenu)
+// The on-screen keyboard (tapping the search box on a phone) changes only the height:
+// keep the menu open and fit it to the space left. A width change closes it.
+addEventListener("resize",()=>{
+  if(!openMenu)return
+  if(innerWidth!==openMenu.width)closeMenu()
+  else placeMenu(openMenu.menu,openMenu.button)
+})
 // Pages are redrawn with innerHTML; theme new dropdowns and refresh labels after each change.
 new MutationObserver(()=>{
   // A redraw that removes the open dropdown also closes its menu.

@@ -70,7 +70,7 @@ steps = iter([
           if(document.querySelectorAll('details').length!==expected)return lang+lv+' lesson count' 
         }
       }
-      $('[data-page=Packs]').click()
+      $('#settings').click();$('[data-page=Packs]').click()
       if(document.querySelectorAll('a[download][href^="packs/"]').length!==42)return 'download links'
       return 'ok'
     })()""",
@@ -86,7 +86,7 @@ steps = iter([
         search()
         if(selected?.word!==word)return w+' → '+selected?.word
       }
-      $('[data-page=Packs]').click()
+      $('#settings').click();$('[data-page=Packs]').click()
       $('[data-remove]').click()
       return 'ok'
     })()""",
@@ -221,6 +221,8 @@ steps = iter([
       localStorage.trEngine='bergamot';localStorage.trMode='online';render()
       const t=$('#tr-input');t.value='Good morning';t.dispatchEvent(new Event('input',{bubbles:true}))
       const href=$('#tr-google')?.href||''
+      $('[data-tr-swap]').click()
+      if($('#tr-from').value!=='hu'||$('#tr-to').value!=='en')return 'swap '+$('#tr-from').value+' '+$('#tr-to').value
       localStorage.trMode='offline';$('[data-page=Dictionary]').click()
       return href.startsWith('https://translate.google.com/?sl=en&tl=hu&text=Good%20morning')?'ok':'google '+href
     })()""",
