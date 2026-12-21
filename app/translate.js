@@ -186,6 +186,7 @@ async function runTranslation(button){
     trText=text
     await refreshDownloaded()
     render()
+    if(engine!=="bergamot"&&hfStoreFailed){hfStoreFailed=false;say("Translated, but the model could not be stored on this device, so it will download again next time. Free some space or remove other downloads.")}
   }catch(error){const s=$("#tr-status");if(s)s.textContent="Could not translate. "+error.message}
   finally{trBusy=false;if(button.isConnected)button.disabled=false}
 }

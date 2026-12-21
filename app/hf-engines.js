@@ -24,7 +24,7 @@ const ENGINES={
   m2m100:{label:"M2M100 418M (Meta)",note:"About 600 MB once · MIT · 100 languages, any to any",langs:()=>M2M100},
   nllb:{label:"NLLB-200 distilled 600M (Meta)",note:"About 900 MB once · CC BY-NC 4.0, noncommercial · 200 languages",langs:()=>Object.keys(NLLB)}
 }
-let hfLib=null, hfPipes=new Map()
+let hfLib=null, hfPipes=new Map(), hfStoreFailed=false
 
 // Transformers.js asks this object for model files before downloading them.
 const hfCache={
@@ -36,7 +36,9 @@ const hfCache={
   async put(request,response){
     const url=typeof request==="string"?request:request.url
     const data=await response.arrayBuffer()
-    await modelStore("put",{key:"hf-model/"+url,path:url,size:data.byteLength,type:response.headers.get("content-type"),data})
+    // Transformers.js ignores a failed store, so remember it and tell the user afterwards.
+    try{await modelStore("put",{key:"hf-model/"+url,path:url,size:data.byteLength,type:response.headers.get("content-type"),data})}
+    catch(error){hfStoreFailed=true;throw error}
   }
 }
 async function sha256(buffer){

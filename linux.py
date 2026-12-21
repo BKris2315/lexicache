@@ -59,10 +59,15 @@ def create_window():
     window.set_default_size(1120, 850)
     window.set_icon_from_file(str(ROOT / "icon-192.png"))
     window.connect("destroy", Gtk.main_quit)
-    manager = WebKit2.WebsiteDataManager(
+    options = dict(
         base_data_directory=str(Path(GLib.get_user_data_dir()) / "folio"),
         base_cache_directory=str(Path(GLib.get_user_cache_dir()) / "folio"),
     )
+    # WebKit's default limit of about 1 GB per origin is too small for the optional desktop
+    # translation models (Translate page). WebKitGTK 2.42+ accepts a share of the disk instead.
+    if WebKit2.WebsiteDataManager.find_property("origin-storage-ratio"):
+        options.update(origin_storage_ratio=0.25, total_storage_ratio=0.5)
+    manager = WebKit2.WebsiteDataManager(**options)
     context = WebKit2.WebContext.new_with_website_data_manager(manager)
     view = WebKit2.WebView.new_with_context(context)
     view.get_settings().set_allow_file_access_from_file_urls(True)
