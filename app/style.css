@@ -3,6 +3,9 @@
 body{margin:0;color:var(--ink);background:#f6f6f0;font:16px/1.5 system-ui,sans-serif}
 .wrap{width:min(1080px,93%);margin:auto}
 header{background:#fffefa;border-bottom:1px solid var(--line)}
+/* Edge-to-edge Android and notched phones: keep the page clear of the status bar, cutout and gesture bar. */
+header{padding-top:env(safe-area-inset-top,0px)}
+body{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 header .wrap,nav,.brand,form,.row,button{display:flex;align-items:center}
 header .wrap,.row{justify-content:space-between}
 .brand{font:bold 33px Georgia,serif;letter-spacing:-1px;gap:10px;text-decoration:none}

@@ -1,4 +1,4 @@
-const version="lexicache-shell-v9"
+const version="lexicache-shell-v10"
 const shell=["./","index.html","style.css","app.js","formats.js","settings.js","vendor/fflate.js","vendor/sax.js","resources.js","starter.js","grammar.js","guide.js","catalog.js","icon.svg","trail.svg","manifest.webmanifest","icon-192.png","icon-512.png"]
 shell.push("packs/PACKS.md","packs/lexicache.schema.json","sources/GPL-2.txt","sources/build_translations.py","sources/eng-hun.tar.xz","sources/hun-eng.tar.xz")
 const codes=["de","en","es","hu"]
