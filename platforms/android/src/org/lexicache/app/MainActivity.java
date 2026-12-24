@@ -293,8 +293,7 @@ public final class MainActivity extends Activity {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
-            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
         if (!lang.isEmpty()) intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, speechTag(lang));
         return intent;
     }
@@ -306,8 +305,29 @@ public final class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MICROPHONE);
             return;
         }
+        if (recognizer != null) { recognizer.destroy(); recognizer = null; }
+        // Offline packs downloaded through downloadModel() belong to the on-device recognizer, not to
+        // the default one: listen with it when the language is installed there, otherwise use the
+        // default recognizer, which goes online when it has no offline model of its own.
+        if (!lang.isEmpty() && Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
+            SpeechRecognizer device = SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+            device.checkRecognitionSupport(recognizeIntent(lang), getMainExecutor(), new RecognitionSupportCallback() {
+                @Override public void onSupportResult(RecognitionSupport support) {
+                    List<String> installed = support.getInstalledOnDeviceLanguages();
+                    if (hasLanguage(installed, lang)) begin(device, recognizeIntent(findTag(installed, lang)), id);
+                    else { device.destroy(); begin(SpeechRecognizer.createSpeechRecognizer(MainActivity.this), recognizeIntent(lang), id); }
+                }
+                @Override public void onError(int error) {
+                    device.destroy();
+                    begin(SpeechRecognizer.createSpeechRecognizer(MainActivity.this), recognizeIntent(lang), id);
+                }
+            });
+        } else begin(SpeechRecognizer.createSpeechRecognizer(this), recognizeIntent(lang), id);
+    }
+
+    private void begin(SpeechRecognizer next, Intent intent, int id) {
         if (recognizer != null) recognizer.destroy();
-        recognizer = SpeechRecognizer.createSpeechRecognizer(this);
+        recognizer = next;
         recognizer.setRecognitionListener(new RecognitionListener() {
             @Override public void onReadyForSpeech(Bundle params) { reply(id, "listening", null); }
             @Override public void onBeginningOfSpeech() { }
@@ -327,7 +347,7 @@ public final class MainActivity extends Activity {
                 reply(id, state, null);
             }
         });
-        recognizer.startListening(recognizeIntent(lang));
+        recognizer.startListening(intent);
     }
 
     private static String first(Bundle results) {

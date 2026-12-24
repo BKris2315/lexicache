@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (root / "usr/bin/lexicache").symlink_to("../lib/lexicache/LexiCache")
     (root / "DEBIAN").mkdir()
     (root / "DEBIAN/control").write_text("""Package: lexicache
-Version: 0.6.1
+Version: 0.6.2
 Architecture: all
 Maintainer: LexiCache contributors <lexicache@example.invalid>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 (>= 2.40) | gir1.2-webkit2-4.0 (>= 2.40)

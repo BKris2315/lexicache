@@ -51,14 +51,17 @@ function speechNotice(text,action,run){
   document.body.append(box)
   setTimeout(()=>box.remove(),12000)
 }
-// Android reminds once per language and session; Settings lists everything.
+// Reminds once per language, ever; Settings → Speech lists every language's status.
 function remindOnce(key,text,action,run){
-  if(notified.has(key))return
+  let seen=[]
+  try{seen=JSON.parse(localStorage.speechReminders||"[]")}catch{}
+  if(notified.has(key)||seen.includes(key))return
   notified.add(key)
+  try{localStorage.speechReminders=JSON.stringify([...seen,key])}catch{}
   speechNotice(text,action,run)
 }
 const androidVoiceReminder=lang=>speechNotice(`No ${languages[lang]} voice is installed on this phone. Install it in Android's text-to-speech settings, then try again.`,"Install voices",()=>androidSpeech.installVoices())
-const androidTypingReminder=lang=>remindOnce("stt-"+lang,`${languages[lang]} voice typing is not downloaded for offline use, so it needs the internet.`,"Download",()=>androidSpeech.downloadOffline(lang))
+const androidTypingReminder=lang=>remindOnce("stt-"+lang,`${languages[lang]} voice typing used the internet. Download it to use it offline.`,"Download",()=>androidSpeech.downloadOffline(lang))
 
 // Android answers asynchronously through this function.
 window.lexicacheSpeechEvent=(id,json)=>{
@@ -290,8 +293,12 @@ async function listen(lang,button,done,say){
     if(result.state==="result"&&result.text){done(result.text)
       if(lang&&await androidOffline(lang)==="available")androidTypingReminder(lang)}
     else if(result.state==="permission")speechNotice("LexiCache needs microphone access for voice input. Allow it in Android settings.")
-    else if(result.state==="language"){speechNotice(`${languages[lang]} voice typing is not available on this phone.`,"Download",()=>androidSpeech.downloadOffline(lang))}
-    else if(result.state==="network")speechNotice(`Voice typing needs the internet until ${languages[lang]||"this language"} is downloaded for offline use.`,lang?"Download":"",()=>androidSpeech.downloadOffline(lang))
+    else if(result.state==="language"||result.state==="network"){
+      // Offer a download only when the phone actually has one for this language.
+      const downloadable=lang&&await androidOffline(lang)==="available"
+      speechNotice(result.state==="network"?`Voice typing needs the internet${downloadable?` until ${languages[lang]} is downloaded`:""}.`:
+        `${languages[lang]} voice typing is not available on this phone.`,downloadable?"Download":"",()=>androidSpeech.downloadOffline(lang))
+    }
     else if(result.state==="nomatch")speechNotice(`Did not catch that${lang?` in ${languages[lang]}`:""}. Speak after the tone and try again.`)
     else speechNotice("Could not hear that. Try again.")
     return
