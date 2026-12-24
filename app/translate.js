@@ -221,10 +221,12 @@ document.addEventListener("click",async event=>{
   else if(d.trSay!==undefined)speak($("#tr-input").value,$("#tr-from").value,button)
   else if(d.trMic!==undefined){
     const say=t=>{const s=$("#tr-status");if(s)s.textContent=t}
+    // A new session starts from what is typed now; a tap while listening stops it.
+    if(!button.classList.contains("listening")&&!button.classList.contains("busy"))delete button.dataset.before
     listen($("#tr-from").value,button,(text,partial)=>{
       const box=$("#tr-input");if(!box)return
       // Spoken text is added after what is already typed.
-      if(!button.dataset.before)button.dataset.before=box.value?box.value.replace(/\s*$/," "):""
+      if(button.dataset.before===undefined)button.dataset.before=box.value?box.value.replace(/\s*$/," "):""
       box.value=button.dataset.before+text;trText=box.value
       box.dispatchEvent(new Event("input",{bubbles:true}))
       if(!partial)delete button.dataset.before
