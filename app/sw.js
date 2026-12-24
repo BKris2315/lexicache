@@ -1,5 +1,5 @@
-const version="lexicache-shell-v28"
-const shell=["./","index.html","style.css","app.js","formats.js","settings.js","cards.js","forms.js","sources.js","select.js","translate.js","translate-worker.js","hf-engines.js","vendor/bergamot-translator.js","vendor/bergamot-translator.wasm","vendor/xz-decompress.js","vendor/fflate.js","vendor/sax.js","vendor/fzstd.js","anki.js","resources.js","starter.js","grammar.js","guide.js","catalog.js","icon.svg","trail.svg","manifest.webmanifest","icon-192.png","icon-512.png"]
+const version="lexicache-shell-v29"
+const shell=["./","index.html","style.css","app.js","formats.js","settings.js","cards.js","forms.js","sources.js","select.js","translate.js","translate-worker.js","hf-engines.js","speech.js","vendor/bergamot-translator.js","vendor/bergamot-translator.wasm","vendor/xz-decompress.js","vendor/fflate.js","vendor/sax.js","vendor/fzstd.js","anki.js","resources.js","starter.js","grammar.js","guide.js","catalog.js","icon.svg","trail.svg","manifest.webmanifest","icon-192.png","icon-512.png"]
 shell.push("packs/PACKS.md","packs/lexicache.schema.json","sources/GPL-2.txt","sources/build_translations.py","sources/eng-hun.tar.xz","sources/hun-eng.tar.xz")
 shell.push("packs/index.json")
 // Built-in packs are listed in packs/index.json, so new languages need no change here.

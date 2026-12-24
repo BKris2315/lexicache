@@ -44,8 +44,10 @@ const hfCache={
 async function sha256(buffer){
   return [...new Uint8Array(await crypto.subtle.digest("SHA-256",buffer))].map(b=>b.toString(16).padStart(2,"0")).join("")
 }
-async function loadRuntime(say){
-  if(hfLib)return hfLib
+let hfUrls=null
+// The runtime files as blob URLs; Piper voices (speech.js) share the ONNX runtime files.
+async function hfRuntimeUrls(say){
+  if(hfUrls)return hfUrls
   const urls={}
   for(const [name,[hash,type]] of Object.entries(HF_FILES)){
     let stored=await modelStore("get","hf-runtime/"+name)
@@ -58,17 +60,22 @@ async function loadRuntime(say){
     }
     urls[name]=URL.createObjectURL(new Blob([stored.data],{type}))
   }
+  return hfUrls=urls
+}
+async function loadRuntime(say){
+  if(hfLib)return hfLib
+  const urls=await hfRuntimeUrls(say)
   hfLib=await import(urls["transformers.min.js"])
   Object.assign(hfLib.env,{allowLocalModels:false,useBrowserCache:false,useCustomCache:true,customCache:hfCache})
   hfLib.env.backends.onnx.wasm.wasmPaths={mjs:urls["ort-wasm-simd-threaded.jsep.mjs"],wasm:urls["ort-wasm-simd-threaded.jsep.wasm"]}
   hfLib.env.backends.onnx.wasm.numThreads=1
   return hfLib
 }
-async function hfPipe(model,say){
+async function hfPipe(model,say,task="translation"){
   if(hfPipes.has(model))return hfPipes.get(model)
   const lib=await loadRuntime(say)
   const files=new Map()
-  const pipe=await lib.pipeline("translation",model,{dtype:"q8",progress_callback(p){
+  const pipe=await lib.pipeline(task,model,{dtype:"q8",progress_callback(p){
     if(p.status==="progress"&&p.file){files.set(p.file,[p.loaded||0,p.total||0])
       const [n,t]=[...files.values()].reduce((a,[l,s])=>[a[0]+l,a[1]+s],[0,0])
       say(`Downloading ${model.split("/")[1]}: ${(n/1e6).toFixed(0)} of ${(t/1e6).toFixed(0)} MB…`)}

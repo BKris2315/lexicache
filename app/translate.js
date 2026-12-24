@@ -127,7 +127,9 @@ function showTranslate(){
     <div class="row tr-pair"><label>From<select id="tr-from">${options(from)}</select></label>
       <button type="button" class="swap" data-tr-swap aria-label="Swap languages">⇄</button>
       <label>To<select id="tr-to">${options(to)}</select></label></div>
-    <textarea id="tr-input" rows="6" placeholder="Type or paste text…" lang="${from}">${escapeText(trText)}</textarea>
+    <div class="tr-box"><textarea id="tr-input" rows="6" placeholder="Type or paste text…" lang="${from}">${escapeText(trText)}</textarea>
+      <div class="tr-tools">${canListen()?`<button type="button" class="mic" data-tr-mic aria-label="Speak" title="Speak">${micIcon}</button>`:""}
+      ${canSpeak()?`<button type="button" class="speak" data-tr-say="input" aria-label="Listen" title="Listen">${speakerIcon}</button>`:""}</div></div>
     <div class="row tr-actions">${offline?`<button class="primary" data-tr-go ${route&&from!==to?"":"disabled"}>Translate</button>`:
       `<a class="button primary" id="tr-google" target="_blank" rel="noopener noreferrer" href="${escapeText(googleURL(from,to,trText))}">Open in Google Translate ↗</a>`}
       <small id="tr-status" role="status" class="muted">${offline&&from===to?"Choose two different languages.":hf?"":
@@ -135,7 +137,7 @@ function showTranslate(){
         offline&&route.some(k=>!trDownloaded.has(k))?`First use downloads ${(routeSize(route.filter(k=>!trDownloaded.has(k)))/1e6).toFixed(0)} MB${route.length>1?" (via English)":""}.`:
         offline&&route.length>1?"Translated via English.":""}</small></div>
     ${offline?`<div id="tr-output" class="tr-output" lang="${to}" aria-live="polite">${escapeText(trResult)}</div>
-      ${trResult?'<button data-tr-copy>Copy</button>':""}`:""}`}
+      ${trResult?`<div class="row"><button data-tr-copy>Copy</button>${speakButton(trResult,to,"Listen to the translation")}</div>`:""}`:""}`}
     ${hf?`<section><h3>Downloaded</h3>${engineSize(engine)?`<div class="resource row"><span>${escapeText(ENGINES[engine].label)} · ${(engineSize(engine)/1e6).toFixed(0)} MB</span>
         <button data-tr-remove-engine="${engine}">Remove</button></div>`:'<p class="muted">Nothing yet.</p>'}
       <small>Runtime: <a href="https://github.com/huggingface/transformers.js" target="_blank" rel="noopener noreferrer">Transformers.js ↗</a> · Apache-2.0 · models from <a href="https://huggingface.co/Xenova" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></small></section>`:
@@ -216,6 +218,18 @@ document.addEventListener("click",async event=>{
   if(d.trMode){localStorage.trMode=d.trMode;trResult="";render()}
   else if(d.trSwap!==undefined){localStorage.trFrom=$("#tr-to").value;localStorage.trTo=$("#tr-from").value;trText=trResult||trText;trResult="";render()}
   else if(d.trGo!==undefined)runTranslation(button)
+  else if(d.trSay!==undefined)speak($("#tr-input").value,$("#tr-from").value,button)
+  else if(d.trMic!==undefined){
+    const say=t=>{const s=$("#tr-status");if(s)s.textContent=t}
+    listen($("#tr-from").value,button,(text,partial)=>{
+      const box=$("#tr-input");if(!box)return
+      // Spoken text is added after what is already typed.
+      if(!button.dataset.before)button.dataset.before=box.value?box.value.replace(/\s*$/," "):""
+      box.value=button.dataset.before+text;trText=box.value
+      box.dispatchEvent(new Event("input",{bubbles:true}))
+      if(!partial)delete button.dataset.before
+    },say)
+  }
   else if(d.trCopy!==undefined)navigator.clipboard?.writeText(trResult)
   else if(d.trCatalog!==undefined){
     const status=$("#tr-status")

@@ -1,10 +1,19 @@
 package org.lexicache.app;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
+import android.speech.RecognitionListener;
+import android.speech.RecognitionSupport;
+import android.speech.RecognitionSupportCallback;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -15,18 +24,23 @@ import android.widget.Toast;
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /** Only the local app runs in this WebView. Links leave through Android. */
 public final class MainActivity extends Activity {
     private static final String ROOT = "https://appassets.androidplatform.net/";
-    private static final int OPEN = 1, SAVE = 2;
+    private static final int OPEN = 1, SAVE = 2, MICROPHONE = 3;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private static final int LIGHT = 0xFFFFFEFA;
     // Free sources the page may download from through remote?url=… (see formats.js).
@@ -41,6 +55,12 @@ public final class MainActivity extends Activity {
     private ValueCallback<Uri[]> chooser;
     private String pendingPath;
     private String pendingJson;
+    // Speech (speech.js): the phone's text-to-speech voices and speech recognition.
+    private TextToSpeech tts;
+    private volatile int ttsState; // 0 starting, 1 ready, -1 unavailable
+    private SpeechRecognizer recognizer;
+    private String listenLang;
+    private int listenId;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -116,6 +136,8 @@ public final class MainActivity extends Activity {
             }
         });
         view.addJavascriptInterface(new Exporter(), "LexiCacheAndroid");
+        tts = new TextToSpeech(this, status -> ttsState = status == TextToSpeech.SUCCESS ? 1 : -1);
+        view.addJavascriptInterface(new Speech(), "LexiCacheSpeech");
         view.loadUrl(ROOT+"index.html");
     }
 
@@ -197,6 +219,182 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private static boolean validLang(String lang) {
+        return lang != null && lang.matches("[a-z]{2,3}(-[A-Za-z0-9]{2,8})*");
+    }
+
+    /** Listening and voice input for the page. Results return through lexicacheSpeechEvent. */
+    public final class Speech {
+        @JavascriptInterface public String ttsStatus(String lang) {
+            if (ttsState == 0) return "starting";
+            if (ttsState < 0 || !validLang(lang)) return "unavailable";
+            int result = tts.isLanguageAvailable(Locale.forLanguageTag(lang));
+            return result >= TextToSpeech.LANG_AVAILABLE ? "ready"
+                 : result == TextToSpeech.LANG_MISSING_DATA ? "missing" : "unsupported";
+        }
+        @JavascriptInterface public String speak(String text, String lang) {
+            String status = ttsStatus(lang);
+            if (!"ready".equals(status) || text == null) return status;
+            if (text.length() > TextToSpeech.getMaxSpeechInputLength())
+                text = text.substring(0, TextToSpeech.getMaxSpeechInputLength());
+            tts.setLanguage(Locale.forLanguageTag(lang));
+            return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "lexicache") == TextToSpeech.SUCCESS ? "ok" : "unavailable";
+        }
+        @JavascriptInterface public void stopSpeaking() {
+            if (ttsState > 0) tts.stop();
+        }
+        /** Opens the voice download screen of the text-to-speech engine, or the system settings. */
+        @JavascriptInterface public void installVoices() {
+            runOnUiThread(() -> {
+                try { startActivity(new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)); }
+                catch (android.content.ActivityNotFoundException e) {
+                    try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); }
+                    catch (android.content.ActivityNotFoundException e2) { notifyUser("No text-to-speech settings found"); }
+                }
+            });
+        }
+        @JavascriptInterface public boolean canListen() {
+            return SpeechRecognizer.isRecognitionAvailable(MainActivity.this);
+        }
+        @JavascriptInterface public void listen(String lang, int id) {
+            if (lang == null || (!lang.isEmpty() && !validLang(lang))) return;
+            runOnUiThread(() -> startListening(lang, id));
+        }
+        @JavascriptInterface public void stopListening() {
+            runOnUiThread(() -> { if (recognizer != null) recognizer.stopListening(); });
+        }
+        @JavascriptInterface public void offlineStatus(String lang, int id) {
+            if (!validLang(lang)) { reply(id, "unknown", null); return; }
+            runOnUiThread(() -> checkOffline(lang, id));
+        }
+        @JavascriptInterface public void downloadOffline(String lang) {
+            if (validLang(lang)) runOnUiThread(() -> downloadModel(lang));
+        }
+    }
+
+    private void reply(int id, String state, String text) {
+        try {
+            JSONObject data = new JSONObject().put("state", state);
+            if (text != null) data.put("text", text);
+            String script = "window.lexicacheSpeechEvent&&lexicacheSpeechEvent(" + id + "," + JSONObject.quote(data.toString()) + ")";
+            runOnUiThread(() -> view.evaluateJavascript(script, null));
+        } catch (JSONException ignored) { }
+    }
+
+    private Intent recognizeIntent(String lang) {
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+        if (!lang.isEmpty()) intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+        return intent;
+    }
+
+    private void startListening(String lang, int id) {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            listenLang = lang;
+            listenId = id;
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MICROPHONE);
+            return;
+        }
+        if (recognizer != null) recognizer.destroy();
+        recognizer = SpeechRecognizer.createSpeechRecognizer(this);
+        recognizer.setRecognitionListener(new RecognitionListener() {
+            @Override public void onReadyForSpeech(Bundle params) { reply(id, "listening", null); }
+            @Override public void onBeginningOfSpeech() { }
+            @Override public void onRmsChanged(float rms) { }
+            @Override public void onBufferReceived(byte[] buffer) { }
+            @Override public void onEndOfSpeech() { }
+            @Override public void onEvent(int type, Bundle params) { }
+            @Override public void onPartialResults(Bundle results) { reply(id, "partial", first(results)); }
+            @Override public void onResults(Bundle results) { reply(id, "result", first(results)); }
+            @Override public void onError(int error) {
+                String state = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ? "nomatch"
+                    : error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ? "permission"
+                    : error == SpeechRecognizer.ERROR_NETWORK || error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
+                      || error == SpeechRecognizer.ERROR_SERVER ? "network"
+                    : Build.VERSION.SDK_INT >= 31 && (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED
+                      || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) ? "language" : "error";
+                reply(id, state, null);
+            }
+        });
+        recognizer.startListening(recognizeIntent(lang));
+    }
+
+    private static String first(Bundle results) {
+        ArrayList<String> matches = results == null ? null : results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        return matches == null || matches.isEmpty() ? "" : matches.get(0);
+    }
+
+    private static boolean hasLanguage(List<String> tags, String lang) {
+        for (String tag : tags) if (Locale.forLanguageTag(tag).getLanguage().equals(lang)) return true;
+        return false;
+    }
+
+    private static String findTag(List<String> tags, String lang) {
+        for (String tag : tags) if (Locale.forLanguageTag(tag).getLanguage().equals(lang)) return tag;
+        return lang;
+    }
+
+    /** installed, downloading, available (can be downloaded), online (only online) or unknown. */
+    private void checkOffline(String lang, int id) {
+        if (Build.VERSION.SDK_INT < 33 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
+            reply(id, "unknown", null);
+            return;
+        }
+        SpeechRecognizer device = SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+        device.checkRecognitionSupport(recognizeIntent(lang), getMainExecutor(), new RecognitionSupportCallback() {
+            @Override public void onSupportResult(RecognitionSupport support) {
+                String state = hasLanguage(support.getInstalledOnDeviceLanguages(), lang) ? "installed"
+                    : hasLanguage(support.getPendingOnDeviceLanguages(), lang) ? "downloading"
+                    : hasLanguage(support.getSupportedOnDeviceLanguages(), lang) ? "available" : "online";
+                device.destroy();
+                reply(id, state, null);
+            }
+            @Override public void onError(int error) {
+                device.destroy();
+                reply(id, "unknown", null);
+            }
+        });
+    }
+
+    /** Asks the system to download offline recognition for a language (Android 13+), or opens voice input settings. */
+    private void downloadModel(String lang) {
+        if (Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
+            SpeechRecognizer device = SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+            device.checkRecognitionSupport(recognizeIntent(lang), getMainExecutor(), new RecognitionSupportCallback() {
+                @Override public void onSupportResult(RecognitionSupport support) {
+                    String tag = findTag(support.getSupportedOnDeviceLanguages(), lang);
+                    device.triggerModelDownload(recognizeIntent(tag));
+                    device.destroy();
+                    notifyUser("Download started. Android shows its progress.");
+                }
+                @Override public void onError(int error) {
+                    device.destroy();
+                    openVoiceSettings();
+                }
+            });
+        } else openVoiceSettings();
+    }
+
+    private void openVoiceSettings() {
+        try { startActivity(new Intent(Settings.ACTION_VOICE_INPUT_SETTINGS)); }
+        catch (android.content.ActivityNotFoundException e) {
+            try { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
+            catch (android.content.ActivityNotFoundException e2) { notifyUser("No settings app found"); }
+        }
+    }
+
+    @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        if (request != MICROPHONE || listenLang == null) return;
+        String lang = listenLang;
+        listenLang = null;
+        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startListening(lang, listenId);
+        else reply(listenId, "permission", null);
+    }
+
     private void save(String name, String path, String json) {
         if (!(ROOT+"index.html").equals(view.getUrl()) || pendingPath != null || pendingJson != null) return;
         pendingPath = path;
@@ -243,6 +441,8 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         if (chooser != null) chooser.onReceiveValue(null);
+        if (recognizer != null) recognizer.destroy();
+        tts.shutdown();
         view.destroy();
         io.shutdown();
         super.onDestroy();

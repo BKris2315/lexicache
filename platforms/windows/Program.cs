@@ -100,6 +100,11 @@ internal sealed class LexiCache : Form
                 e.Cancel = true;
                 OpenExternal(e.Uri);
             };
+            // Voice input (speech.js) records from the microphone without a second prompt.
+            core.PermissionRequested += (_, e) => {
+                if (e.PermissionKind == CoreWebView2PermissionKind.Microphone)
+                    e.State = e.Uri.StartsWith("https://folio.invalid/") ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
+            };
             core.NewWindowRequested += (_, e) => {
                 e.Handled = true;
                 OpenExternal(e.Uri);

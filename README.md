@@ -59,6 +59,16 @@ The Translate page translates sentences and longer text. Switch between Offline 
 
 The browser preview supports Online mode only, because Mozilla's model storage does not allow browser downloads.
 
+## Listening and voice input
+
+Speaker buttons read headwords, translations and translator text aloud. Microphone buttons in the search bar and the translator take spoken input.
+
+- **Android** uses the phone's own text-to-speech voices and speech recognition. Both work offline once a language is downloaded on the phone. Settings → Speech shows each language's status, with buttons to install voices and download offline voice input. The app also reminds you when a language is missing. Voice input asks for microphone permission on first use.
+- **Windows** reads aloud with the installed Windows voices. Add languages in Windows Settings → Time & language → Speech.
+- **Linux** reads aloud through speech-dispatcher (`spd-say`), usually with espeak-ng voices.
+- **Desktop apps** (Linux and Windows) can switch to natural Piper voices in Settings → Speech, about 60 MB per language, and take voice input with Whisper small (about 250 MB) or base (about 80 MB). They download on first use and then run offline.
+- The browser preview reads aloud with the browser's voices, where available, and has no voice input.
+
 ## Grammar library
 
 Open Grammar directly, select a language and choose A1 through C2. The app remembers both choices. Dictionary entries have a separate Grammar tab for word-specific notes and a link into the full language guide.

@@ -341,7 +341,7 @@ function translationBlock(e){
         const r=romanOf(lang,w)
         return `<button data-translation="${lang}" data-origin="${e.lang}" data-term="${escapeText(w).replaceAll('"',"&quot;")}" lang="${lang}">${escapeText(w)}${r?` <small lang="ja-Latn">${escapeText(r)}</small>`:""}</button>`
       }).join("")
-      return `<div class="translation-group"><strong>${languages[lang]}</strong><div class="terms">${termsHtml}</div>
+      return `<div class="translation-group"><strong>${languages[lang]}${speakButton(ranked.map(item=>item.word).join(", "),lang,"Listen to the "+languages[lang]+" translations")}</strong><div class="terms">${termsHtml}</div>
         <small>${[...sources.map(p=>packLink(p.url,p.source)+" · "+escapeText(p.license)),
           ...(byMeaning?[`<a href="#by-meaning" class="meaning-link">Wiktionary meanings ↓</a> · CC BY-SA 4.0`]:[])].join(" · ")}</small></div>`
     }).join("")}</section>`

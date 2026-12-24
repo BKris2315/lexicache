@@ -58,8 +58,8 @@ form[role=search] input:focus,form[role=search] input:focus-visible{outline:none
 .deck-settings label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 .deck-settings input[type=number]{width:84px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:15px;color:var(--ink);background:var(--surface)}
 .switch input{width:18px;height:18px;accent-color:var(--green)}
-form button:not(.select-button),.primary{background:var(--green);color:var(--on-accent);padding:13px 26px}
-form button:not(.select-button):hover,.primary:hover{background:var(--press)}
+form button:not(.select-button):not(.mic),.primary{background:var(--green);color:var(--on-accent);padding:13px 26px}
+form button:not(.select-button):not(.mic):hover,.primary:hover{background:var(--press)}
 #layout{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:24px;margin-bottom:50px}
 aside{padding:12px;max-height:73vh;overflow:auto}
 aside button{width:100%;justify-content:space-between;font-size:15px;text-align:left;padding:13px 14px;overflow-wrap:anywhere}
@@ -103,7 +103,7 @@ mark{background:var(--mark);color:var(--mark-ink)}
  form svg{display:none}
  form[role=search] input{font-size:16px;width:100px}
  :is(select,.select-button){font-size:14px}
- form button:not(.select-button){padding:10px;font-size:13px}
+ form button:not(.select-button):not(.mic){padding:10px;font-size:13px}
  #layout{display:block}
  /* Swipeable strip: soft edges where more items are hidden, set by app.js (--fade-l, --fade-r). */
  aside{display:flex;overflow-x:auto;overflow-y:hidden;padding:8px 12px;scroll-padding-inline:12px;margin-bottom:14px;gap:6px;
@@ -152,7 +152,7 @@ form[hidden]+#layout{margin-top:28px}
   --bg:#101b18;--surface:#172722;--hover:#294239;--press:#bfe9d2;--on-accent:#11281e;--number:#f9d998;--number-bg:#493c28;
   --quote:#426653;--mark:#70532a;--mark-ink:white}
 [data-theme=dark] option{background:var(--surface)}
-[data-theme=dark] :is(.levels .active,form button:not(.select-button),.primary){background:var(--green);color:var(--on-accent)}
+[data-theme=dark] :is(.levels .active,form button:not(.select-button):not(.mic),.primary){background:var(--green);color:var(--on-accent)}
 /* Accent palettes. Green is the default above; each palette also tints the dark surfaces. */
 [data-palette=blue]{--green:#1d4f91;--mint:#e3ecf7;--press:#143a6b;--quote:#c3d3e8}
 [data-palette=blue][data-theme=dark]{--green:#9cc3f5;--mint:#22344d;--press:#c4dcfa;--bg:#0f1621;--surface:#162132;--hover:#233650;--line:#2f425c;--quote:#3a5478;--on-accent:#0c1d33;--muted:#a9b8cc}
@@ -302,3 +302,25 @@ section.conj,section.conj:last-child{border:1px solid var(--line);border-radius:
  #theme{position:absolute;right:0;top:10px}
 }
 .import-panel [hidden]{display:none}
+/* Speech: listen and voice-input buttons, and their notices (speech.js). */
+.speak,.mic{color:var(--green);padding:8px;border-radius:50%;background:none}
+.speak:hover,.mic:hover{background:var(--hover)}
+.headword{justify-content:flex-start;gap:8px;align-items:center}
+.headword .speak svg{width:26px;height:26px}
+.translation-group strong{display:inline-flex;align-items:center;gap:2px}
+.translation-group strong .speak{padding:4px}
+form .mic{background:var(--mint);flex:none}
+.mic.listening{background:var(--green);color:var(--on-accent);animation:listening 1.2s ease-in-out infinite}
+:is(.mic,.speak).busy{opacity:.55;cursor:progress}
+@keyframes listening{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 25%,transparent)}}
+@media(prefers-reduced-motion:reduce){.mic.listening{animation:none}}
+.tr-box{position:relative}
+.tr-box #tr-input{padding-bottom:52px}
+.tr-tools{position:absolute;right:8px;bottom:10px;display:flex;gap:4px}
+.speech-notice{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;
+  max-width:min(560px,calc(100vw - 24px));padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);box-shadow:0 6px 20px #0002;font-size:15px}
+.speech-notice .primary{padding:8px 14px;white-space:nowrap}
+.speech-panel label{display:block;color:var(--muted);font-size:14px;margin:10px 0}
+.speech-panel label :is(select,.select-button){display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);font-size:16px}
+.speech-panel .resource{flex-wrap:wrap;gap:6px}

@@ -172,7 +172,7 @@ function render(){
       <div class="row"><h3>${languages[e.lang]}</h3>
       <div class="row entry-actions">${e.pos==="translation"&&!lookupTerms(e.lang,e.word).size?"":deckPicker(e)}
       <button id="save" class="save ${isSaved?"active":""}">${icon("Saved")}${isSaved?"Saved":"Save"}</button></div></div>
-      <h1>${escapeText(e.word)}</h1>
+      <div class="row headword"><h1>${escapeText(e.word)}</h1>${speakButton(e.word,e.lang,"Listen to "+e.word)}</div>
       <div class="meta"><span class="pill">${escapeText(e.pos)}</span>${e.irregular?'<span class="pill">Irregular</span>':""}<span class="muted">${e.ipa||""}</span></div>
     </div>
     ${hits.length&&fold(e.word)!==fold(input.value)?`<p><mark>${escapeText(input.value)}</mark> · ${hits.map(([label,words])=>escapeText(formLabel(e,label,words))).join(" / ")}</p>`:""}
@@ -412,6 +412,12 @@ document.addEventListener("click",async event=>{
 })
 input.oninput=()=>search()
 language.onchange=target.onchange=()=>setPair(language.value,target.value)
+// Voice input fills the search box; the result is looked up straight away.
+if(canListen()){
+  const mic=$("#mic")
+  mic.hidden=false
+  mic.onclick=()=>listen(language.value,mic,(text,partial)=>{input.value=text;if(!partial)search()})
+}
 $("form").onsubmit=event=>{event.preventDefault();search();input.blur()}
 indexEntries()
 search()

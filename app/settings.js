@@ -119,7 +119,8 @@ function appearancePanel(){
 function showSettings(){
   const installed=additions.map((p,i)=>`<div class="row resource"><span>${escapeText(p.name)} · ${p.kind}</span>
       <div class="row"><button data-export="${i}">Save JSON</button><button data-extra="${i}">Remove</button></div></div>`).join("")
-  article.innerHTML=`<h2>Settings</h2>${appearancePanel()}<h2>Language packs</h2>
+  setTimeout(fillSpeechPanel)
+  article.innerHTML=`<h2>Settings</h2>${appearancePanel()}${speechPanel()}<h2>Language packs</h2>
     <p role="status">${escapeText(message)}</p>
     <p>Translations and grammar are built in. Install extra material here or browse the bundled files for all four languages.</p>
     <button class="library-link" data-page="Packs">Packs: offline dictionaries and downloads →</button>

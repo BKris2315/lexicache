@@ -223,6 +223,9 @@ steps = iter([
       const href=$('#tr-google')?.href||''
       $('[data-tr-swap]').click()
       if($('#tr-from').value!=='hu'||$('#tr-to').value!=='en')return 'swap '+$('#tr-from').value+' '+$('#tr-to').value
+      if(!$('[data-tr-mic]')||!$('[data-tr-say]'))return 'translate speech buttons'
+      $('#settings').click()
+      if(!$('#tts-engine')||!$('#stt-model'))return 'speech settings'
       localStorage.trMode='offline';$('[data-page=Dictionary]').click()
       return href.startsWith('https://translate.google.com/?sl=en&tl=hu&text=Good%20morning')?'ok':'google '+href
     })()""",
