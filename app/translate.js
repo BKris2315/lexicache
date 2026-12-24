@@ -230,7 +230,7 @@ document.addEventListener("click",async event=>{
       box.value=button.dataset.before+text;trText=box.value
       box.dispatchEvent(new Event("input",{bubbles:true}))
       if(!partial)delete button.dataset.before
-    },say)
+    },say,true)
   }
   else if(d.trCopy!==undefined)navigator.clipboard?.writeText(trResult)
   else if(d.trCatalog!==undefined){

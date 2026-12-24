@@ -277,22 +277,34 @@ async function whisperTranscribe(samples,lang,say){
   return ((await pipe(samples,options)).text||"").trim()
 }
 // Starts listening, or stops when already listening. Calls done(text) with the result.
-async function listen(lang,button,done,say){
+// continuous: keep listening across pauses until the button is tapped again (translator).
+async function listen(lang,button,done,say,continuous=false){
   lang=baseLang(lang)
   if(recording){recording.stop();return}
   if(button.classList.contains("busy"))return
   stopSpeaking()
   if(androidSpeech){
-    if(button.classList.contains("listening")){androidSpeech.stopListening();return}
+    if(button.classList.contains("listening")){button.dataset.stopped="1";androidSpeech.stopListening();return}
     button.classList.add("listening")
-    let heard=""
-    const result=await androidCall("listen",lang||"",data=>{if(data.state==="partial"&&data.text){heard=data.text;done(data.text,true)}})
+    delete button.dataset.stopped
+    if(continuous)say?.("Listening… tap the microphone again to stop.")
+    let any=false, result
+    // Android ends recognition at the first pause; in continuous mode each phrase is added and
+    // listening starts again, until a tap or a pause in which nothing is heard.
+    for(let round=0;round<30;round++){
+      let heard=""
+      result=await androidCall("listen",lang||"",data=>{if(data.state==="partial"&&data.text){heard=data.text;done(data.text,true)}})
+      // Some recognizers send the words only as partial results.
+      if((result.state==="result"||result.state==="nomatch")&&!result.text&&heard)Object.assign(result,{state:"result",text:heard})
+      if(result.state==="result"&&result.text){done(result.text);any=true}
+      if(!continuous||button.dataset.stopped||result.state!=="result")break
+    }
     button.classList.remove("listening")
-    // Some recognizers send the words only as partial results.
-    if((result.state==="result"||result.state==="nomatch")&&!result.text&&heard)Object.assign(result,{state:"result",text:heard})
-    if(result.state==="result"&&result.text){done(result.text)
-      if(lang&&await androidOffline(lang)==="available")androidTypingReminder(lang)}
-    else if(result.state==="permission")speechNotice("LexiCache needs microphone access for voice input. Allow it in Android settings.")
+    delete button.dataset.stopped
+    if(continuous)say?.("")
+    if(any){if(lang&&await androidOffline(lang)==="available")androidTypingReminder(lang);return}
+    if(result.state==="result")return
+    if(result.state==="permission")speechNotice("LexiCache needs microphone access for voice input. Allow it in Android settings.")
     else if(result.state==="language"||result.state==="network"){
       // Offer a download only when the phone actually has one for this language.
       const downloadable=lang&&await androidOffline(lang)==="available"
