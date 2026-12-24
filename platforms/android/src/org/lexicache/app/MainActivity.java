@@ -61,6 +61,8 @@ public final class MainActivity extends Activity {
     private SpeechRecognizer recognizer;
     private String listenLang;
     private int listenId;
+    private boolean listenContinuous;
+    private boolean stopRequested; // a tap stopped listening; no new session may start
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -256,12 +258,13 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public boolean canListen() {
             return SpeechRecognizer.isRecognitionAvailable(MainActivity.this);
         }
-        @JavascriptInterface public void listen(String lang, int id) {
+        /** continuous: one session that returns a result at every pause (Android 13+), for the translator. */
+        @JavascriptInterface public void listen(String lang, int id, boolean continuous) {
             if (lang == null || (!lang.isEmpty() && !validLang(lang))) return;
-            runOnUiThread(() -> startListening(lang, id));
+            runOnUiThread(() -> { stopRequested = false; listenContinuous = continuous; startListening(lang, id); });
         }
         @JavascriptInterface public void stopListening() {
-            runOnUiThread(() -> { if (recognizer != null) recognizer.stopListening(); });
+            runOnUiThread(() -> { stopRequested = true; if (recognizer != null) recognizer.stopListening(); });
         }
         @JavascriptInterface public void offlineStatus(String lang, int id) {
             if (!validLang(lang)) { reply(id, "unknown", null); return; }
@@ -290,6 +293,10 @@ public final class MainActivity extends Activity {
     }
 
     private Intent recognizeIntent(String lang) {
+        return recognizeIntent(lang, false);
+    }
+
+    private Intent recognizeIntent(String lang, boolean continuous) {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
@@ -298,6 +305,11 @@ public final class MainActivity extends Activity {
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L);
         if (!lang.isEmpty()) intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, speechTag(lang));
+        if (continuous && Build.VERSION.SDK_INT >= 33) {
+            // Results arrive per pause through onSegmentResults; the session ends after 4 s of silence.
+            intent.putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS)
+                  .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 4000L);
+        }
         return intent;
     }
 
@@ -317,19 +329,20 @@ public final class MainActivity extends Activity {
             device.checkRecognitionSupport(recognizeIntent(lang), getMainExecutor(), new RecognitionSupportCallback() {
                 @Override public void onSupportResult(RecognitionSupport support) {
                     List<String> installed = support.getInstalledOnDeviceLanguages();
-                    if (hasLanguage(installed, lang)) begin(device, recognizeIntent(findTag(installed, lang)), id);
-                    else { device.destroy(); begin(SpeechRecognizer.createSpeechRecognizer(MainActivity.this), recognizeIntent(lang), id); }
+                    if (hasLanguage(installed, lang)) begin(device, recognizeIntent(findTag(installed, lang), listenContinuous), id);
+                    else { device.destroy(); begin(SpeechRecognizer.createSpeechRecognizer(MainActivity.this), recognizeIntent(lang, listenContinuous), id); }
                 }
                 @Override public void onError(int error) {
                     device.destroy();
-                    begin(SpeechRecognizer.createSpeechRecognizer(MainActivity.this), recognizeIntent(lang), id);
+                    begin(SpeechRecognizer.createSpeechRecognizer(MainActivity.this), recognizeIntent(lang, listenContinuous), id);
                 }
             });
-        } else begin(SpeechRecognizer.createSpeechRecognizer(this), recognizeIntent(lang), id);
+        } else begin(SpeechRecognizer.createSpeechRecognizer(this), recognizeIntent(lang, listenContinuous), id);
     }
 
     private void begin(SpeechRecognizer next, Intent intent, int id) {
         if (recognizer != null) recognizer.destroy();
+        if (stopRequested) { next.destroy(); recognizer = null; reply(id, "stopped", null); return; }
         recognizer = next;
         recognizer.setRecognitionListener(new RecognitionListener() {
             @Override public void onReadyForSpeech(Bundle params) { reply(id, "listening", null); }
@@ -340,6 +353,8 @@ public final class MainActivity extends Activity {
             @Override public void onEvent(int type, Bundle params) { }
             @Override public void onPartialResults(Bundle results) { reply(id, "partial", first(results)); }
             @Override public void onResults(Bundle results) { reply(id, "result", first(results)); }
+            @Override public void onSegmentResults(Bundle results) { reply(id, "segment", first(results)); }
+            @Override public void onEndOfSegmentedSession() { reply(id, "end", null); }
             @Override public void onError(int error) {
                 String state = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ? "nomatch"
                     : error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ? "permission"

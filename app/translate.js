@@ -128,7 +128,7 @@ function showTranslate(){
       <button type="button" class="swap" data-tr-swap aria-label="Swap languages">⇄</button>
       <label>To<select id="tr-to">${options(to)}</select></label></div>
     <div class="tr-box"><textarea id="tr-input" rows="6" placeholder="Type or paste text…" lang="${from}">${escapeText(trText)}</textarea>
-      <div class="tr-tools">${canListen()?`<button type="button" class="mic" data-tr-mic aria-label="Speak" title="Speak">${micIcon}</button>`:""}
+      <div class="tr-tools">${canListen()?`<button type="button" class="mic ${listeningNow()?"listening":""}" data-tr-mic aria-label="Speak" title="Speak">${micIcon}</button>`:""}
       ${canSpeak()?`<button type="button" class="speak" data-tr-say="input" aria-label="Listen" title="Listen">${speakerIcon}</button>`:""}</div></div>
     <div class="row tr-actions">${offline?`<button class="primary" data-tr-go ${route&&from!==to?"":"disabled"}>Translate</button>`:
       `<a class="button primary" id="tr-google" target="_blank" rel="noopener noreferrer" href="${escapeText(googleURL(from,to,trText))}">Open in Google Translate ↗</a>`}
@@ -149,7 +149,7 @@ function showTranslate(){
       <small>Engine and models: <a href="https://github.com/mozilla/translations" target="_blank" rel="noopener noreferrer">Firefox Translations ↗</a> by Mozilla · MPL-2.0${trCatalog?` · list from ${escapeText(trCatalog.date)} · <button class="link" data-tr-catalog>Refresh</button>`:""}</small></section>`:""}`
 }
 
-let trText="", trResult="", trDownloaded=new Set(), trSizes=new Map(), hfSizes=new Map()
+let trBefore=null, trText="", trResult="", trDownloaded=new Set(), trSizes=new Map(), hfSizes=new Map()
 async function refreshDownloaded(){
   const files=await modelStore("getAll").catch(()=>[])
   trDownloaded=new Set(); trSizes=new Map(); hfSizes=new Map()
@@ -222,14 +222,14 @@ document.addEventListener("click",async event=>{
   else if(d.trMic!==undefined){
     const say=t=>{const s=$("#tr-status");if(s)s.textContent=t}
     // A new session starts from what is typed now; a tap while listening stops it.
-    if(!button.classList.contains("listening")&&!button.classList.contains("busy"))delete button.dataset.before
+    if(!listeningNow())trBefore=null
     listen($("#tr-from").value,button,(text,partial)=>{
       const box=$("#tr-input");if(!box)return
       // Spoken text is added after what is already typed.
-      if(button.dataset.before===undefined)button.dataset.before=box.value?box.value.replace(/\s*$/," "):""
-      box.value=button.dataset.before+text;trText=box.value
+      if(trBefore===null)trBefore=box.value?box.value.replace(/\s*$/," "):""
+      box.value=trBefore+text;trText=box.value
       box.dispatchEvent(new Event("input",{bubbles:true}))
-      if(!partial)delete button.dataset.before
+      if(!partial)trBefore=null
     },say,true)
   }
   else if(d.trCopy!==undefined)navigator.clipboard?.writeText(trResult)

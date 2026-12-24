@@ -68,14 +68,22 @@ window.lexicacheSpeechEvent=(id,json)=>{
   const call=speechWaiting.get(id)
   if(!call)return
   const data=typeof json==="string"?JSON.parse(json):json
-  if(data.state!=="partial"&&data.state!=="listening")speechWaiting.delete(id)
+  if(!ongoing.has(data.state))speechWaiting.delete(id)
   call(data)
 }
-function androidCall(method,lang,each){
+// Messages that do not end a call.
+const ongoing=new Set(["partial","listening","segment"])
+let listenCall=0
+// The current Android listening session. Kept here, not on the button, because a page redraw
+// replaces the button while listening continues.
+let speechSession=null
+const listeningNow=()=>!!speechSession||!!recording
+function androidCall(method,lang,each,...extra){
   const id=++speechCalls
+  if(method==="listen")listenCall=id
   return new Promise(resolve=>{
-    speechWaiting.set(id,data=>{each?.(data);if(data.state!=="partial"&&data.state!=="listening")resolve(data)})
-    androidSpeech[method](lang,id)
+    speechWaiting.set(id,data=>{each?.(data);if(!ongoing.has(data.state))resolve(data)})
+    androidSpeech[method](lang,id,...extra)
   })
 }
 const androidOffline=lang=>androidCall("offlineStatus",lang).then(d=>d.state)
@@ -284,23 +292,36 @@ async function listen(lang,button,done,say,continuous=false){
   if(button.classList.contains("busy"))return
   stopSpeaking()
   if(androidSpeech){
-    if(button.classList.contains("listening")){button.dataset.stopped="1";androidSpeech.stopListening();return}
+    if(speechSession){
+      speechSession.stopped=true
+      androidSpeech.stopListening()
+      // If the recognizer does not answer, end the session here anyway.
+      const id=listenCall
+      setTimeout(()=>{if(speechWaiting.has(id)){const call=speechWaiting.get(id);speechWaiting.delete(id);call({state:"stopped"})}},1500)
+      return
+    }
+    const session=speechSession={stopped:false}
     button.classList.add("listening")
-    delete button.dataset.stopped
     if(continuous)say?.("Listening… tap the microphone again to stop.")
     let any=false, result
-    // Android ends recognition at the first pause; in continuous mode each phrase is added and
-    // listening starts again, until a tap or a pause in which nothing is heard.
+    // Android 13+ keeps one session and sends a "segment" at every pause, then "end" after a long
+    // silence. Older phones end at the first pause: each phrase is added and listening starts
+    // again, until a tap or a pause in which nothing is heard.
     for(let round=0;round<30;round++){
       let heard=""
-      result=await androidCall("listen",lang||"",data=>{if(data.state==="partial"&&data.text){heard=data.text;done(data.text,true)}})
+      result=await androidCall("listen",lang||"",data=>{
+        if(data.state==="partial"&&data.text){heard=data.text;done(data.text,true)}
+        if(data.state==="segment"){heard="";if(data.text){done(data.text);any=true}}
+      },continuous)
       // Some recognizers send the words only as partial results.
       if((result.state==="result"||result.state==="nomatch")&&!result.text&&heard)Object.assign(result,{state:"result",text:heard})
       if(result.state==="result"&&result.text){done(result.text);any=true}
-      if(!continuous||button.dataset.stopped||result.state!=="result")break
+      if(!continuous||session.stopped||result.state!=="result")break
     }
-    button.classList.remove("listening")
-    delete button.dataset.stopped
+    if(result.state==="end"||result.state==="stopped")result.state=any?"result":"nomatch"
+    if(session.stopped&&result.state==="nomatch")result.state="result"
+    speechSession=null
+    document.querySelectorAll(".mic.listening").forEach(b=>b.classList.remove("listening"))
     if(continuous)say?.("")
     if(any){if(lang&&await androidOffline(lang)==="available")androidTypingReminder(lang);return}
     if(result.state==="result")return
