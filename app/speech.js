@@ -282,14 +282,18 @@ async function listen(lang,button,done,say){
   if(androidSpeech){
     if(button.classList.contains("listening")){androidSpeech.stopListening();return}
     button.classList.add("listening")
-    const result=await androidCall("listen",lang||"",data=>{if(data.state==="partial"&&data.text)done(data.text,true)})
+    let heard=""
+    const result=await androidCall("listen",lang||"",data=>{if(data.state==="partial"&&data.text){heard=data.text;done(data.text,true)}})
     button.classList.remove("listening")
+    // Some recognizers send the words only as partial results.
+    if((result.state==="result"||result.state==="nomatch")&&!result.text&&heard)Object.assign(result,{state:"result",text:heard})
     if(result.state==="result"&&result.text){done(result.text)
       if(lang&&await androidOffline(lang)==="available")androidTypingReminder(lang)}
     else if(result.state==="permission")speechNotice("LexiCache needs microphone access for voice input. Allow it in Android settings.")
     else if(result.state==="language"){speechNotice(`${languages[lang]} voice typing is not available on this phone.`,"Download",()=>androidSpeech.downloadOffline(lang))}
     else if(result.state==="network")speechNotice(`Voice typing needs the internet until ${languages[lang]||"this language"} is downloaded for offline use.`,lang?"Download":"",()=>androidSpeech.downloadOffline(lang))
-    else if(result.state!=="nomatch")speechNotice("Could not hear that. Try again.")
+    else if(result.state==="nomatch")speechNotice(`Did not catch that${lang?` in ${languages[lang]}`:""}. Speak after the tone and try again.`)
+    else speechNotice("Could not hear that. Try again.")
     return
   }
   if(!DESKTOP)return

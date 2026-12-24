@@ -281,13 +281,21 @@ public final class MainActivity extends Activity {
         } catch (JSONException ignored) { }
     }
 
+    /** "hu" becomes "hu-HU": recognizers and their offline packs are registered by language and region. */
+    private static String speechTag(String lang) {
+        if (lang.isEmpty() || lang.contains("-")) return lang;
+        android.icu.util.ULocale likely = android.icu.util.ULocale.addLikelySubtags(new android.icu.util.ULocale(lang));
+        String country = likely.getCountry();
+        return country.isEmpty() ? lang : lang + "-" + country;
+    }
+
     private Intent recognizeIntent(String lang) {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
-        if (!lang.isEmpty()) intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+        if (!lang.isEmpty()) intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, speechTag(lang));
         return intent;
     }
 

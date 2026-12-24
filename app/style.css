@@ -100,7 +100,7 @@ mark{background:var(--mark);color:var(--mark-ink)}
  nav button{padding:12px 2px 8px;font-size:12px;gap:3px;flex-direction:column}
  nav svg{width:18px;height:18px}
  form{padding:8px;margin:15px 0;gap:5px}
- form svg{display:none}
+ form>svg{display:none}
  form[role=search] input{font-size:16px;width:100px}
  :is(select,.select-button){font-size:14px}
  form button:not(.select-button):not(.mic){padding:10px;font-size:13px}
@@ -309,7 +309,8 @@ section.conj,section.conj:last-child{border:1px solid var(--line);border-radius:
 .headword .speak svg{width:26px;height:26px}
 .translation-group strong{display:inline-flex;align-items:center;gap:2px}
 .translation-group strong .speak{padding:4px}
-form .mic{background:var(--mint);flex:none}
+form .mic{background:var(--mint);flex:none;padding:9px}
+form .mic svg{width:22px;height:22px}
 .mic.listening{background:var(--green);color:var(--on-accent);animation:listening 1.2s ease-in-out infinite}
 :is(.mic,.speak).busy{opacity:.55;cursor:progress}
 @keyframes listening{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 25%,transparent)}}
@@ -320,7 +321,16 @@ form .mic{background:var(--mint);flex:none}
 .speech-notice{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;
   max-width:min(560px,calc(100vw - 24px));padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:12px;
   background:var(--surface);color:var(--ink);box-shadow:0 6px 20px #0002;font-size:15px}
+.speech-notice>span{flex:1;line-height:1.4}
 .speech-notice .primary{padding:8px 14px;white-space:nowrap}
+.speech-notice [aria-label=Close]{padding:6px 10px;font-size:20px;line-height:1}
+@media(max-width:560px){
+ .speech-notice{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));transform:none;max-width:none;flex-wrap:wrap;gap:8px 10px;padding:12px 12px 10px 14px}
+ .speech-notice>span{flex:1 1 calc(100% - 50px)}
+ .speech-notice [aria-label=Close]{order:-1;margin-left:auto}
+ .speech-notice>span{order:-2}
+ .speech-notice .primary{flex:1 1 100%;white-space:normal}
+}
 .speech-panel label{display:block;color:var(--muted);font-size:14px;margin:10px 0}
 .speech-panel label :is(select,.select-button){display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);font-size:16px}
 .speech-panel .resource{flex-wrap:wrap;gap:6px}
