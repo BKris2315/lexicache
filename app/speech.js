@@ -72,20 +72,27 @@ window.lexicacheSpeechEvent=(id,json)=>{
   call(data)
 }
 // Messages that do not end a call.
-const ongoing=new Set(["partial","listening","segment"])
-let listenCall=0
+const ongoing=new Set(["partial","listening","final"])
 // The current Android listening session. Kept here, not on the button, because a page redraw
-// replaces the button while listening continues.
+// replaces the button while listening continues. A session that was asked to stop is "stopping"
+// until the phone hands over its last words; a tap meanwhile starts a new session.
 let speechSession=null
-const listeningNow=()=>!!speechSession||!!recording
+const listeningNow=()=>!!speechSession&&!speechSession.stopping||!!recording
+const speechActive=()=>!!speechSession||!!recording
 function androidCall(method,lang,each,...extra){
   const id=++speechCalls
-  if(method==="listen")listenCall=id
-  return new Promise(resolve=>{
+  const done=new Promise(resolve=>{
     speechWaiting.set(id,data=>{each?.(data);if(!ongoing.has(data.state))resolve(data)})
-    androidSpeech[method](lang,id,...extra)
   })
+  androidSpeech[method](lang,id,...extra)
+  return Object.assign(done,{id})
 }
+// Ends a call the phone never answered.
+function endCall(id,data){
+  const call=speechWaiting.get(id)
+  if(call){speechWaiting.delete(id);call(data)}
+}
+const unmarkMics=()=>document.querySelectorAll(".mic.listening").forEach(b=>b.classList.remove("listening"))
 const androidOffline=lang=>androidCall("offlineStatus",lang).then(d=>d.state)
 
 // ----- Speaking -----
@@ -284,54 +291,49 @@ async function whisperTranscribe(samples,lang,say){
   if(WHISPER_LANGS.has(lang))options.language=lang
   return ((await pipe(samples,options)).text||"").trim()
 }
-// Starts listening, or stops when already listening. Calls done(text) with the result.
-// continuous: keep listening across pauses until the button is tapped again (translator).
+// Starts listening, or stops when already listening. Calls done(text,partial) as words arrive:
+// partial results replace each other until done(text) finishes the phrase. Resolves when the
+// session ends. continuous: keep listening across pauses until a tap or a silence (translator).
 async function listen(lang,button,done,say,continuous=false){
   lang=baseLang(lang)
   if(recording){recording.stop();return}
   if(button.classList.contains("busy"))return
   stopSpeaking()
   if(androidSpeech){
-    if(speechSession){
-      speechSession.stopped=true
+    if(speechSession&&!speechSession.stopping){
+      const session=speechSession
+      session.stopping=true
       androidSpeech.stopListening()
-      // If the recognizer does not answer, end the session here anyway.
-      const id=listenCall
-      setTimeout(()=>{if(speechWaiting.has(id)){const call=speechWaiting.get(id);speechWaiting.delete(id);call({state:"stopped"})}},1500)
+      unmarkMics()
+      if(continuous)say?.("")
+      // The phone ends the session within 2 s; this is for a phone that never answers.
+      setTimeout(()=>endCall(session.id,{state:"stopped"}),4000)
       return
     }
-    const session=speechSession={stopped:false}
+    // The phone runs the whole session, restarting its recognizer between phrases, and sends the
+    // words as "partial" (the phrase so far, replaced by the next one) and "final" (a finished phrase).
+    const session=speechSession={stopping:false}
     button.classList.add("listening")
     if(continuous)say?.("Listening… tap the microphone again to stop.")
-    let any=false, result
-    // Android 13+ keeps one session and sends a "segment" at every pause, then "end" after a long
-    // silence. Older phones end at the first pause: each phrase is added and listening starts
-    // again, until a tap or a pause in which nothing is heard.
+    let any=false
     const log=[]
-    for(let round=0;round<30;round++){
-      let heard="", spoke=false
-      result=await androidCall("listen",lang||"",data=>{
-        if(data.state==="partial"&&data.text){heard=data.text;done(data.text,true)}
-        if(data.state==="segment"){heard="";if(data.text){done(data.text);any=spoke=true}}
-        if(data.state!=="partial"&&data.state!=="listening")log.push(data.state)
-      },continuous)
-      // Some recognizers send the words only as partial results.
-      if((result.state==="result"||result.state==="nomatch"||result.state==="end")&&!result.text&&heard){
-        done(heard);any=spoke=true
-        if(result.state!=="end")Object.assign(result,{state:"result",text:heard})
-      }else if(result.state==="result"&&result.text){done(result.text);any=spoke=true}
-      // A session that ends by itself after speech (some recognizers end segmented sessions at the
-      // first short pause) starts again; a tap or a round with nothing heard ends listening.
-      if(!continuous||session.stopped||!spoke||!["result","end"].includes(result.state))break
-    }
+    const call=androidCall("listen",lang||"",data=>{
+      if(data.state==="partial"&&data.text)done(data.text,true)
+      else if(data.state==="final"&&data.text){any=true;done(data.text)}
+      if(data.state!=="partial"&&data.state!=="listening"&&data.state!=="final")log.push(data.state)
+      else if(data.state==="final"&&log.at(-1)!=="words")log.push("words")
+    },continuous)
+    session.id=call.id
+    const result=await call
     try{localStorage.speechLog=`${new Date().toLocaleString()} · ${lang||"default"} · ${log.join(", ")||"no answer"}`}catch{}
-    if(result.state==="end"||result.state==="stopped")result.state=any?"result":"nomatch"
-    if(session.stopped&&result.state==="nomatch")result.state="result"
-    speechSession=null
-    document.querySelectorAll(".mic.listening").forEach(b=>b.classList.remove("listening"))
-    if(continuous)say?.("")
+    // A newer session may already be running; leave its button and status alone.
+    if(speechSession===session){
+      speechSession=null
+      unmarkMics()
+      if(continuous)say?.("")
+    }
     if(any){if(lang&&await androidOffline(lang)==="available")androidTypingReminder(lang);return}
-    if(result.state==="result")return
+    if(session.stopping||result.state==="stopped")return
     if(result.state==="permission")speechNotice("LexiCache needs microphone access for voice input. Allow it in Android settings.")
     else if(result.state==="language"||result.state==="network"){
       // Offer a download only when the phone actually has one for this language.
@@ -339,7 +341,7 @@ async function listen(lang,button,done,say,continuous=false){
       speechNotice(result.state==="network"?`Voice typing needs the internet${downloadable?` until ${languages[lang]} is downloaded`:""}.`:
         `${languages[lang]} voice typing is not available on this phone.`,downloadable?"Download":"",()=>androidSpeech.downloadOffline(lang))
     }
-    else if(result.state==="nomatch")speechNotice(`Did not catch that${lang?` in ${languages[lang]}`:""}. Speak after the tone and try again.`)
+    else if(result.state==="nomatch"||result.state==="end")speechNotice(`Did not catch that${lang?` in ${languages[lang]}`:""}. Speak after the tone and try again.`)
     else speechNotice("Could not hear that. Try again.")
     return
   }

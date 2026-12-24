@@ -7,6 +7,9 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.speech.RecognitionListener;
 import android.speech.RecognitionSupport;
@@ -58,11 +61,20 @@ public final class MainActivity extends Activity {
     // Speech (speech.js): the phone's text-to-speech voices and speech recognition.
     private TextToSpeech tts;
     private volatile int ttsState; // 0 starting, 1 ready, -1 unavailable
+    private final Handler main = new Handler(Looper.getMainLooper());
+    // One listening session at a time, kept on the UI thread. The session restarts the recognizer
+    // itself between phrases, so no words are lost in a round trip to the page. Callbacks from an
+    // older session or recognizer are ignored.
     private SpeechRecognizer recognizer;
-    private String listenLang;
-    private int listenId;
-    private boolean listenContinuous;
-    private boolean stopRequested; // a tap stopped listening; no new session may start
+    private Intent listenIntent;
+    private boolean listenOnDevice;
+    private int sessionId;
+    private boolean sessionOpen, listenContinuous, stopRequested, heardAny;
+    private boolean roundActive;     // a round started and has not ended; later end messages are strays
+    private String pendingText = ""; // the latest partial result, not yet sent as final
+    private long lastHeard;          // when recognized words last arrived
+    private int restarts, retries;
+    private String permissionLang;   // waiting for microphone permission
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -258,13 +270,17 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public boolean canListen() {
             return SpeechRecognizer.isRecognitionAvailable(MainActivity.this);
         }
-        /** continuous: one session that returns a result at every pause (Android 13+), for the translator. */
+        /**
+         * Sends "listening", "partial" and "final" messages, then one closing message: end, nomatch,
+         * stopped, permission, network, language or error. Words heard before the close always
+         * arrive as "final" first. continuous: keep listening across pauses (translator).
+         */
         @JavascriptInterface public void listen(String lang, int id, boolean continuous) {
-            if (lang == null || (!lang.isEmpty() && !validLang(lang))) return;
-            runOnUiThread(() -> { stopRequested = false; listenContinuous = continuous; startListening(lang, id); });
+            if (lang == null || (!lang.isEmpty() && !validLang(lang))) { reply(id, "error", null); return; }
+            runOnUiThread(() -> startSession(lang, id, continuous));
         }
         @JavascriptInterface public void stopListening() {
-            runOnUiThread(() -> { stopRequested = true; if (recognizer != null) recognizer.stopListening(); });
+            runOnUiThread(MainActivity.this::requestStop);
         }
         @JavascriptInterface public void offlineStatus(String lang, int id) {
             if (!validLang(lang)) { reply(id, "unknown", null); return; }
@@ -313,59 +329,193 @@ public final class MainActivity extends Activity {
         return intent;
     }
 
-    private void startListening(String lang, int id) {
+    private void startSession(String lang, int id, boolean continuous) {
+        // A new session replaces the last one, which first hands over the words it heard.
+        if (sessionOpen) endSession(sessionId, "stopped");
+        sessionId = id;
+        sessionOpen = true;
+        listenContinuous = continuous;
+        stopRequested = heardAny = false;
+        pendingText = "";
+        lastHeard = 0;
+        restarts = retries = 0;
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            listenLang = lang;
-            listenId = id;
+            permissionLang = lang;
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MICROPHONE);
             return;
         }
-        if (recognizer != null) { recognizer.destroy(); recognizer = null; }
-        // Offline packs downloaded through downloadModel() belong to the on-device recognizer, not to
-        // the default one: listen with it when the language is installed there, otherwise use the
-        // default recognizer, which goes online when it has no offline model of its own.
+        chooseRecognizer(lang, id);
+    }
+
+    private void requestStop() {
+        if (!sessionOpen) return;
+        stopRequested = true;
+        final int id = sessionId;
+        if (recognizer != null) recognizer.stopListening();
+        // A recognizer that does not finish within 2 s is ended here with the words it has sent.
+        main.postDelayed(() -> endSession(id, "stopped"), 2000);
+    }
+
+    /**
+     * Offline packs downloaded through downloadModel() belong to the on-device recognizer, not to
+     * the default one: listen with it when the language is installed there, otherwise use the
+     * default recognizer, which goes online when it has no offline model of its own.
+     */
+    private void chooseRecognizer(String lang, int id) {
         if (!lang.isEmpty() && Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
             SpeechRecognizer device = SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
             device.checkRecognitionSupport(recognizeIntent(lang), getMainExecutor(), new RecognitionSupportCallback() {
                 @Override public void onSupportResult(RecognitionSupport support) {
                     List<String> installed = support.getInstalledOnDeviceLanguages();
-                    if (hasLanguage(installed, lang)) begin(device, recognizeIntent(findTag(installed, lang), listenContinuous), id);
-                    else { device.destroy(); begin(SpeechRecognizer.createSpeechRecognizer(MainActivity.this), recognizeIntent(lang, listenContinuous), id); }
+                    if (hasLanguage(installed, lang)) begin(id, device, true, recognizeIntent(findTag(installed, lang), listenContinuous));
+                    else { device.destroy(); begin(id, null, false, recognizeIntent(lang, listenContinuous)); }
                 }
                 @Override public void onError(int error) {
                     device.destroy();
-                    begin(SpeechRecognizer.createSpeechRecognizer(MainActivity.this), recognizeIntent(lang, listenContinuous), id);
+                    begin(id, null, false, recognizeIntent(lang, listenContinuous));
                 }
             });
-        } else begin(SpeechRecognizer.createSpeechRecognizer(this), recognizeIntent(lang, listenContinuous), id);
+        } else begin(id, null, false, recognizeIntent(lang, listenContinuous));
     }
 
-    private void begin(SpeechRecognizer next, Intent intent, int id) {
-        if (recognizer != null) recognizer.destroy();
-        if (stopRequested) { next.destroy(); recognizer = null; reply(id, "stopped", null); return; }
-        recognizer = next;
-        recognizer.setRecognitionListener(new RecognitionListener() {
-            @Override public void onReadyForSpeech(Bundle params) { reply(id, "listening", null); }
-            @Override public void onBeginningOfSpeech() { }
-            @Override public void onRmsChanged(float rms) { }
-            @Override public void onBufferReceived(byte[] buffer) { }
-            @Override public void onEndOfSpeech() { }
-            @Override public void onEvent(int type, Bundle params) { }
-            @Override public void onPartialResults(Bundle results) { reply(id, "partial", first(results)); }
-            @Override public void onResults(Bundle results) { reply(id, "result", first(results)); }
-            @Override public void onSegmentResults(Bundle results) { reply(id, "segment", first(results)); }
-            @Override public void onEndOfSegmentedSession() { reply(id, "end", null); }
-            @Override public void onError(int error) {
-                String state = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ? "nomatch"
-                    : error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ? "permission"
-                    : error == SpeechRecognizer.ERROR_NETWORK || error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
-                      || error == SpeechRecognizer.ERROR_SERVER ? "network"
-                    : Build.VERSION.SDK_INT >= 31 && (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED
-                      || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) ? "language" : "error";
-                reply(id, state, null);
-            }
-        });
+    private SpeechRecognizer newRecognizer() {
+        return listenOnDevice && Build.VERSION.SDK_INT >= 31 ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+             : SpeechRecognizer.createSpeechRecognizer(this);
+    }
+
+    private void begin(int id, SpeechRecognizer next, boolean onDevice, Intent intent) {
+        if (id != sessionId || !sessionOpen || stopRequested) {
+            if (next != null) next.destroy();
+            endSession(id, "stopped");
+            return;
+        }
+        listenOnDevice = onDevice;
+        listenIntent = intent;
+        recognizer = next != null ? next : newRecognizer();
+        recognizer.setRecognitionListener(new Listener(id, recognizer));
+        roundActive = true;
         recognizer.startListening(intent);
+    }
+
+    /** Sends the words of the phrase in progress as final. */
+    private void sendFinal(int id, String text) {
+        if (text == null || text.isEmpty()) text = pendingText;
+        pendingText = "";
+        if (text.isEmpty()) return;
+        heardAny = true;
+        reply(id, "final", text);
+    }
+
+    /** The recognizer finished a round: listen again, or end the session. */
+    private void roundEnded(int id) {
+        if (stopRequested || !listenContinuous) { endSession(id, heardAny ? "end" : "nomatch"); return; }
+        // A recognizer that stops within 2 s of the last words stopped at a short pause: listen again
+        // at once. After a longer silence the speaker is done, as in Google Translate.
+        boolean recent = lastHeard > 0 && SystemClock.elapsedRealtime() - lastHeard < 2000;
+        if (!recent || ++restarts > 100) { endSession(id, heardAny ? "end" : "nomatch"); return; }
+        final SpeechRecognizer owner = recognizer;
+        main.post(() -> {
+            if (id != sessionId || !sessionOpen || recognizer != owner) return;
+            if (stopRequested) { endSession(id, "end"); return; }
+            roundActive = true;
+            owner.startListening(listenIntent);
+        });
+    }
+
+    /** A recognizer that is still busy with its last round is cancelled and started again shortly. */
+    private void retry(int id) {
+        final SpeechRecognizer owner = recognizer;
+        roundActive = false;
+        owner.cancel();
+        main.postDelayed(() -> {
+            if (id != sessionId || !sessionOpen || recognizer != owner) return;
+            if (stopRequested) { endSession(id, "stopped"); return; }
+            if (retries >= 2) {
+                // Still failing: a new recognizer.
+                owner.destroy();
+                recognizer = newRecognizer();
+                recognizer.setRecognitionListener(new Listener(id, recognizer));
+            }
+            roundActive = true;
+            recognizer.startListening(listenIntent);
+        }, 250L * retries);
+    }
+
+    private void endSession(int id, String state) {
+        if (id != sessionId || !sessionOpen) return;
+        sendFinal(id, null);
+        sessionOpen = false;
+        if (recognizer != null) { recognizer.destroy(); recognizer = null; }
+        reply(id, state, null);
+    }
+
+    private static String errorState(int error) {
+        return error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ? "nomatch"
+            : error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ? "permission"
+            : error == SpeechRecognizer.ERROR_NETWORK || error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
+              || error == SpeechRecognizer.ERROR_SERVER ? "network"
+            : Build.VERSION.SDK_INT >= 31 && (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED
+              || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) ? "language" : "error";
+    }
+
+    private final class Listener implements RecognitionListener {
+        private final int id;
+        private final SpeechRecognizer owner;
+        Listener(int id, SpeechRecognizer owner) { this.id = id; this.owner = owner; }
+        private boolean live() { return id == sessionId && sessionOpen && owner == recognizer; }
+
+        @Override public void onReadyForSpeech(Bundle params) {
+            if (!live()) return;
+            retries = 0;
+            reply(id, "listening", null);
+        }
+        @Override public void onBeginningOfSpeech() { }
+        @Override public void onRmsChanged(float rms) { }
+        @Override public void onBufferReceived(byte[] buffer) { }
+        @Override public void onEndOfSpeech() { }
+        @Override public void onEvent(int type, Bundle params) { }
+        @Override public void onPartialResults(Bundle results) {
+            String text = first(results);
+            if (!live() || text.isEmpty()) return;
+            pendingText = text;
+            lastHeard = SystemClock.elapsedRealtime();
+            reply(id, "partial", text);
+        }
+        /** Android 13+ segmented sessions: the words up to each pause. */
+        @Override public void onSegmentResults(Bundle results) {
+            if (!live()) return;
+            String text = first(results);
+            if (!text.isEmpty()) lastHeard = SystemClock.elapsedRealtime();
+            sendFinal(id, text);
+        }
+        @Override public void onEndOfSegmentedSession() {
+            if (!live() || !roundActive) return;
+            roundActive = false;
+            sendFinal(id, null);
+            roundEnded(id);
+        }
+        @Override public void onResults(Bundle results) {
+            if (!live() || !roundActive) return;
+            roundActive = false;
+            String text = first(results);
+            if (!text.isEmpty() || !pendingText.isEmpty()) lastHeard = SystemClock.elapsedRealtime();
+            sendFinal(id, text);
+            roundEnded(id);
+        }
+        @Override public void onError(int error) {
+            if (!live()) return;
+            // A recognizer told to stop between rounds may answer with an error: the session ends.
+            if (!roundActive) { if (stopRequested) endSession(id, "stopped"); return; }
+            roundActive = false;
+            // Some recognizers send words only as partial results.
+            sendFinal(id, null);
+            if (stopRequested) { endSession(id, "stopped"); return; }
+            if ((error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY || error == SpeechRecognizer.ERROR_CLIENT) && retries < 4) {
+                retries++;
+                retry(id);
+            } else if (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) roundEnded(id);
+            else endSession(id, errorState(error));
+        }
     }
 
     private static String first(Bundle results) {
@@ -434,11 +584,13 @@ public final class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
-        if (request != MICROPHONE || listenLang == null) return;
-        String lang = listenLang;
-        listenLang = null;
-        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startListening(lang, listenId);
-        else reply(listenId, "permission", null);
+        if (request != MICROPHONE || permissionLang == null) return;
+        String lang = permissionLang;
+        permissionLang = null;
+        if (!sessionOpen) return;
+        if (results.length == 0 || results[0] != PackageManager.PERMISSION_GRANTED) endSession(sessionId, "permission");
+        else if (stopRequested) endSession(sessionId, "stopped");
+        else chooseRecognizer(lang, sessionId);
     }
 
     private void save(String name, String path, String json) {
@@ -485,7 +637,13 @@ public final class MainActivity extends Activity {
     private void notifyUser(String text) {
         runOnUiThread(() -> Toast.makeText(this, text, Toast.LENGTH_SHORT).show());
     }
+    /** Android does not let a hidden app use the microphone: finish listening with what was heard. */
+    @Override protected void onStop() {
+        requestStop();
+        super.onStop();
+    }
     @Override protected void onDestroy() {
+        main.removeCallbacksAndMessages(null);
         if (chooser != null) chooser.onReceiveValue(null);
         if (recognizer != null) recognizer.destroy();
         tts.shutdown();

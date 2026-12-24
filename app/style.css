@@ -316,7 +316,9 @@ form .mic svg{width:22px;height:22px}
 @keyframes listening{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 25%,transparent)}}
 @media(prefers-reduced-motion:reduce){.mic.listening{animation:none}}
 .tr-box{position:relative}
-.tr-box #tr-input{padding-bottom:52px}
+.tr-box #tr-input{padding-bottom:52px;padding-right:44px}
+.tr-clear{position:absolute;top:6px;right:6px;width:34px;height:34px;padding:0;border-radius:50%;background:none;color:var(--muted);font-size:24px;line-height:1}
+.tr-clear:hover{background:var(--hover);color:var(--ink)}
 .tr-tools{position:absolute;right:8px;bottom:10px;display:flex;gap:4px}
 .speech-notice{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;
   max-width:min(560px,calc(100vw - 24px));padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:12px;

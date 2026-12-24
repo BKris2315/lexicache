@@ -103,6 +103,34 @@ function googleURL(from,to,text){
   return `https://translate.google.com/?sl=${encodeURIComponent(from||"auto")}&tl=${encodeURIComponent(to)}&text=${encodeURIComponent(text)}&op=translate`
 }
 
+// Stored size of a desktop engine's models; Opus-MT counts one direction.
+function engineSize(engine,from,to){
+  const part=engine==="opus"?`/opus-mt-${from?from+"-"+to+"/":""}`:engine==="nllb"?"/nllb":"/m2m100"
+  return [...hfSizes].filter(([k])=>k.includes(part)).reduce((n,[,v])=>n+v,0)
+}
+function trStatus(offline,hf,from,to,route){
+  return offline&&from===to?"Choose two different languages.":hf?"":
+    offline&&!route?"No offline model for this pair. Switch to Online.":
+    offline&&route.some(k=>!trDownloaded.has(k))?`First use downloads ${(routeSize(route.filter(k=>!trDownloaded.has(k)))/1e6).toFixed(0)} MB${route.length>1?" (via English)":""}.`:
+    offline&&route.length>1?"Translated via English.":""
+}
+// The translator's current settings, read from the page.
+function trCurrent(){
+  const offline=localStorage.trMode!=="online"
+  const engine=offline&&DESKTOP&&ENGINES[localStorage.trEngine]?localStorage.trEngine:"bergamot"
+  const from=$("#tr-from")?.value, to=$("#tr-to")?.value
+  const route=!offline||!from?null:engine==="bergamot"?(trCatalog?trRoute(from,to):null):[from+"-"+to]
+  return {offline,engine,from,to,route}
+}
+// Opus-MT may also go through English, so either way counts.
+const modelsHere=(engine,from,to,route)=>engine==="bergamot"?route.every(k=>trDownloaded.has(k)):
+  engineSize(engine,from,to)>0||engine==="opus"&&engineSize(engine,from,"en")>0&&engineSize(engine,"en",to)>0
+// Translating as you type needs the models on the device: a first download starts only from the button.
+function canTranslateNow(){
+  const {offline,engine,from,to,route}=trCurrent()
+  return !!(offline&&route&&from!==to&&modelsHere(engine,from,to,route))
+}
+
 function showTranslate(){
   const mode=localStorage.trMode==="online"?"online":"offline"
   const offline=mode==="offline"
@@ -115,7 +143,6 @@ function showTranslate(){
   const options=(selected)=>offline?langs.map(c=>[c,languages[c]]).sort((a,b)=>a[1].localeCompare(b[1]))
     .map(([c,n])=>`<option value="${c}" ${c===selected?"selected":""}>${escapeText(n)}</option>`).join(""):languageOptions(selected)
   const route=hf?[from+"-"+to]:offline&&trCatalog?trRoute(from,to):null
-  const engineSize=e=>[...hfSizes].filter(([k])=>e==="opus"?k.includes("/opus-mt-"):k.includes(e==="nllb"?"/nllb":"/m2m100")).reduce((n,[,v])=>n+v,0)
   article.innerHTML=`<div class="row"><h2>Translate</h2>
       <div class="levels tr-mode" role="group" aria-label="Translation mode">${[["offline","Offline"],["online","Online"]].map(([id,label])=>
         `<button data-tr-mode="${id}" aria-pressed="${mode===id}" class="${mode===id?"active":""}">${label}</button>`).join("")}</div></div>
@@ -127,17 +154,15 @@ function showTranslate(){
     <div class="row tr-pair"><label>From<select id="tr-from">${options(from)}</select></label>
       <button type="button" class="swap" data-tr-swap aria-label="Swap languages">⇄</button>
       <label>To<select id="tr-to">${options(to)}</select></label></div>
-    <div class="tr-box"><textarea id="tr-input" rows="6" placeholder="Type or paste text…" lang="${from}">${escapeText(trText)}</textarea>
+    <div class="tr-box"><textarea id="tr-input" rows="6" placeholder="Type, paste or speak…" lang="${from}">${escapeText(trText)}</textarea>
+      <button type="button" class="tr-clear" data-tr-clear aria-label="Clear text" title="Clear text" ${trText?"":"hidden"}>×</button>
       <div class="tr-tools">${canListen()?`<button type="button" class="mic ${listeningNow()?"listening":""}" data-tr-mic aria-label="Speak" title="Speak">${micIcon}</button>`:""}
       ${canSpeak()?`<button type="button" class="speak" data-tr-say="input" aria-label="Listen" title="Listen">${speakerIcon}</button>`:""}</div></div>
     <div class="row tr-actions">${offline?`<button class="primary" data-tr-go ${route&&from!==to?"":"disabled"}>Translate</button>`:
       `<a class="button primary" id="tr-google" target="_blank" rel="noopener noreferrer" href="${escapeText(googleURL(from,to,trText))}">Open in Google Translate ↗</a>`}
-      <small id="tr-status" role="status" class="muted">${offline&&from===to?"Choose two different languages.":hf?"":
-        offline&&!route?"No offline model for this pair. Switch to Online.":
-        offline&&route.some(k=>!trDownloaded.has(k))?`First use downloads ${(routeSize(route.filter(k=>!trDownloaded.has(k)))/1e6).toFixed(0)} MB${route.length>1?" (via English)":""}.`:
-        offline&&route.length>1?"Translated via English.":""}</small></div>
+      <small id="tr-status" role="status" class="muted">${trStatus(offline,hf,from,to,route)}</small></div>
     ${offline?`<div id="tr-output" class="tr-output" lang="${to}" aria-live="polite">${escapeText(trResult)}</div>
-      ${trResult?`<div class="row"><button data-tr-copy>Copy</button>${speakButton(trResult,to,"Listen to the translation")}</div>`:""}`:""}`}
+      <div class="row" id="tr-result-tools">${resultTools(to)}</div>`:""}`}
     ${hf?`<section><h3>Downloaded</h3>${engineSize(engine)?`<div class="resource row"><span>${escapeText(ENGINES[engine].label)} · ${(engineSize(engine)/1e6).toFixed(0)} MB</span>
         <button data-tr-remove-engine="${engine}">Remove</button></div>`:'<p class="muted">Nothing yet.</p>'}
       <small>Runtime: <a href="https://github.com/huggingface/transformers.js" target="_blank" rel="noopener noreferrer">Transformers.js ↗</a> · Apache-2.0 · models from <a href="https://huggingface.co/Xenova" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></small></section>`:
@@ -149,7 +174,62 @@ function showTranslate(){
       <small>Engine and models: <a href="https://github.com/mozilla/translations" target="_blank" rel="noopener noreferrer">Firefox Translations ↗</a> by Mozilla · MPL-2.0${trCatalog?` · list from ${escapeText(trCatalog.date)} · <button class="link" data-tr-catalog>Refresh</button>`:""}</small></section>`:""}`
 }
 
-let trBefore=null, trText="", trResult="", trDownloaded=new Set(), trSizes=new Map(), hfSizes=new Map()
+let trText="", trResult="", trDownloaded=new Set(), trSizes=new Map(), hfSizes=new Map()
+let trAgain=false, trTimer=0, trGeneration=0
+const resultTools=to=>trResult?`<button data-tr-copy>Copy</button>${speakButton(trResult,to,"Listen to the translation")}`:""
+// Shows the translation without redrawing the page, so typing and voice input go on undisturbed.
+function showResult(){
+  const out=$("#tr-output"), tools=$("#tr-result-tools")
+  if(out)out.textContent=trResult
+  if(tools)tools.innerHTML=resultTools($("#tr-to")?.value)
+}
+// After any change to the text: the clear button, the Google link, and translation as you type.
+function textChanged(){
+  const clear=$("[data-tr-clear]")
+  if(clear)clear.hidden=!trText
+  const link=$("#tr-google")
+  if(link)link.href=googleURL($("#tr-from").value,$("#tr-to").value,trText)
+  clearTimeout(trTimer)
+  if(!trText.trim()){
+    trGeneration++
+    if(trResult){trResult="";showResult()}
+    return
+  }
+  if(canTranslateNow())trTimer=setTimeout(runTranslation,450)
+}
+
+// Voice typing. A phrase goes after the text that was in the box when it began; its partial
+// results replace each other until the phrase is final. When the user edits or clears the box
+// mid-phrase, the words heard so far belong to the edit: later results of the phrase skip them.
+const dictation={base:null,phrase:"",skip:0}
+const wordsOf=text=>String(text||"").trim().split(/\s+/).filter(Boolean)
+function dictate(text,partial){
+  const box=$("#tr-input")
+  const phrase=wordsOf(text).slice(dictation.skip).join(" ")
+  if(dictation.base===null)dictation.base=box?box.value:trText
+  const base=dictation.base
+  trText=!phrase?base:!base||/\s$/.test(base)?base+phrase:base+" "+phrase
+  dictation.phrase=phrase
+  if(!partial)Object.assign(dictation,{base:null,phrase:"",skip:0})
+  if(box){box.value=trText;box.scrollTop=box.scrollHeight}
+  textChanged()
+}
+// The phrase in progress now belongs to the text in the box.
+function keepPhrase(){
+  dictation.skip+=wordsOf(dictation.phrase).length
+  dictation.base=null
+  dictation.phrase=""
+}
+function clearTranslator(){
+  keepPhrase()
+  stopSpeaking()
+  trText="";trResult=""
+  const box=$("#tr-input")
+  if(box){box.value="";if(!speechActive())box.focus()}
+  showResult()
+  textChanged()
+}
+
 async function refreshDownloaded(){
   const files=await modelStore("getAll").catch(()=>[])
   trDownloaded=new Set(); trSizes=new Map(); hfSizes=new Map()
@@ -162,50 +242,61 @@ async function refreshDownloaded(){
   }
 }
 
-async function runTranslation(button){
-  if(trBusy)return
-  const from=$("#tr-from").value, to=$("#tr-to").value, text=$("#tr-input").value
-  const engine=DESKTOP&&localStorage.trMode!=="online"&&ENGINES[localStorage.trEngine]?localStorage.trEngine:"bergamot"
-  const route=engine==="bergamot"?trRoute(from,to):[from+"-"+to]
+// Translates the text in the box. A change while translating runs it again afterwards.
+async function runTranslation(){
+  if(trBusy){trAgain=true;return}
+  const {engine,from,to,route}=trCurrent(), text=trText
   if(!route||!text.trim()||from===to)return
-  trBusy=true; button.disabled=true
+  const generation=trGeneration
+  const say=t=>{const s=$("#tr-status");if(s)s.textContent=t}
+  trBusy=true
+  // "Translating…" only when it takes a moment, so typing does not make the line flicker.
+  const slow=setTimeout(()=>say("Translating…"),400)
   try{
-    const say=t=>{const s=$("#tr-status");if(s)s.textContent=t}
+    const before=modelsHere(engine,from,to,route)
     // Paragraph by paragraph, so line breaks survive.
     const parts=text.split(/(\n+)/)
     const texts=parts.filter((p,i)=>i%2===0&&p.trim())
     let out=[]
     if(engine!=="bergamot")out=texts.length?await hfTranslate(engine,from,to,texts,say):[]
     else{
-      say("Starting the translation engine…")
+      if(!trReady)say("Starting the translation engine…")
       await startEngine()
       await prepareRoute(route,(key,n,total)=>{const [a,b]=key.split("-");say(`Downloading ${languages[a]} → ${languages[b]}: ${(n/1e6).toFixed(0)} of ${(total/1e6).toFixed(0)} MB…`)})
-      say("Translating…")
       out=texts.length?await callWorker({type:"translate",keys:route,texts}):[]
     }
+    clearTimeout(slow)
+    // Cleared, or the languages changed, while translating.
+    if(generation!==trGeneration||$("#tr-from")?.value!==from||$("#tr-to")?.value!==to)return
     let k=0
     trResult=parts.map((p,i)=>i%2===1||!p.trim()?p:out[k++]).join("")
-    trText=text
-    await refreshDownloaded()
-    render()
+    showResult()
+    if(trText!==text)trAgain=true
+    if(!before){await refreshDownloaded();render()}
+    else say(trStatus(true,engine!=="bergamot",from,to,route))
     if(engine!=="bergamot"&&hfStoreFailed){hfStoreFailed=false;say("Translated, but the model could not be stored on this device, so it will download again next time. Free some space or remove other downloads.")}
-  }catch(error){const s=$("#tr-status");if(s)s.textContent="Could not translate. "+error.message}
-  finally{trBusy=false;if(button.isConnected)button.disabled=false}
+  }catch(error){say("Could not translate. "+error.message)}
+  finally{
+    clearTimeout(slow)
+    trBusy=false
+    if(trAgain){trAgain=false;if(trText.trim()&&canTranslateNow())runTranslation()}
+  }
 }
 
 document.addEventListener("input",event=>{
   if(event.target.id!=="tr-input")return
+  keepPhrase()
   trText=event.target.value
-  const link=$("#tr-google")
-  if(link)link.href=googleURL($("#tr-from").value,$("#tr-to").value,trText)
+  textChanged()
 })
 document.addEventListener("change",event=>{
-  if(event.target.id==="tr-engine"){localStorage.trEngine=event.target.value;trResult="";render();return}
+  if(event.target.id==="tr-engine"){localStorage.trEngine=event.target.value;trResult="";render();textChanged();return}
   if(event.target.id==="tr-from"||event.target.id==="tr-to"){
     localStorage.trFrom=$("#tr-from").value
     localStorage.trTo=$("#tr-to").value
     trResult=""
     render()
+    textChanged()
   }
 })
 document.addEventListener("keydown",event=>{
@@ -215,22 +306,19 @@ document.addEventListener("click",async event=>{
   const button=event.target.closest("button")
   if(!button||page!=="Translate")return
   const d=button.dataset
-  if(d.trMode){localStorage.trMode=d.trMode;trResult="";render()}
-  else if(d.trSwap!==undefined){localStorage.trFrom=$("#tr-to").value;localStorage.trTo=$("#tr-from").value;trText=trResult||trText;trResult="";render()}
-  else if(d.trGo!==undefined)runTranslation(button)
+  if(d.trMode){localStorage.trMode=d.trMode;trResult="";render();textChanged()}
+  else if(d.trSwap!==undefined){
+    localStorage.trFrom=$("#tr-to").value;localStorage.trTo=$("#tr-from").value
+    keepPhrase();trText=trResult||trText;trResult="";render();textChanged()
+  }
+  else if(d.trGo!==undefined){clearTimeout(trTimer);runTranslation()}
+  else if(d.trClear!==undefined)clearTranslator()
   else if(d.trSay!==undefined)speak($("#tr-input").value,$("#tr-from").value,button)
   else if(d.trMic!==undefined){
     const say=t=>{const s=$("#tr-status");if(s)s.textContent=t}
-    // A new session starts from what is typed now; a tap while listening stops it.
-    if(!listeningNow())trBefore=null
-    listen($("#tr-from").value,button,(text,partial)=>{
-      const box=$("#tr-input");if(!box)return
-      // Spoken text is added after what is already typed.
-      if(trBefore===null)trBefore=box.value?box.value.replace(/\s*$/," "):""
-      box.value=trBefore+text;trText=box.value
-      box.dispatchEvent(new Event("input",{bubbles:true}))
-      if(!partial)trBefore=null
-    },say,true)
+    // A tap while listening stops; the words still on their way are added when they arrive.
+    // Once no session is left, a phrase that never became final stays as it is.
+    listen($("#tr-from").value,button,dictate,say,true).then(()=>{if(!speechActive())Object.assign(dictation,{base:null,phrase:"",skip:0})})
   }
   else if(d.trCopy!==undefined)navigator.clipboard?.writeText(trResult)
   else if(d.trCatalog!==undefined){

@@ -18,6 +18,7 @@ jobs:
           python3 package_packs.py
           node tests/formats.mjs
           node tests/anki.mjs
+          node tests/voice_typing.mjs
           python3 package_linux.py
           xvfb-run -a /usr/bin/python3 -m tests.linux_smoke --packaged
       - uses: actions/upload-artifact@v4
