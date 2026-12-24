@@ -307,17 +307,24 @@ async function listen(lang,button,done,say,continuous=false){
     // Android 13+ keeps one session and sends a "segment" at every pause, then "end" after a long
     // silence. Older phones end at the first pause: each phrase is added and listening starts
     // again, until a tap or a pause in which nothing is heard.
+    const log=[]
     for(let round=0;round<30;round++){
-      let heard=""
+      let heard="", spoke=false
       result=await androidCall("listen",lang||"",data=>{
         if(data.state==="partial"&&data.text){heard=data.text;done(data.text,true)}
-        if(data.state==="segment"){heard="";if(data.text){done(data.text);any=true}}
+        if(data.state==="segment"){heard="";if(data.text){done(data.text);any=spoke=true}}
+        if(data.state!=="partial"&&data.state!=="listening")log.push(data.state)
       },continuous)
       // Some recognizers send the words only as partial results.
-      if((result.state==="result"||result.state==="nomatch")&&!result.text&&heard)Object.assign(result,{state:"result",text:heard})
-      if(result.state==="result"&&result.text){done(result.text);any=true}
-      if(!continuous||session.stopped||result.state!=="result")break
+      if((result.state==="result"||result.state==="nomatch"||result.state==="end")&&!result.text&&heard){
+        done(heard);any=spoke=true
+        if(result.state!=="end")Object.assign(result,{state:"result",text:heard})
+      }else if(result.state==="result"&&result.text){done(result.text);any=spoke=true}
+      // A session that ends by itself after speech (some recognizers end segmented sessions at the
+      // first short pause) starts again; a tap or a round with nothing heard ends listening.
+      if(!continuous||session.stopped||!spoke||!["result","end"].includes(result.state))break
     }
+    try{localStorage.speechLog=`${new Date().toLocaleString()} · ${lang||"default"} · ${log.join(", ")||"no answer"}`}catch{}
     if(result.state==="end"||result.state==="stopped")result.state=any?"result":"nomatch"
     if(session.stopped&&result.state==="nomatch")result.state="result"
     speechSession=null
@@ -359,7 +366,8 @@ function speechPanel(){
     return `<section class="speech-panel"><h2>Speech</h2>
       <p>Listening and voice input use your phone's own voices and speech recognition. Download each language you use so both work offline.</p>
       <div id="speech-status">${codes.map(c=>`<div class="row resource" data-speech-lang="${c}"><span>${escapeText(languages[c])}</span><small class="muted">Checking…</small></div>`).join("")}</div>
-      <div class="row"><button data-speech-voices>Text-to-speech settings</button></div></section>`
+      <div class="row"><button data-speech-voices>Text-to-speech settings</button></div>
+      ${localStorage.speechLog?`<small class="muted">Last voice input: ${escapeText(localStorage.speechLog)}</small>`:""}</section>`
   }
   if(!DESKTOP)return ""
   const engine=speechEngine(), size=whisperSize()
