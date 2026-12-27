@@ -158,7 +158,42 @@ python3 -m unittest discover -s tests
 
 All shown fields are required except title, a short name for the Source menu; without it the source text is shown. Use 1–1,000 lessons per file. Each lesson needs a level from A1, A2, B1, B2, C1 and C2, a title, a compact summary, an example, a translation string, a detailed explanation and an HTTPS citation. The translation string can be empty, for example for English. Other strings must be nonblank. Put the rule and core exception in the summary. Use detail for a worked explanation suitable for a first encounter. Cite a stable revision where possible.
 
-Lessons appear in Grammar under their language and level. Choose **Source** to read one pack, the built-in guide or all of them together; each level shows how many lessons the chosen source has. An imported file becomes a new source for its language. The title, summary and example are immediately visible. Detail is shown under Step by step. Multiple files can add lessons to a level. Repeated titles are not used to overwrite built-in content. Level assignments are editorial suggestions.
+A longer topic can use `sections` instead of `example`, `translation` and `detail`:
+
+```json
+{
+  "version": 2,
+  "kind": "grammar",
+  "title": "Example reference grammar",
+  "lang": "de",
+  "source": "Example grammar contributors",
+  "license": "CC BY-SA 4.0",
+  "lessons": [
+    {
+      "category": "Pronouns",
+      "level": "A1",
+      "title": "Personal pronouns in the Akkusativ",
+      "summary": "The direct object takes the Akkusativ form: mich, dich, ihn, sie, es, uns, euch, sie, Sie.",
+      "url": "https://example.org/grammar/pronouns",
+      "sections": [
+        {
+          "heading": "The forms",
+          "table": {"head": ["", "Nominativ", "Akkusativ"], "rows": [["I", "ich", "mich"], ["you", "du", "dich"]]}
+        },
+        {
+          "heading": "Watch out",
+          "text": "Only some pronouns change:\n• er becomes **ihn**\n• sie and es stay the same",
+          "examples": [["Er sieht **mich**.", "He sees me."]]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Each section has a heading and at least one of `text`, `table` and `examples`. In text, a line break starts a new paragraph, lines that begin with "• " form a list, and **double asterisks** mark bold, which also works in table cells and examples. A table has a `head` row and `rows` with the same number of cells, plus an optional `caption`. Examples are pairs of a sentence and its translation. An optional `category`, such as "Verbs and tenses", groups topics on the Grammar page. Set `"original": true` when the topic was written for the pack rather than adapted; `url` then points to related reading.
+
+Lessons appear in Grammar under their language, as titles that open when tapped. **All** lists every level, grouped by category, or by source for lessons without one; a level button shows only that level. Choose **Source** to read one pack, the built-in guide or all of them together; each level shows how many lessons the chosen source has. An imported file becomes a new source for its language. Search looks through every part of a lesson, including tables. Multiple files can add lessons to a level. Repeated titles are not used to overwrite built-in content. Level assignments are editorial suggestions.
 
 ## Version 2 · Thesaurus
 

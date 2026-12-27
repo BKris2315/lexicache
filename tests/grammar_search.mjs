@@ -106,6 +106,11 @@ const PACK={version:1,kind:"grammar",lang:"es",id:"zz-search-test",title:"Search
   {level:"A2",title:"Hidden detail",summary:"Nothing in the summary.",example:"Cuatro",translation:"Four",detail:"Only the qzvdeep word lives in the steps."},
   {level:"B1",title:"Accents",summary:"Ella qzvestá en casa.",example:"Cinco",translation:"Five",detail:"Nothing special here."},
   {level:"C2",title:"Markup",summary:"Write qzvtag <i>literal</i> as text.",example:"Seis",translation:"Six",detail:"Nothing special here."},
+  // The structured format: sections with a table, a list and examples with **bold**.
+  {level:"B1",title:"Structured",category:"Pronouns",summary:"Sections test.",sections:[
+    {heading:"A table",table:{head:["","Form"],rows:[["one","qzvcell"]]}},
+    {heading:"A list",text:"Intro line.\n• first qzvlist\n• second"},
+    {heading:"Examples",examples:[["Ich mach**e** qzvbold.","I do."]]}]},
 ]}
 
 // Opens the app in a fresh browser context on the Spanish grammar page, with the test pack added.
@@ -138,11 +143,11 @@ async function openApp(storage){
     source:k=>ev(`{const s=document.querySelector("#grammar-source");s.value=${JSON.stringify(k)};s.dispatchEvent(new Event("change",{bubbles:true}))};1`),
     value:()=>ev(`document.querySelector("#grammar-search").value`),
     status:()=>ev(`document.querySelector("#grammar-results [role=status]")?.textContent??null`),
-    titles:()=>ev(`[...document.querySelectorAll("#grammar-results .lesson h2")].map(h=>h.textContent)`),
+    titles:()=>ev(`[...document.querySelectorAll("#grammar-results .lesson .lesson-title")].map(h=>h.textContent)`),
     tags:()=>ev(`[...document.querySelectorAll("#grammar-results .lesson")].map(s=>s.querySelector(".lesson-level")?.textContent??null)`),
     marks:()=>ev(`[...document.querySelectorAll("#grammar-results mark")].map(m=>m.textContent)`),
-    // For each shown lesson: its title and whether its step-by-step detail is open.
-    opened:()=>ev(`Object.fromEntries([...document.querySelectorAll("#grammar-results .lesson")].map(s=>[s.querySelector("h2").textContent,s.querySelector("details").open]))`),
+    // For each shown lesson: its title and whether the topic is open.
+    opened:()=>ev(`Object.fromEntries([...document.querySelectorAll("#grammar-results .lesson")].map(s=>[s.querySelector(".lesson-title").textContent,s.open]))`),
     levelButtons:()=>ev(`document.querySelectorAll("#grammar-results [data-level]").length`),
   }
   return app
@@ -160,11 +165,12 @@ try{
   // ===== No query: the level view =====
   console.log("Level view")
   check("search box shown",await a.ev(`!!document.querySelector("#grammar-search")`),true)
-  check("six level buttons",await a.levelButtons(),6)
+  check("All plus six level buttons",await a.levelButtons(),7)
   check("C1 lesson of the pack listed",(await a.titles()).includes("Qzvword in the title"),true)
   check("other levels not listed",(await a.titles()).includes("Plain lesson"),false)
   check("no status line",await a.status(),null)
-  check("no level tags",(await a.tags()).every(t=>t===null),true)
+  check("level tag on every topic",(await a.tags()).every(t=>t==="C1"),true)
+  check("topics closed",Object.values(await a.opened()).every(o=>!o),true)
   check("no marks",await a.marks(),[])
 
   // ===== Searching all sources =====
@@ -176,7 +182,7 @@ try{
   check("level tag on each result",await a.tags(),["C1","A1","B2"])
   check("plural status",await a.status(),"3 lessons mention “qzvword”.")
   check("matched word marked",(await a.marks()).every(m=>m.toLowerCase()==="qzvword")&&(await a.marks()).length>=3,true)
-  check("detail closed when match is elsewhere",await a.opened(),{"Qzvword in the title":false,"Early lesson":false,"Plain lesson":false})
+  check("topic opens when the match is inside it, not for a title match",await a.opened(),{"Qzvword in the title":false,"Early lesson":true,"Plain lesson":true})
 
   await a.type("QZVWORD")
   check("case ignored",await a.titles(),["Qzvword in the title","Early lesson","Plain lesson"])
@@ -190,7 +196,16 @@ try{
   check("singular status, query trimmed",await a.status(),"1 lesson mentions “qzvdeep”.")
   check("detail-only match found",await a.titles(),["Hidden detail"])
   check("detail opened for a detail-only match",await a.opened(),{"Hidden detail":true})
-  check("mark inside the detail",await a.ev(`[...document.querySelectorAll("#grammar-results details mark")].map(m=>m.textContent)`),["qzvdeep"])
+  check("mark inside the detail",await a.ev(`[...document.querySelectorAll("#grammar-results .lesson-section mark")].map(m=>m.textContent)`),["qzvdeep"])
+
+  await a.type("qzvcell")
+  check("a table cell matches",await a.titles(),["Structured"])
+  check("mark inside the table",await a.ev(`[...document.querySelectorAll("#grammar-results .grammar-table td mark")].map(m=>m.textContent)`),["qzvcell"])
+  await a.type("qzvlist")
+  check("list items rendered and marked",await a.ev(`[...document.querySelectorAll("#grammar-results .lesson-section li")].map(li=>li.innerHTML)`),["first <mark>qzvlist</mark>","second"])
+  await a.type("mache qzvbold")
+  check("a word with a bold ending is found",await a.titles(),["Structured"])
+  check("bold kept and the whole word marked",await a.ev(`document.querySelector("#grammar-results .example").innerHTML.includes("<mark>mach</mark><strong><mark>e</mark></strong>")`),true)
 
   await a.type("qzvesta")
   check("accents ignored",await a.titles(),["Accents"])
@@ -244,10 +259,10 @@ try{
   check("Enter keeps the query",await a.value(),"qzvword")
   await a.key("Escape")
   check("Escape clears the box",await a.value(),"")
-  check("Escape brings back the level view",await a.levelButtons(),6)
+  check("Escape brings back the level view",await a.levelButtons(),7)
   check("no status after Escape",await a.status(),null)
   await a.type("   ")
-  check("spaces only is no search",[await a.levelButtons(),await a.status()],[6,null])
+  check("spaces only is no search",[await a.levelButtons(),await a.status()],[7,null])
 
   // ===== Language change =====
   console.log("Language change")

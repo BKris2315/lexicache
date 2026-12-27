@@ -46,7 +46,7 @@ const fold = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").t
 const saved = new Set(JSON.parse(localStorage.folioSaved || "[]"))
 let page="Dictionary", tab="Meanings", selected, matches=[], entries=[], packs=[], message=""
 let grammarLang=localStorage.grammarLang || "es"
-let level=localStorage.grammarLevel || "A1"
+let level=localStorage.grammarLevel || "all"
 // The grammar search; it stays when you switch language or source.
 let grammarQuery=""
 const input=$("input"), language=$("#source"), target=$("#target"), article=$("article")
@@ -138,7 +138,7 @@ function render(){
     let source=(JSON.parse(localStorage.grammarSources||"{}"))[lang]||"all"
     if(!sources.some(([k])=>k===source))source="all"
     article.innerHTML=`<h2>${languages[lang]} grammar</h2>
-      <p class="muted">Choose a source and a level, or search every level. Review each rule or open the step-by-step explanation.</p>
+      <p class="muted">Tap a topic to open it. Narrow the list by source or level, or search every topic.</p>
       <div class="row grammar-tools"><label class="grammar-source">Source<select id="grammar-source">${sources.map(([k,t])=>
         `<option value="${escapeText(k)}" ${k===source?"selected":""}>${escapeText(t)}</option>`).join("")}</select></label>
         <label class="grammar-search">Search<input id="grammar-search" type="search" value="${escapeText(grammarQuery).replaceAll('"',"&quot;")}"
@@ -158,7 +158,8 @@ function render(){
   if(page==="Dictionary" && !packs.length && matches.length<20)
     aside.insertAdjacentHTML("beforeend",'<button class="library-link" data-page="Packs">Add definitions →</button>')
   const e=selected, isSaved=saved.has(e.key)
-  const formsTab=e.pos==="verb"?"Conjugation":"Forms"
+  lendForms(e)
+  const formsTab=formsTitle(e)
   const tabs=["Meanings",...(Object.keys(e.forms).length?[formsTab]:[]),"Grammar"]
   const hits=Object.entries(e.forms).filter(([,words])=>words.some(w=>fold(w)===fold(input.value)))
   article.innerHTML=`
@@ -204,6 +205,19 @@ new MutationObserver(()=>requestAnimationFrame(()=>{
     if(Math.abs(y-lastY)>6)lastY=y
   },{passive:true})
 }
+// When the keyboard opens, Android shrinks the page and scrolls the focused field into view, but
+// only to the top edge, where the sticky header covers it. Move it to just below the header.
+function keepFieldInView(){
+  const field=document.activeElement
+  if(!field?.matches("input:not([type=checkbox]):not([type=radio]),textarea,select"))return
+  // The header's height, not its position, so a header still sliding back in counts as shown.
+  const header=$("header"), covered=header.classList.contains("tucked")?0:header.offsetHeight
+  const top=field.getBoundingClientRect().top
+  if(top<covered+8)scrollBy(0,top-covered-12)
+}
+document.addEventListener("focusin",()=>setTimeout(keepFieldInView,300))
+addEventListener("resize",()=>setTimeout(keepFieldInView,100))
+window.visualViewport?.addEventListener("resize",()=>setTimeout(keepFieldInView,100))
 function online(word){
   return word?`<a target="_blank" rel="noopener noreferrer" href="https://en.wiktionary.org/wiki/${encodeURIComponent(word)}">Open Wiktionary ↗</a>`:""
 }
@@ -218,7 +232,7 @@ function notes(e){
   const wordNotes={
     "es/andar":["The irregular stem of andar","Use anduv- in the preterite. The endings carry no written accent.","Anduvimos hasta el puerto.","We walked to the port."],
     "es/ir":["Ir or ser?","Both verbs use fui, fuiste, fue, fuimos, fuisteis and fueron. A destination often signals ir.","Fui a Madrid. Fui profesor.","I went to Madrid. I was a teacher."],
-    "de/gehen":library.de.A2[0],
+    "de/gehen":["Perfect tense with sein","Many verbs of movement to a destination take sein in the perfect. Put the participle at the end of the main clause.","Ich bin nach Hause gegangen.","I went home."],
     "en/go":["Went or gone?","Went is the simple past. Use gone after have, has or had.","She went home. She has gone home."],
     "hu/erdő":library.hu.A1[0]
   }
@@ -229,7 +243,7 @@ function notes(e){
 }
 function meanings(e){
   return translations(e)+meaningSection(e)+e.senses.map((sense,i)=>`<section class="meaning"><span class="number">${i+1}</span><div>${escapeText(sense)}${e.examples?.[i]?example(e.examples[i]):""}</div></section>`).join("")+thesaurus(e)+
-    (e.related?`<div class="meta">Related ${e.related.map(w=>`<button class="pill" data-word="${w}">${w}</button>`).join("")}</div>`:"")
+    (e.related?`<div class="meta">Related ${e.related.map(w=>`<button class="pill" data-word="${w}">${w}</button>`).join("")}</div>`:"")+formsSection(e)
 }
 function formLabel(e,label,words){
   if(e.pack)return describeForm(e,label)
@@ -237,9 +251,46 @@ function formLabel(e,label,words){
   const people=e.lang==="es"?["yo","tú","él/ella/usted","nosotros","vosotros","ellos/ustedes"]:["ich","du","er/sie/es","wir","ihr","sie/Sie"]
   return label+" · "+people.filter((_,i)=>fold(words[i])===fold(input.value)).join(", ")
 }
+// Words from a translation pack have no forms. The definition packs that ship with the app do:
+// the first time such a word is opened, the pack for its language loads once, without being
+// installed, and lends the word the forms of its entry with the most of them (the verb comer,
+// not the noun el comer).
+const bundledForms=new Map()
+function bundledFormsFor(lang){
+  if(!bundledForms.has(lang)){
+    const pack=catalog.find(p=>p.lang===lang&&p.path)
+    bundledForms.set(lang,!pack?Promise.resolve(null):readPack(pack.path).then(blob=>blob.text()).then(text=>{
+      const best=new Map(), alias=new Map()
+      for(const entry of JSON.parse(text).entries){
+        const n=Object.keys(entry.forms||{}).length
+        if(n&&n>(best.get(entry.word)?.n||0))best.set(entry.word,{n,pos:entry.pos,forms:entry.forms})
+      }
+      // Other infinitives of an entry, such as vestirse under vestir, find it too.
+      for(const [word,hit] of best)for(const other of hit.forms.infinitive||[])
+        if(other!==word&&!best.has(other)&&!alias.has(other))alias.set(other,hit)
+      return {name:pack.name,best,alias}
+    }).catch(()=>null))
+  }
+  return bundledForms.get(lang)
+}
+function lendForms(e){
+  if(Object.keys(e.forms).length||e.formsTried)return
+  e.formsTried=true
+  bundledFormsFor(e.lang).then(found=>{
+    const hit=found?.best.get(e.word)||found?.alias.get(e.word)
+    if(!hit)return
+    Object.assign(e,{forms:hit.forms,formsPos:hit.pos,formsFrom:found.name})
+    if(selected===e)render()
+  })
+}
+const formsTitle=e=>(e.formsPos||e.pos)==="verb"?"Conjugation":"Forms"
+// The forms again at the end of Meanings, below the synonyms and antonyms.
+const formsSection=e=>Object.keys(e.forms).length?`<section class="forms-inline"><h2>${formsTitle(e)}</h2>${formTable(e)}</section>`:""
 function formTable(e){
   const people=e.lang==="es"?["yo","tú","él / ella / usted","nosotros/as","vosotros/as","ellos / ellas / ustedes"]:["ich","du","er / sie / es","wir","ihr","sie / Sie"]
   const highlight=w=>fold(w)===fold(input.value)?`<mark>${escapeText(w)}</mark>`:escapeText(w)
+  if(e.formsFrom)return inflectionTables(e,highlight)+
+    `<p class="muted forms-credit">Forms from the ${escapeText(e.formsFrom)} included with LexiCache, adapted from ${online(e.word)} by Wiktionary contributors via <a href="https://kaikki.org/dictionary/">Kaikki</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>`
   if(e.pack)return inflectionTables(e,highlight)
   return Object.entries(e.forms).map(([label,words])=>!e.pack&&words.length===6?
     `<section><h2>${label}</h2><table>${words.map((w,i)=>`<tr><td>${people[i]}</td><td>${highlight(w)}</td></tr>`).join("")}</table></section>`:
@@ -321,9 +372,20 @@ async function install(blob,name){
 document.addEventListener("input",event=>{
   if(event.target.id!=="grammar-search")return
   grammarQuery=event.target.value
+  showGrammarResults()
+  suggestGrammar(event.target)
+})
+function showGrammarResults(){
   const box=$("#grammar-results")
   if(box)box.innerHTML=grammarResults(grammarLang,$("#grammar-source").value,grammarQuery)
-})
+}
+// A chosen suggestion becomes the search.
+function setGrammarQuery(value){
+  const field=$("#grammar-search")
+  if(field)field.value=value
+  grammarQuery=value
+  showGrammarResults()
+}
 document.addEventListener("keydown",event=>{
   if(event.target.id!=="grammar-search")return
   if(event.key==="Enter"){event.preventDefault();event.target.blur()}
@@ -416,7 +478,7 @@ document.addEventListener("click",async event=>{
     await refresh()
   }
 })
-input.oninput=()=>search()
+input.oninput=()=>{search();suggestWords()}
 language.onchange=target.onchange=()=>setPair(language.value,target.value)
 // Voice input fills the search box; the result is looked up straight away.
 if(canListen()){

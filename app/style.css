@@ -130,18 +130,38 @@ mark{background:var(--mark);color:var(--mark-ink)}
 .levels{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
 .levels button{border:1px solid var(--line);flex:1;padding:8px 4px;min-width:0;white-space:nowrap;flex-direction:column;gap:0;line-height:1.2}
 .levels .active{color:white;background:var(--green)}
-.lesson{border-top:1px solid var(--line);padding:16px 0}
-.lesson summary{cursor:pointer;font:21px/1.4 Georgia,serif}
-.lesson summary::marker{color:var(--green);font-size:15px}
-.lesson p{max-width:62ch}
 .library-link{margin-top:20px;background:var(--mint);color:var(--green)}
 #theme{border:1px solid var(--line);padding:10px;color:var(--green)}
 nav{margin-left:auto;margin-right:22px}
 form[hidden]+#layout{margin-top:28px}
-.lesson h2{font-size:23px}
-.lesson summary{font:600 15px system-ui;color:var(--green);padding:12px 0}
-.lesson details{margin-top:12px;background:var(--mint);border-radius:12px;padding:0 16px}
-.lesson details p{line-height:1.75;padding-bottom:16px;margin:0}
+/* Grammar topics: a list of titles that open into sections, tables and examples. */
+.grammar-group>h3{margin:26px 0 4px;font:600 13px system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lesson{border-top:1px solid var(--line)}
+.lesson>summary{display:flex;align-items:baseline;gap:12px;cursor:pointer;padding:14px 0;list-style:none}
+.lesson>summary::-webkit-details-marker{display:none}
+.lesson>summary::before{content:"›";flex:none;width:14px;color:var(--green);font:600 20px/1 system-ui;transition:transform .15s}
+.lesson[open]>summary::before{transform:rotate(90deg)}
+.lesson-title{flex:1;font:20px/1.35 Georgia,serif}
+.lesson-body{padding:0 0 18px 26px}
+.lesson-body p,.lesson-body li{max-width:64ch;line-height:1.65}
+.lesson-summary{background:var(--mint);border-radius:12px;padding:2px 16px;margin-bottom:6px}
+.lesson-summary p{margin:12px 0}
+.lesson-section{margin-top:18px}
+.lesson-section h4{margin:0 0 6px;font:650 16px system-ui;color:var(--green)}
+.lesson-section p{margin:6px 0}
+.lesson-section ul{margin:6px 0;padding-left:20px}
+.lesson-section .example{margin-top:8px}
+.lesson-credit{display:block;margin-top:18px;color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:10px 0 4px;-webkit-overflow-scrolling:touch}
+.grammar-table{border-collapse:collapse;font-size:15px;min-width:min(100%,360px)}
+.grammar-table th,.grammar-table td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;overflow-wrap:normal}
+/* Words in a table break only at spaces; a wide table scrolls sideways instead. */
+@media(max-width:560px){.lesson-body{padding-left:0}.grammar-table{font-size:14px}.grammar-table th,.grammar-table td{padding:5px 7px}}
+.grammar-table thead th{background:var(--mint);color:var(--green);font-weight:650}
+.grammar-table tbody th{font-weight:600;color:var(--muted)}
+.grammar-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--mint) 35%,transparent)}
+.grammar-table strong,.lesson-body strong{color:var(--green)}
+.table-caption{font-size:14px;color:var(--muted)}
 .pack-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
 .pack-list section{border:1px solid var(--line);padding:20px;border-radius:14px}
 .pack-list p{margin:8px 0 16px}
@@ -207,7 +227,15 @@ a.button.primary{color:var(--on-accent)}
 .grammar-search{display:grid;gap:4px;flex:2 1 240px;font-size:14px;color:var(--muted)}
 #grammar-search{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:16px;color:var(--ink);background:var(--surface)}
 #grammar-search:focus{outline:none;border-color:var(--green)}
-.lesson-level{display:inline-block;font-size:12px;font-weight:600;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-bottom:4px}
+/* Suggestions under a search box while typing (suggest.js). */
+form[role=search],.grammar-search{position:relative}
+.suggestions{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:25;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 10px 28px #0000002e;padding:4px;max-height:min(50vh,340px);overflow-y:auto;text-align:left}
+.suggestions [role=option]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink);font-size:16px}
+.suggestions [role=option]:hover,.suggestions [aria-selected=true]{background:var(--mint)}
+.suggestions small{flex:none;color:var(--muted);font-size:12px}
+.suggestions mark{background:none;color:var(--green);font-weight:700}
+.lesson-level{flex:none;font:600 12px system-ui;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
 .levels button small{display:block;font-size:11px;font-weight:500;color:inherit;opacity:.75}
 .levels button.empty{opacity:.45}
 .link{background:none;padding:0;color:var(--green);text-decoration:underline;font-weight:500;font-size:inherit}

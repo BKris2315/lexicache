@@ -113,7 +113,7 @@ function inflectionTables(e,mark){
   const declensions=new Map()
   for(const r of cased){
     let rest=[...r.tags].filter(t=>!CASES.includes(t)&&!NUMBERS.has(t)&&!GENDERS.includes(t))
-    if(e.pos==="noun")rest=rest.filter(t=>!["definite","indefinite","includes-article"].includes(t))
+    if((e.formsPos||e.pos)==="noun")rest=rest.filter(t=>!["definite","indefinite","includes-article"].includes(t))
     const key=rest.sort().join(" ")
     if(!declensions.has(key))declensions.set(key,[])
     declensions.get(key).push(r)

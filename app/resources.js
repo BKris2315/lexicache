@@ -81,10 +81,7 @@ function validateResource(p){
   }else if(p.kind==="grammar"){
     if(!Array.isArray(p.lessons)||!p.lessons.length||p.lessons.length>1000)throw Error("Invalid lesson count")
     if(p.title!==undefined&&!isText(p.title))throw Error("Invalid title")
-    for(const l of p.lessons){
-      if(!isRecord(l)||!levels.includes(l.level)||!isLink(l.url)||
-         ![l.title,l.summary,l.example,l.detail].every(isText)||typeof l.translation!=="string")throw Error("Invalid lesson")
-    }
+    for(const l of p.lessons)if(!validLesson(l))throw Error("Invalid lesson")
   }else throw Error("Unknown kind")
   return p
 }
@@ -371,6 +368,22 @@ function thesaurus(e){
     <small>${packs.map(p=>packLink(p.url,p.source)+" · "+escapeText(p.license)).join(" · ")}</small></section>`
 }
 
+// A lesson has a summary and either sections (headed text, tables and examples) or the older
+// example and step-by-step detail.
+const isString=value=>typeof value==="string"
+const validTable=t=>isRecord(t)&&Array.isArray(t.head)&&t.head.length>=1&&t.head.length<=10&&t.head.every(isString)&&
+  Array.isArray(t.rows)&&t.rows.length>=1&&t.rows.length<=200&&t.rows.every(r=>Array.isArray(r)&&r.length===t.head.length&&r.every(isString))&&
+  (t.caption===undefined||isText(t.caption))
+const validSection=s=>isRecord(s)&&isText(s.heading)&&(s.text!==undefined||s.table!==undefined||s.examples!==undefined)&&
+  (s.text===undefined||isText(s.text))&&(s.table===undefined||validTable(s.table))&&
+  (s.examples===undefined||Array.isArray(s.examples)&&s.examples.length<=20&&s.examples.every(e=>Array.isArray(e)&&e.length===2&&isText(e[0])&&isString(e[1])))
+function validLesson(l){
+  if(!isRecord(l)||!levels.includes(l.level)||!isLink(l.url)||!isText(l.title)||!isText(l.summary))return false
+  if(l.category!==undefined&&!isText(l.category)||l.original!==undefined&&typeof l.original!=="boolean")return false
+  if(l.sections!==undefined)return Array.isArray(l.sections)&&l.sections.length>=1&&l.sections.length<=30&&l.sections.every(validSection)&&
+    (l.example===undefined||isText(l.example))&&(l.detail===undefined||isText(l.detail))&&(l.translation===undefined||isString(l.translation))
+  return isText(l.example)&&isText(l.detail)&&isString(l.translation)
+}
 // A grammar pack's key and display name: imports are keyed by file name, built-ins by id.
 const grammarKey=p=>p.id||p.name||p.source
 const grammarTitle=p=>p.title||p.source
@@ -413,53 +426,97 @@ function grammarLessons(lang,source="all"){
 // Unlike fold() in app.js it keeps spaces, so highlight() can map each character back.
 const foldText=text=>text.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()
 const searchTerms=query=>[...new Set(foldText(query).split(/\s+/).filter(Boolean))]
-const LESSON_FIELDS=["title","summary","example","translation","detail"]
-const lessonMatches=(lesson,terms)=>{
-  const text=foldText(LESSON_FIELDS.map(k=>lesson[k]||"").join("\n"))
-  return terms.every(t=>text.includes(t))
+// All the text inside a lesson, below its title.
+function lessonBody(l){
+  const parts=[l.category,l.summary,l.example,l.translation,l.detail]
+  for(const s of l.sections||[])parts.push(s.heading,s.text,...(s.table?[...s.table.head,...s.table.rows.flat(),s.table.caption]:[]),...(s.examples||[]).flat())
+  return parts.filter(Boolean).join("\n").replaceAll("**","")
 }
-// Escapes text and marks every search term in it.
-function highlight(text,terms){
+const foldedMatch=(text,terms)=>{const f=foldText(text);return terms.every(t=>f.includes(t))}
+const lessonMatches=(l,terms)=>foldedMatch(l.title+"\n"+lessonBody(l),terms)
+// Escapes text, marks every search term in it, and turns **bold** into <strong>.
+function highlight(text,terms=[]){
   text=String(text||"")
-  if(!terms.length)return escapeText(text)
-  // The folded text, and for each of its characters the position it came from.
+  // The folded text, and for each of its characters the position it came from. ** is skipped so a
+  // search finds words with a bold ending, such as mach**e**.
   let folded="";const from=[]
-  for(let i=0;i<text.length;i++){const f=foldText(text[i]);folded+=f;for(let k=0;k<f.length;k++)from.push(i)}
+  for(let i=0;i<text.length;i++){
+    if(text.startsWith("**",i)){i++;continue}
+    const f=foldText(text[i]);folded+=f;for(let k=0;k<f.length;k++)from.push(i)
+  }
   const marked=new Array(text.length).fill(false)
   for(const t of terms)for(let at=folded.indexOf(t);at>=0;at=folded.indexOf(t,at+1))
     for(let k=at;k<at+t.length;k++)marked[from[k]]=true
   let html="",open=false
   for(let i=0;i<text.length;i++){
-    if(marked[i]!==open){html+=open?"</mark>":"<mark>";open=marked[i]}
+    const bold=text.startsWith("**",i)
+    if((bold?false:marked[i])!==open){html+=open?"</mark>":"<mark>";open=!open}
+    if(bold){html+="**";i++;continue}
     html+=escapeText(text[i])
   }
-  return html+(open?"</mark>":"")
+  if(open)html+="</mark>"
+  return html.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
 }
-// One lesson. While searching, it shows its level and opens the explanation when the match is there.
+// Paragraphs at each line break; lines that start with "• " become a list.
+function richText(text,terms){
+  const out=[];let items=[]
+  const flush=()=>{if(items.length)out.push(`<ul>${items.join("")}</ul>`);items=[]}
+  for(const line of String(text).split("\n")){
+    if(line.startsWith("• "))items.push(`<li>${highlight(line.slice(2),terms)}</li>`)
+    else{flush();if(line.trim())out.push(`<p>${highlight(line,terms)}</p>`)}
+  }
+  flush()
+  return out.join("")
+}
+function lessonTable(t,terms){
+  const cell=(c,tag,attr="")=>`<${tag}${attr}>${highlight(c,terms)}</${tag}>`
+  return `<div class="table-scroll"><table class="grammar-table"><thead><tr>${t.head.map(c=>cell(c,"th",' scope="col"')).join("")}</tr></thead>
+    <tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>i?cell(c,"td"):cell(c,"th",' scope="row"')).join("")}</tr>`).join("")}</tbody></table></div>
+    ${t.caption?`<p class="table-caption">${highlight(t.caption,terms)}</p>`:""}`
+}
+const lessonExample=([phrase,translation],terms)=>example([highlight(phrase,terms),highlight(translation,terms)])
+// One lesson, closed until tapped. While searching it opens when the match is inside it.
 function lessonCard(lesson,terms=[]){
   const h=text=>highlight(text,terms)
-  const open=terms.length&&terms.some(t=>foldText(lesson.detail||"").includes(t))
+  const open=terms.length&&terms.some(t=>foldText(lessonBody(lesson)).includes(t))
   const p=lesson.pack
-  return `<section class="lesson">${terms.length?`<span class="lesson-level">${lesson.level}</span>`:""}<h2>${h(lesson.title)}</h2><p>${h(lesson.summary)}</p>
-    ${example([h(lesson.example),h(lesson.translation)])}
-    <details ${open?"open":""}><summary>Step by step</summary><p>${h(lesson.detail)}</p></details>
-    ${p?`<small>${escapeText(grammarTitle(p))} · Adapted from ${packLink(lesson.url,p.source)} · ${escapeText(p.license)}</small>`:""}</section>`
+  const sections=lesson.sections?lesson.sections.map(s=>`<section class="lesson-section"><h4>${h(s.heading)}</h4>
+      ${s.text?richText(s.text,terms):""}${s.table?lessonTable(s.table,terms):""}${(s.examples||[]).map(e=>lessonExample(e,terms)).join("")}</section>`).join(""):
+    lesson.detail?`<section class="lesson-section"><h4>Step by step</h4>${richText(lesson.detail,terms)}</section>`:""
+  return `<details class="lesson" ${open?"open":""}><summary><span class="lesson-title">${h(lesson.title)}</span><span class="lesson-level">${lesson.level}</span></summary>
+    <div class="lesson-body"><div class="lesson-summary">${richText(lesson.summary,terms)}</div>
+    ${lesson.example?lessonExample([lesson.example,lesson.translation||""],terms):""}${sections}
+    ${p?`<small class="lesson-credit">${escapeText(grammarTitle(p))} · ${lesson.original?`Written for LexiCache · Related: ${packLink(lesson.url,p.source)}`:`Adapted from ${packLink(lesson.url,p.source)}`} · ${escapeText(p.license)}</small>`:""}</div></details>`
+}
+// Groups in a fixed order: grammar categories first, then by source for lessons without one.
+const CATEGORY_ORDER=["Verbs and tenses","Moods, voice and verb patterns","Pronouns","Nouns, articles and cases","Prepositions","Adjectives and adverbs","Sentence structure"]
+function lessonGroups(lessons){
+  const groups=new Map()
+  for(const l of lessons){
+    const key=l.category||(l.pack?grammarTitle(l.pack):"LexiCache guide")
+    if(!groups.has(key))groups.set(key,[])
+    groups.get(key).push(l)
+  }
+  const rank=k=>{const i=CATEGORY_ORDER.indexOf(k);return i<0?CATEGORY_ORDER.length:i}
+  return [...groups].sort((a,b)=>rank(a[0])-rank(b[0]))
 }
 // The levels and their lessons, or, while searching, the matching lessons of every level.
 function grammarResults(lang,source,query){
   const all=grammarLessons(lang,source), terms=searchTerms(query)
   if(terms.length){
-    const rank=l=>(terms.every(t=>foldText(l.title).includes(t))?0:10)+levels.indexOf(l.level)
+    const rank=l=>(foldedMatch(l.title,terms)?0:10)+levels.indexOf(l.level)
     const hits=all.filter(l=>lessonMatches(l,terms)).sort((a,b)=>rank(a)-rank(b))
     return `<p class="muted" role="status">${hits.length?`${hits.length===1?"1 lesson mentions":hits.length+" lessons mention"} “${escapeText(query.trim())}”.`:
       `No lessons mention “${escapeText(query.trim())}”${source==="all"?"":" in this source. Try All sources"}.`}</p>${hits.map(l=>lessonCard(l,terms)).join("")}`
   }
-  const here=all.filter(l=>l.level===level)
-  return `<div class="levels" role="group" aria-label="Grammar level">${levels.map(l=>{
-      const n=all.filter(x=>x.level===l).length
-      return `<button data-level="${l}" aria-pressed="${level===l}" class="${level===l?"active":""}${n?"":" empty"}">${l}<small>${n}</small></button>`
-    }).join("")}</div>
-    ${here.map(l=>lessonCard(l)).join("")}
+  const chosen=level==="all"||levels.includes(level)?level:"all"
+  const here=chosen==="all"?[...all].sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level)):all.filter(l=>l.level===chosen)
+  // Topics are grouped when they have categories, and in the all-levels view.
+  const grouped=chosen==="all"||here.some(l=>l.category)
+  const button=(id,label,n)=>`<button data-level="${id}" aria-pressed="${chosen===id}" class="${chosen===id?"active":""}${n?"":" empty"}">${label}<small>${n}</small></button>`
+  return `<div class="levels" role="group" aria-label="Grammar level">${button("all","All",all.length)}${levels.map(l=>button(l,l,all.filter(x=>x.level===l).length)).join("")}</div>
+    ${grouped?lessonGroups(here).map(([name,list])=>`<section class="grammar-group"><h3>${escapeText(name)}</h3>${list.map(l=>lessonCard(l)).join("")}</section>`).join(""):
+      here.map(l=>lessonCard(l)).join("")}
     ${here.length?"":'<p class="muted">No lessons at this level in this source. Try another level or source.</p>'}`
 }
 

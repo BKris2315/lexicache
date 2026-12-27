@@ -28,15 +28,34 @@
     },
     "lesson": {
       "type": "object",
-      "required": ["level", "title", "summary", "example", "translation", "detail", "url"],
+      "description": "A summary plus either sections (headed text, tables and examples) or the older example and step-by-step detail.",
+      "required": ["level", "title", "summary", "url"],
+      "anyOf": [{"required": ["sections"]}, {"required": ["example", "translation", "detail"]}],
       "properties": {
         "level": {"enum": ["A1", "A2", "B1", "B2", "C1", "C2"]},
         "title": {"$ref": "#/$defs/text"},
         "summary": {"$ref": "#/$defs/text"},
+        "category": {"$ref": "#/$defs/text"},
         "example": {"$ref": "#/$defs/text"},
         "translation": {"type": "string"},
         "detail": {"$ref": "#/$defs/text"},
+        "sections": {"type": "array", "minItems": 1, "maxItems": 30, "items": {"$ref": "#/$defs/lessonSection"}},
+        "original": {"type": "boolean", "description": "Written for the pack; url then points to related reading instead of the adapted page."},
         "url": {"$ref": "#/$defs/url"}
+      }
+    },
+    "lessonSection": {
+      "type": "object",
+      "required": ["heading"],
+      "anyOf": [{"required": ["text"]}, {"required": ["table"]}, {"required": ["examples"]}],
+      "properties": {
+        "heading": {"$ref": "#/$defs/text"},
+        "text": {"$ref": "#/$defs/text", "description": "Line breaks start paragraphs, lines starting with \"• \" form a list, and **double asterisks** mark bold."},
+        "table": {"type": "object", "required": ["head", "rows"], "properties": {
+          "head": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"type": "string"}},
+          "rows": {"type": "array", "minItems": 1, "maxItems": 200, "items": {"type": "array", "items": {"type": "string"}}},
+          "caption": {"$ref": "#/$defs/text"}}},
+        "examples": {"type": "array", "maxItems": 20, "items": {"type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{"$ref": "#/$defs/text"}, {"type": "string"}]}}
       }
     },
     "thesaurusGroup": {

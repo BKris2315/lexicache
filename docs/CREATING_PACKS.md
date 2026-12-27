@@ -61,7 +61,7 @@ Copy [grammar-de-a1.json](examples/grammar-de-a1.json) into a plain-text editor.
 
 For the German example, simply saying *du and ihr both mean you* leaves the learner guessing. The summary gives the choice and endings. The example contrasts *Spielst du mit?* and *Spielt ihr mit?* The expanded explanation shows how to build both questions from the same stem.
 
-To add another topic, copy the whole lesson object inside `lessons` and put a comma **between** the objects. Keep one language per file. Use separate files if the authorship or licensing differs. Imported lessons appear after the built-in topics for that level. Expand **Step by step** to check the detailed explanation.
+To add another topic, copy the whole lesson object inside `lessons` and put a comma **between** the objects. Keep one language per file. Use separate files if the authorship or licensing differs. Imported lessons appear after the built-in topics for that level. Tap the lesson's title to open it and check the detailed explanation. For a longer topic with headed sections, tables and examples, see the `sections` format in the [pack format guide](../app/packs/PACKS.md#version-2--grammar).
 
 ## Review and share
 

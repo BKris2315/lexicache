@@ -23,26 +23,6 @@ const library={
       ["Topic and emphasis","An object moved to the front as the topic usually leaves a matching pronoun in the clause. Contrastive emphasis can instead fall on the final noun.","Ese libro ya lo leí. Leí el otro.","That book, I already read. I read the other one."],
       ["Future subjunctive in legal writing","A form such as incumpliere can mark a possible future event in formal provisions. In ordinary speech, use the present indicative after si for an open condition.","Si el comprador incumpliere el contrato…","If the buyer should breach the contract…"]]
   },
-  de:{
-    A1:[
-      ["Verb in second position","In a main statement the conjugated verb normally follows the first unit. If a time expression comes first, the subject can follow the verb.","Am Montag gehe ich zur Schule.","On Monday I go to school."],
-      ["The accusative article","The masculine definite article changes from der to den for a direct object. Die and das stay the same.","Der Hund sieht den Mann.","The dog sees the man."]],
-    A2:[
-      ["Perfect tense with sein","Many verbs of movement to a destination take sein in the perfect. Put the participle at the end of the main clause.","Ich bin nach Hause gegangen.","I went home."],
-      ["Separable prefixes","In a simple main clause the stressed prefix of a separable verb moves to the end. In the infinitive it stays attached.","Ich stehe um sieben auf. Ich muss früh aufstehen.","I get up at seven. I have to get up early."]],
-    B1:[
-      ["Reasons with weil","In standard written German a clause introduced by weil places the conjugated verb at the end.","Ich bleibe hier, weil es regnet.","I’m staying here because it’s raining."],
-      ["Relative pronouns","Choose gender and number from the noun being described. Choose case from the pronoun’s role inside the relative clause.","Das ist der Mann, dem ich helfe.","That’s the man I’m helping."]],
-    B2:[
-      ["Passive events and states","Werden + past participle presents a process. Sein + past participle can describe the resulting state.","Die Tür wird geöffnet. Die Tür ist geöffnet.","The door is being opened. The door is open."],
-      ["Unreal conditions","Use Konjunktiv II for a hypothetical situation. Common forms include hätte and wäre. Würde with an infinitive is frequent for other verbs.","Wenn ich Zeit hätte, würde ich kommen.","If I had time, I’d come."]],
-    C1:[
-      ["Reported speech","Konjunktiv I lets a writer attribute a statement to a source without endorsing it. Compare indicative ist with reported sei.","Sie erklärte, der Zug sei pünktlich.","She stated that the train was on time."],
-      ["Expanded participles","A participle before a noun can carry its own modifiers. Give the participle an adjective ending and read the whole group as a description.","die gestern veröffentlichte Studie","the study published yesterday"]],
-    C2:[
-      ["Modal verbs and reported claims","Sollen with a perfect infinitive can report what others claim about a past event. Wollen can attribute the claim to the subject.","Er soll dort gewesen sein. Er will dort gewesen sein.","He is said to have been there. He claims to have been there."],
-      ["The substitute infinitive","With a modal governing another infinitive in the perfect, use two infinitives. In a subordinate clause the finite auxiliary typically precedes both.","Sie sagt, dass sie lange hat warten müssen.","She says she had to wait a long time."]]
-  },
   en:{
     A1:[
       ["Present simple","Add -s or -es for he, she and it with most verbs. Keep the base form with I, you, we and they.","I walk to work. She walks to school."],

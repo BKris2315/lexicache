@@ -96,7 +96,7 @@ Ready-made decks were also considered. Most shared Anki decks state no license, 
 
 ## Grammar
 
-LexiCache contains 73 original topics in [grammar.js](../app/grammar.js) and [guide.js](../app/guide.js), plus 24 lessons adapted from [English Wikibooks](https://en.wikibooks.org/) by Wikibooks contributors. Each supplement contains six lessons. The lessons were condensed and reorganized, with new examples, under CC BY-SA 4.0. Several lessons can share a source chapter.
+LexiCache contains 55 original topics for English, Spanish and Hungarian in [grammar.js](../app/grammar.js) and [guide.js](../app/guide.js), plus 24 lessons adapted from [English Wikibooks](https://en.wikibooks.org/) by Wikibooks contributors. Each supplement contains six lessons. The lessons were condensed and reorganized, with new examples, under CC BY-SA 4.0. Several lessons can share a source chapter.
 
 The course links open the books. The topic links open the source revisions used for individual lessons. Use the page history to find the original contributors.
 
@@ -152,7 +152,7 @@ These packs adapt openly licensed learner grammars. Each lesson was condensed an
 
 | Pack | Source | License | Lessons | Levels |
 |---|---|---|---|---|
-| [grammar-de-dib.json](../app/packs/grammar-de-dib.json) | [Grimm Grammar](https://coerll.utexas.edu/gg/), the reference grammar of Deutsch im Blick, COERLL, University of Texas at Austin | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 17 | A1–B2 |
+| [grammar-de-dib.json](../app/packs/grammar-de-dib.json) | [Grimm Grammar](https://coerll.utexas.edu/gg/), the reference grammar of Deutsch im Blick, COERLL, University of Texas at Austin. A structured German guide: each topic has sections, tables and examples. Three C1–C2 topics go beyond Grimm Grammar and were written for LexiCache; they are marked as such and link to the related Grimm page | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 70 | A1–C2 |
 | [grammar-de-willkommen.json](../app/packs/grammar-de-willkommen.json) | [Willkommen: Deutsch für alle](https://pressbooks.openeducationalberta.ca/willkommen-deutsch/), Claudia Kost and Crystal Sawatzky, University of Alberta (2021 EPUB edition) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | 17 | A1–B1 |
 | [grammar-es-trayectos.json](../app/packs/grammar-es-trayectos.json) | [Trayectos](https://trayectosoer.org/), COERLL, University of Texas at Austin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); some sections adapted from Spanish Grammar in Context, CC BY-NC-SA 4.0 | 16 | A1–A2 |
 | [grammar-es-sgic.json](../app/packs/grammar-es-sgic.json) | [Spanish Grammar in Context](https://grammar.spanishintexas.org/), COERLL, University of Texas at Austin | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | 16 | A1–B2 |
