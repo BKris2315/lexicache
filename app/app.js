@@ -129,12 +129,13 @@ function render(){
   $("#swap").disabled=language.value===target.value
   if(page==="Grammar"){
     const lang=grammarLang
-    const withGrammar=[...new Set([...Object.keys(library),...grammarPacks.map(p=>p.lang)])]
+    const withGrammar=[...new Set(grammarPacks.map(p=>p.lang))]
     aside.innerHTML='<h3>Pocket grammar</h3>'+withGrammar.map(id=>[id,languages[id]]).sort((a,b)=>a[1].localeCompare(b[1]))
       .map(([id,name])=>`<button class="${id===lang?"active":""}" data-lang="${id}">${escapeText(name)}</button>`).join("")
     // One source at a time, or all of them: the built-in guide and each lesson pack.
-    const packsHere=grammarPacks.filter(p=>p.lang===lang)
-    const sources=[["all","All sources"],...(library[lang]?[["guide","LexiCache guide"]]:[]),...packsHere.map(p=>[grammarKey(p),grammarTitle(p)])]
+    // The LexiCache guide first, then the adapted textbooks.
+    const packsHere=grammarPacks.filter(p=>p.lang===lang).sort((a,b)=>(grammarTitle(b)==="LexiCache guide")-(grammarTitle(a)==="LexiCache guide"))
+    const sources=[["all","All sources"],...packsHere.map(p=>[grammarKey(p),grammarTitle(p)])]
     let source=(JSON.parse(localStorage.grammarSources||"{}"))[lang]||"all"
     if(!sources.some(([k])=>k===source))source="all"
     article.innerHTML=`<h2>${languages[lang]} grammar</h2>
@@ -215,9 +216,22 @@ function keepFieldInView(){
   const top=field.getBoundingClientRect().top
   if(top<covered+8)scrollBy(0,top-covered-12)
 }
-document.addEventListener("focusin",()=>setTimeout(keepFieldInView,300))
-addEventListener("resize",()=>setTimeout(keepFieldInView,100))
-window.visualViewport?.addEventListener("resize",()=>setTimeout(keepFieldInView,100))
+// The browser's own "scroll the field into view" then stops below the header too.
+const headerSpace=()=>{document.documentElement.style.scrollPaddingTop=$("header").offsetHeight+12+"px"}
+headerSpace()
+addEventListener("load",headerSpace)
+// Android scrolls the field into place only after the keyboard has finished opening, later than the
+// focus and resize events. Keep checking for two seconds after them, on every scroll as well.
+let watchFieldUntil=0
+function watchField(){
+  headerSpace()
+  watchFieldUntil=Date.now()+2000
+  for(const ms of [100,300,700,1200,2000])setTimeout(keepFieldInView,ms)
+}
+document.addEventListener("focusin",watchField)
+addEventListener("resize",()=>{headerSpace();watchField()})
+window.visualViewport?.addEventListener("resize",watchField)
+addEventListener("scroll",()=>{if(Date.now()<watchFieldUntil)requestAnimationFrame(keepFieldInView)},{passive:true})
 function online(word){
   return word?`<a target="_blank" rel="noopener noreferrer" href="https://en.wiktionary.org/wiki/${encodeURIComponent(word)}">Open Wiktionary ↗</a>`:""
 }
@@ -234,7 +248,7 @@ function notes(e){
     "es/ir":["Ir or ser?","Both verbs use fui, fuiste, fue, fuimos, fuisteis and fueron. A destination often signals ir.","Fui a Madrid. Fui profesor.","I went to Madrid. I was a teacher."],
     "de/gehen":["Perfect tense with sein","Many verbs of movement to a destination take sein in the perfect. Put the participle at the end of the main clause.","Ich bin nach Hause gegangen.","I went home."],
     "en/go":["Went or gone?","Went is the simple past. Use gone after have, has or had.","She went home. She has gone home."],
-    "hu/erdő":library.hu.A1[0]
+    "hu/erdő":["Vowel harmony","Choose the suffix variant that fits the vowels in the stem. For location inside something, ház takes -ban and erdő takes -ben.","a házban · az erdőben","in the house · in the forest"]
   }
   const note=wordNotes[key]
   const intro=note ? `<section><h2>${note[0]}</h2><p>${note[1]}</p>${example(note.slice(2))}</section>` :

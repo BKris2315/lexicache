@@ -187,12 +187,33 @@ try{
   const tuckedAfter=await a.state()
   check("field under a tucked header not moved",[Math.round(tuckedAfter.y),Math.round(tuckedAfter.field)],[Math.round(tucked.y),20])
 
+  // ===== Android scrolls the field into place late, after the keyboard has opened =====
+  // As on the phone: the page is at the top, the search box right under the header. The field is
+  // focused; 0.6 s later the page scrolls a little, less than the header's height, so the header stays
+  // shown and covers the field. No focus or resize event follows.
+  console.log("Late scroll after focus")
+  await a.ev(`document.activeElement?.blur();scrollTo(0,0);1`)
+  await sleep(500)
+  await a.focus()
+  await sleep(600)
+  const atTop=await a.state()
+  // Measured in the same moment as the scroll, before the app can react to it.
+  const pushed=await a.ev(`(()=>{const h=document.querySelector("header"),f=document.querySelector("form input");scrollTo(0,Math.min(f.getBoundingClientRect().top-20,h.offsetHeight-1))
+    return {field:f.getBoundingClientRect().top,header:h.offsetHeight,tucked:h.classList.contains("tucked")}})()`)
+  check("set-up: a small late scroll leaves the field under the shown header",[atTop.y,pushed.tucked,pushed.field<pushed.header],[0,false,true])
+  await sleep(1800)
+  const late=await a.state()
+  console.log("  after",round(late))
+  check("field moved below the header after a late scroll",[late.focused,justBelow(late)],[true,true])
+  check("scroll padding keeps browser scrolling below the header",await a.ev(`parseInt(document.documentElement.style.scrollPaddingTop)>=document.querySelector("header").offsetHeight`),true)
+
   // ===== The keyboard opens after focus: the page resizes =====
-  // The field is focused while visible, then ends up under the header, then the window shrinks.
+  // The field is focused while visible, then, after the app has stopped watching, ends up under the
+  // header, then the window shrinks.
   console.log("Resize")
   await a.place(before.header+20,true)
   await a.focus()
-  await sleep(700)
+  await sleep(2300)
   await a.ev(`scrollTo(0,scrollY+document.querySelector("form input").getBoundingClientRect().top-20);1`)
   await sleep(500)
   await a.ev(`document.querySelector("header").classList.remove("tucked");1`)

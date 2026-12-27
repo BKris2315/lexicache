@@ -378,8 +378,10 @@ const validSection=s=>isRecord(s)&&isText(s.heading)&&(s.text!==undefined||s.tab
   (s.text===undefined||isText(s.text))&&(s.table===undefined||validTable(s.table))&&
   (s.examples===undefined||Array.isArray(s.examples)&&s.examples.length<=20&&s.examples.every(e=>Array.isArray(e)&&e.length===2&&isText(e[0])&&isString(e[1])))
 function validLesson(l){
-  if(!isRecord(l)||!levels.includes(l.level)||!isLink(l.url)||!isText(l.title)||!isText(l.summary))return false
+  if(!isRecord(l)||!levels.includes(l.level)||!isText(l.title)||!isText(l.summary))return false
   if(l.category!==undefined&&!isText(l.category)||l.original!==undefined&&typeof l.original!=="boolean")return false
+  // A source link is required, except for a lesson written for the pack itself.
+  if(l.url===undefined?l.original!==true:!isLink(l.url))return false
   if(l.sections!==undefined)return Array.isArray(l.sections)&&l.sections.length>=1&&l.sections.length<=30&&l.sections.every(validSection)&&
     (l.example===undefined||isText(l.example))&&(l.detail===undefined||isText(l.detail))&&(l.translation===undefined||isString(l.translation))
   return isText(l.example)&&isText(l.detail)&&isString(l.translation)
@@ -413,12 +415,12 @@ function meaningSection(e){
 }
 const URL_SENSES="https://kaikki.org/dictionary/English/"
 
-// Every lesson for a language from the chosen source: the built-in guide and each lesson pack.
+// Every lesson for a language from the chosen source: one lesson pack, or all of them with the
+// LexiCache guide first.
 function grammarLessons(lang,source="all"){
   const out=[]
-  if((source==="all"||source==="guide")&&library[lang])for(const l of levels)
-    for(const [title,summary,example,translation] of library[lang][l]||[])out.push({level:l,title,summary,example,translation,detail:guide[title]})
-  for(const p of grammarPacks)if(p.lang===lang&&(source==="all"||source===grammarKey(p)))
+  const packs=[...grammarPacks].sort((a,b)=>(grammarTitle(b)==="LexiCache guide")-(grammarTitle(a)==="LexiCache guide"))
+  for(const p of packs)if(p.lang===lang&&(source==="all"||source===grammarKey(p)))
     for(const l of p.lessons)out.push({...l,pack:p})
   return out
 }
@@ -486,10 +488,10 @@ function lessonCard(lesson,terms=[]){
   return `<details class="lesson" ${open?"open":""}><summary><span class="lesson-title">${h(lesson.title)}</span><span class="lesson-level">${lesson.level}</span></summary>
     <div class="lesson-body"><div class="lesson-summary">${richText(lesson.summary,terms)}</div>
     ${lesson.example?lessonExample([lesson.example,lesson.translation||""],terms):""}${sections}
-    ${p?`<small class="lesson-credit">${escapeText(grammarTitle(p))} · ${lesson.original?`Written for LexiCache · Related: ${packLink(lesson.url,p.source)}`:`Adapted from ${packLink(lesson.url,p.source)}`} · ${escapeText(p.license)}</small>`:""}</div></details>`
+    ${p?`<small class="lesson-credit">${escapeText(grammarTitle(p))} · ${lesson.original?`Written for LexiCache${lesson.url?` · Related: ${packLink(lesson.url,p.source)}`:""}`:`Adapted from ${packLink(lesson.url,p.source)}`} · ${escapeText(p.license)}</small>`:""}</div></details>`
 }
 // Groups in a fixed order: grammar categories first, then by source for lessons without one.
-const CATEGORY_ORDER=["Verbs and tenses","Moods, voice and verb patterns","Pronouns","Nouns, articles and cases","Prepositions","Adjectives and adverbs","Sentence structure"]
+const CATEGORY_ORDER=["Verbs and tenses","Moods, voice and verb patterns","Pronouns","Nouns, articles and cases","Nouns and articles","Prepositions","Postpositions","Adjectives and adverbs","Sentence structure"]
 function lessonGroups(lessons){
   const groups=new Map()
   for(const l of lessons){

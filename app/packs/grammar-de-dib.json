@@ -1,7 +1,7 @@
 {
   "version": 2,
   "kind": "grammar",
-  "title": "German grammar guide (Grimm Grammar)",
+  "title": "LexiCache guide",
   "lang": "de",
   "source": "Grimm Grammar (COERLL, University of Texas at Austin), the reference grammar of Deutsch im Blick",
   "license": "CC BY 4.0",

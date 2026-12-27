@@ -96,7 +96,7 @@ Ready-made decks were also considered. Most shared Anki decks state no license, 
 
 ## Grammar
 
-LexiCache contains 55 original topics for English, Spanish and Hungarian in [grammar.js](../app/grammar.js) and [guide.js](../app/guide.js), plus 24 lessons adapted from [English Wikibooks](https://en.wikibooks.org/) by Wikibooks contributors. Each supplement contains six lessons. The lessons were condensed and reorganized, with new examples, under CC BY-SA 4.0. Several lessons can share a source chapter.
+The LexiCache guides for English ([grammar-en-guide.json](../app/packs/grammar-en-guide.json)), Spanish ([grammar-es-guide.json](../app/packs/grammar-es-guide.json)) and Hungarian ([grammar-hu-guide.json](../app/packs/grammar-hu-guide.json)) were written for LexiCache and are covered by the [LexiCache Free Use License](../LICENSE). Every topic is marked `"original": true`. The German LexiCache guide adapts Grimm Grammar; see below. LexiCache also contains 24 lessons adapted from [English Wikibooks](https://en.wikibooks.org/) by Wikibooks contributors. Each supplement contains six lessons. The lessons were condensed and reorganized, with new examples, under CC BY-SA 4.0. Several lessons can share a source chapter.
 
 The course links open the books. The topic links open the source revisions used for individual lessons. Use the page history to find the original contributors.
 

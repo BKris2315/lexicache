@@ -29,8 +29,11 @@
     "lesson": {
       "type": "object",
       "description": "A summary plus either sections (headed text, tables and examples) or the older example and step-by-step detail.",
-      "required": ["level", "title", "summary", "url"],
-      "anyOf": [{"required": ["sections"]}, {"required": ["example", "translation", "detail"]}],
+      "required": ["level", "title", "summary"],
+      "allOf": [
+        {"anyOf": [{"required": ["sections"]}, {"required": ["example", "translation", "detail"]}]},
+        {"anyOf": [{"required": ["url"]}, {"required": ["original"], "properties": {"original": {"const": true}}}]}
+      ],
       "properties": {
         "level": {"enum": ["A1", "A2", "B1", "B2", "C1", "C2"]},
         "title": {"$ref": "#/$defs/text"},
@@ -40,7 +43,7 @@
         "translation": {"type": "string"},
         "detail": {"$ref": "#/$defs/text"},
         "sections": {"type": "array", "minItems": 1, "maxItems": 30, "items": {"$ref": "#/$defs/lessonSection"}},
-        "original": {"type": "boolean", "description": "Written for the pack; url then points to related reading instead of the adapted page."},
+        "original": {"type": "boolean", "description": "Written for the pack. url is then optional and points to related reading instead of the adapted page."},
         "url": {"$ref": "#/$defs/url"}
       }
     },

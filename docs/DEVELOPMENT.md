@@ -26,7 +26,7 @@ Use `lexicache` for the repository and Linux command, and **LexiCache** for the 
 | app/settings.js | File picker, conversion options, pinned downloads and export |
 | app/formats.js | Text, XML and archive decoders, normalization and final validation |
 | app/vendor | Vendored browser scripts with license notices |
-| app/starter.js, grammar.js, guide.js | Original content |
+| app/starter.js | Original content |
 | app/catalog.js, packs, sources | Generated definition metadata, data and attribution |
 | build_pack.py, build_catalog.py, build_translations.py | Python data preparation |
 | linux.py, platforms | Native hosts for the shared assets |

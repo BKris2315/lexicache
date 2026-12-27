@@ -1,5 +1,6 @@
 {
  "resources": [
+  "grammar-en-guide",
   "grammar-en",
   "grammar-en-academic",
   "grammar-en-beginning",
@@ -9,6 +10,7 @@
   "en-es",
   "en-de",
   "en-hu",
+  "grammar-es-guide",
   "grammar-es",
   "grammar-es-sgic",
   "grammar-es-trayectos",
@@ -25,6 +27,7 @@
   "de-en",
   "de-es",
   "de-hu",
+  "grammar-hu-guide",
   "grammar-hu",
   "grammar-hu-ginever",
   "thesaurus-hu",

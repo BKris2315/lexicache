@@ -245,7 +245,7 @@ try{
   check("pack results with one source",await a.titles(),["Qzvword in the title","Early lesson","Plain lesson"])
   await a.type("zzqxnothing")
   check("no match status suggests All sources",await a.status(),"No lessons mention “zzqxnothing” in this source. Try All sources.")
-  await a.source("guide")
+  await a.source("grammar-es-guide")
   await a.type("qzvword")
   check("guide source leaves out the pack",await a.titles(),[])
   check("guide no match status",await a.status(),"No lessons mention “qzvword” in this source. Try All sources.")

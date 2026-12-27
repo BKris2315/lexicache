@@ -50,7 +50,7 @@ steps = iter([
     """(()=>{
       input.value=''
       setPair('','')
-      if(grammarPacks.length!==12||!['en','es','de','hu'].every(l=>grammarPacks.filter(p=>p.lang===l).length>=2)||grammarPacks.some(p=>p.lessons.length<6))return 'grammar packs '+grammarPacks.length
+      if(grammarPacks.length!==15||!['en','es','de','hu'].every(l=>grammarPacks.filter(p=>p.lang===l).length>=2)||grammarPacks.some(p=>p.lessons.length<6))return 'grammar packs '+grammarPacks.length
       return 'ok'
     })()""",
     """(()=>{
@@ -61,17 +61,19 @@ steps = iter([
       return 'ok'
     })()""",
     """(()=>{
-      for(const lang in library){
+      // Every language with grammar: its LexiCache guide comes first, and each level lists one topic
+      // (one <details>) per lesson of all its packs.
+      for(const lang of new Set(grammarPacks.map(p=>p.lang))){
         document.querySelector('[data-lang='+lang+']').click()
+        if(document.querySelector('#grammar-source option:nth-child(2)')?.textContent!=='LexiCache guide')return lang+' guide not first'
         for(const lv of levels){
           document.querySelector('[data-level='+lv+']').click()
-          if(!library[lang][lv].every(([title])=>guide[title]?.length>160))return lang+lv
-          const expected=library[lang][lv].length+grammarPacks.filter(p=>p.lang===lang).flatMap(p=>p.lessons.filter(l=>l.level===lv)).length
-          if(document.querySelectorAll('details').length!==expected)return lang+lv+' lesson count' 
+          const expected=grammarPacks.filter(p=>p.lang===lang).flatMap(p=>p.lessons.filter(l=>l.level===lv)).length
+          if(document.querySelectorAll('details').length!==expected)return lang+lv+' lesson count'
         }
       }
       $('#settings').click();$('[data-page=Packs]').click()
-      if(document.querySelectorAll('a[download][href^="packs/"]').length!==42)return 'download links'
+      if(document.querySelectorAll('a[download][href^="packs/"]').length!==45)return 'download links'
       return 'ok'
     })()""",
     *[f"""(()=>{{
@@ -246,7 +248,7 @@ def run():
     if "grammarPacks.length" in step and "--translations" in sys.argv:
         from gi.repository import Gdk
         Gdk.pixbuf_get_from_window(window.get_window(), 0, 0, *window.get_size()).savev("translations-preview.png", "png", [], [])
-    if "for(const lang in library)" in step and "--preview" in sys.argv:
+    if "for(const lang of new Set(grammarPacks" in step and "--preview" in sys.argv:
         from gi.repository import Gdk
         Gdk.pixbuf_get_from_window(window.get_window(), 0, 0, *window.get_size()).savev("grammar-preview.png", "png", [], [])
     if "cards-preview" in step and "--cards" in sys.argv:
