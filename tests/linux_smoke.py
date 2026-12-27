@@ -103,7 +103,7 @@ steps = iter([
         if(!message.includes('Could not')||!(await store('get','test.json')).entries.teszt)throw Error('invalid replacement')
         const g={...builtin.get('grammar-en'),lessons:[{...builtin.get('grammar-en').lessons[0],title:'<b>test</b>'}]}
         await install(blob(g),'test.json')
-        if(!externalLessons('en',g.lessons[0].level).includes('&lt;b&gt;test'))throw Error('grammar import')
+        if(!grammarLessons('en').filter(l=>l.level===g.lessons[0].level).map(l=>lessonCard(l)).join('').includes('&lt;b&gt;test'))throw Error('grammar import')
         await store('delete','test.json')
         await refresh()
         window.testImport=additions.length?'removal failed':'ok'

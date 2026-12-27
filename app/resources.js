@@ -451,7 +451,7 @@ function grammarResults(lang,source,query){
   if(terms.length){
     const rank=l=>(terms.every(t=>foldText(l.title).includes(t))?0:10)+levels.indexOf(l.level)
     const hits=all.filter(l=>lessonMatches(l,terms)).sort((a,b)=>rank(a)-rank(b))
-    return `<p class="muted" role="status">${hits.length?`${hits.length} lesson${hits.length>1?"s":""} mention “${escapeText(query.trim())}”.`:
+    return `<p class="muted" role="status">${hits.length?`${hits.length===1?"1 lesson mentions":hits.length+" lessons mention"} “${escapeText(query.trim())}”.`:
       `No lessons mention “${escapeText(query.trim())}”${source==="all"?"":" in this source. Try All sources"}.`}</p>${hits.map(l=>lessonCard(l,terms)).join("")}`
   }
   const here=all.filter(l=>l.level===level)
