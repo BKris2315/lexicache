@@ -47,6 +47,8 @@ const saved = new Set(JSON.parse(localStorage.folioSaved || "[]"))
 let page="Dictionary", tab="Meanings", selected, matches=[], entries=[], packs=[], message=""
 let grammarLang=localStorage.grammarLang || "es"
 let level=localStorage.grammarLevel || "A1"
+// The grammar search; it stays when you switch language or source.
+let grammarQuery=""
 const input=$("input"), language=$("#source"), target=$("#target"), article=$("article")
 // The From and To menus list the languages that have data installed.
 function fillLanguageSelects(){
@@ -135,21 +137,13 @@ function render(){
     const sources=[["all","All sources"],...(library[lang]?[["guide","LexiCache guide"]]:[]),...packsHere.map(p=>[grammarKey(p),grammarTitle(p)])]
     let source=(JSON.parse(localStorage.grammarSources||"{}"))[lang]||"all"
     if(!sources.some(([k])=>k===source))source="all"
-    const showGuide=source==="all"||source==="guide"
-    const count=l=>(showGuide?(library[lang]?.[l]||[]).length:0)+
-      packsHere.filter(p=>source==="all"||source===grammarKey(p)).reduce((n,p)=>n+p.lessons.filter(x=>x.level===l).length,0)
     article.innerHTML=`<h2>${languages[lang]} grammar</h2>
-      <p class="muted">Choose a source and a level. Review each rule or open the step-by-step explanation.</p>
-      <label class="grammar-source">Source<select id="grammar-source">${sources.map(([k,t])=>
+      <p class="muted">Choose a source and a level, or search every level. Review each rule or open the step-by-step explanation.</p>
+      <div class="row grammar-tools"><label class="grammar-source">Source<select id="grammar-source">${sources.map(([k,t])=>
         `<option value="${escapeText(k)}" ${k===source?"selected":""}>${escapeText(t)}</option>`).join("")}</select></label>
-      <div class="levels" role="group" aria-label="Grammar level">${levels.map(l=>{
-        const n=count(l)
-        return `<button data-level="${l}" aria-pressed="${level===l}" class="${level===l?"active":""}${n?"":" empty"}">${l}<small>${n}</small></button>`
-      }).join("")}</div>
-      ${showGuide?(library[lang]?.[level]||[]).map(([title,rule,...ex])=>
-        `<section class="lesson"><h2>${title}</h2><p>${rule}</p>${example(ex)}
-          <details><summary>Step by step</summary><p>${guide[title]}</p></details></section>`).join(""):""}${externalLessons(lang,level,source==="guide"?"none":source)}
-      ${count(level)?"":'<p class="muted">No lessons at this level in this source. Try another level or source.</p>'}`
+        <label class="grammar-search">Search<input id="grammar-search" type="search" value="${escapeText(grammarQuery).replaceAll('"',"&quot;")}"
+          placeholder="Keyword, e.g. subjunctive" autocomplete="off" spellcheck="false" enterkeyhint="search"></label></div>
+      <div id="grammar-results">${grammarResults(lang,source,grammarQuery)}</div>`
     return
   }
   aside.innerHTML=`<h3>${page==="Saved"?"Saved":input.value?"Results":"Word list"} · ${matches.length>100?"100+":matches.length}</h3>`+
@@ -323,6 +317,18 @@ async function install(blob,name){
     render()
   }
 }
+// Only the results change while typing, so the search box keeps its focus.
+document.addEventListener("input",event=>{
+  if(event.target.id!=="grammar-search")return
+  grammarQuery=event.target.value
+  const box=$("#grammar-results")
+  if(box)box.innerHTML=grammarResults(grammarLang,$("#grammar-source").value,grammarQuery)
+})
+document.addEventListener("keydown",event=>{
+  if(event.target.id!=="grammar-search")return
+  if(event.key==="Enter"){event.preventDefault();event.target.blur()}
+  else if(event.key==="Escape"&&event.target.value){event.target.value="";event.target.dispatchEvent(new Event("input",{bubbles:true}))}
+})
 document.addEventListener("change",event=>{
   if(event.target.id!=="grammar-source")return
   const chosen=JSON.parse(localStorage.grammarSources||"{}")

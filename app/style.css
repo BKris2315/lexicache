@@ -202,6 +202,12 @@ a.button.primary{color:var(--on-accent)}
 .tr-output{white-space:pre-wrap;font-size:18px;line-height:1.55;min-height:2em;padding:14px;border-radius:12px;background:var(--mint);margin:8px 0}
 .tr-output:empty{display:none}
 .grammar-source{display:grid;gap:4px;max-width:420px;font-size:14px;color:var(--muted);margin:10px 0 14px}
+.grammar-tools{gap:12px;flex-wrap:wrap;align-items:flex-end;margin:10px 0 14px}
+.grammar-tools .grammar-source{margin:0;flex:1 1 200px}
+.grammar-search{display:grid;gap:4px;flex:2 1 240px;font-size:14px;color:var(--muted)}
+#grammar-search{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:16px;color:var(--ink);background:var(--surface)}
+#grammar-search:focus{outline:none;border-color:var(--green)}
+.lesson-level{display:inline-block;font-size:12px;font-weight:600;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-bottom:4px}
 .levels button small{display:block;font-size:11px;font-weight:500;color:inherit;opacity:.75}
 .levels button.empty{opacity:.45}
 .link{background:none;padding:0;color:var(--green);text-decoration:underline;font-weight:500;font-size:inherit}

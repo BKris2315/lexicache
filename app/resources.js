@@ -400,13 +400,67 @@ function meaningSection(e){
 }
 const URL_SENSES="https://kaikki.org/dictionary/English/"
 
-function externalLessons(lang,level,source="all"){
-  return grammarPacks.filter(p=>p.lang===lang&&(source==="all"||source===grammarKey(p))).map(p=>p.lessons.filter(l=>l.level===level).map(l=>
-    `<section class="lesson"><h2>${escapeText(l.title)}</h2><p>${escapeText(l.summary)}</p>
-      ${example([escapeText(l.example),escapeText(l.translation)])}
-      <details><summary>Step by step</summary><p>${escapeText(l.detail)}</p></details>
-      <small>${escapeText(grammarTitle(p))} · Adapted from ${packLink(l.url,p.source)} · ${escapeText(p.license)}</small></section>`
-  ).join("")).join("")
+// Every lesson for a language from the chosen source: the built-in guide and each lesson pack.
+function grammarLessons(lang,source="all"){
+  const out=[]
+  if((source==="all"||source==="guide")&&library[lang])for(const l of levels)
+    for(const [title,summary,example,translation] of library[lang][l]||[])out.push({level:l,title,summary,example,translation,detail:guide[title]})
+  for(const p of grammarPacks)if(p.lang===lang&&(source==="all"||source===grammarKey(p)))
+    for(const l of p.lessons)out.push({...l,pack:p})
+  return out
+}
+// Search ignores case and accents: "pret" finds "Pretérito", "konnen" finds "können".
+// Unlike fold() in app.js it keeps spaces, so highlight() can map each character back.
+const foldText=text=>text.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()
+const searchTerms=query=>[...new Set(foldText(query).split(/\s+/).filter(Boolean))]
+const LESSON_FIELDS=["title","summary","example","translation","detail"]
+const lessonMatches=(lesson,terms)=>{
+  const text=foldText(LESSON_FIELDS.map(k=>lesson[k]||"").join("\n"))
+  return terms.every(t=>text.includes(t))
+}
+// Escapes text and marks every search term in it.
+function highlight(text,terms){
+  text=String(text||"")
+  if(!terms.length)return escapeText(text)
+  // The folded text, and for each of its characters the position it came from.
+  let folded="";const from=[]
+  for(let i=0;i<text.length;i++){const f=foldText(text[i]);folded+=f;for(let k=0;k<f.length;k++)from.push(i)}
+  const marked=new Array(text.length).fill(false)
+  for(const t of terms)for(let at=folded.indexOf(t);at>=0;at=folded.indexOf(t,at+1))
+    for(let k=at;k<at+t.length;k++)marked[from[k]]=true
+  let html="",open=false
+  for(let i=0;i<text.length;i++){
+    if(marked[i]!==open){html+=open?"</mark>":"<mark>";open=marked[i]}
+    html+=escapeText(text[i])
+  }
+  return html+(open?"</mark>":"")
+}
+// One lesson. While searching, it shows its level and opens the explanation when the match is there.
+function lessonCard(lesson,terms=[]){
+  const h=text=>highlight(text,terms)
+  const open=terms.length&&terms.some(t=>foldText(lesson.detail||"").includes(t))
+  const p=lesson.pack
+  return `<section class="lesson">${terms.length?`<span class="lesson-level">${lesson.level}</span>`:""}<h2>${h(lesson.title)}</h2><p>${h(lesson.summary)}</p>
+    ${example([h(lesson.example),h(lesson.translation)])}
+    <details ${open?"open":""}><summary>Step by step</summary><p>${h(lesson.detail)}</p></details>
+    ${p?`<small>${escapeText(grammarTitle(p))} · Adapted from ${packLink(lesson.url,p.source)} · ${escapeText(p.license)}</small>`:""}</section>`
+}
+// The levels and their lessons, or, while searching, the matching lessons of every level.
+function grammarResults(lang,source,query){
+  const all=grammarLessons(lang,source), terms=searchTerms(query)
+  if(terms.length){
+    const rank=l=>(terms.every(t=>foldText(l.title).includes(t))?0:10)+levels.indexOf(l.level)
+    const hits=all.filter(l=>lessonMatches(l,terms)).sort((a,b)=>rank(a)-rank(b))
+    return `<p class="muted" role="status">${hits.length?`${hits.length} lesson${hits.length>1?"s":""} mention “${escapeText(query.trim())}”.`:
+      `No lessons mention “${escapeText(query.trim())}”${source==="all"?"":" in this source. Try All sources"}.`}</p>${hits.map(l=>lessonCard(l,terms)).join("")}`
+  }
+  const here=all.filter(l=>l.level===level)
+  return `<div class="levels" role="group" aria-label="Grammar level">${levels.map(l=>{
+      const n=all.filter(x=>x.level===l).length
+      return `<button data-level="${l}" aria-pressed="${level===l}" class="${level===l?"active":""}${n?"":" empty"}">${l}<small>${n}</small></button>`
+    }).join("")}</div>
+    ${here.map(l=>lessonCard(l)).join("")}
+    ${here.length?"":'<p class="muted">No lessons at this level in this source. Try another level or source.</p>'}`
 }
 
 function resourceList(){
