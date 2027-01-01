@@ -106,6 +106,8 @@ function stopSpeaking(){
 async function speak(text,lang,button){
   text=String(text||"").trim()
   if(!text)return
+  // The microphone would hear the voice: listening ends first, as a tap on it would.
+  stopListening()
   stopSpeaking()
   lang=baseLang(lang)
   if(speechEngine()==="piper"){
@@ -294,20 +296,28 @@ async function whisperTranscribe(samples,lang,say){
 // Starts listening, or stops when already listening. Calls done(text,partial) as words arrive:
 // partial results replace each other until done(text) finishes the phrase. Resolves when the
 // session ends. continuous: keep listening across pauses until a tap or a silence (translator).
+// Ends listening, as a tap on the microphone does. Words already on their way are still added.
+// Returns whether anything was listening.
+function stopListening(){
+  if(recording){recording.stop();return true}
+  if(!speechSession||speechSession.stopping)return false
+  const session=speechSession
+  session.stopping=true
+  androidSpeech?.stopListening()
+  unmarkMics()
+  // The phone ends the session within 2 s; this is for a phone that never answers.
+  setTimeout(()=>endCall(session.id,{state:"stopped"}),4000)
+  return true
+}
 async function listen(lang,button,done,say,continuous=false){
   lang=baseLang(lang)
   if(recording){recording.stop();return}
   if(button.classList.contains("busy"))return
+  // The voice would be heard by the microphone: speaking stops first.
   stopSpeaking()
   if(androidSpeech){
-    if(speechSession&&!speechSession.stopping){
-      const session=speechSession
-      session.stopping=true
-      androidSpeech.stopListening()
-      unmarkMics()
+    if(stopListening()){
       if(continuous)say?.("")
-      // The phone ends the session within 2 s; this is for a phone that never answers.
-      setTimeout(()=>endCall(session.id,{state:"stopped"}),4000)
       return
     }
     // The phone runs the whole session, restarting its recognizer between phrases, and sends the

@@ -111,8 +111,8 @@ async function openApp(storage){
   await send("Page.addScriptToEvaluateOnNewDocument",{source:`
     window.calls=[];
     window.LexiCacheSpeech={canListen:()=>true,listen:(l,id,c)=>calls.push(["listen",id,c]),stopListening:()=>calls.push(["stop"]),
-      stopSpeaking(){},offlineStatus:(l,id)=>setTimeout(()=>lexicacheSpeechEvent(id,JSON.stringify({state:"installed"}))),
-      ttsStatus:()=>"ready",speak:()=>"ok"};
+      stopSpeaking(){calls.push(["stopSpeaking"])},offlineStatus:(l,id)=>setTimeout(()=>lexicacheSpeechEvent(id,JSON.stringify({state:"installed"}))),
+      ttsStatus:()=>"ready",speak:(text)=>{calls.push(["speak",text]);return "ok"}};
     Object.assign(localStorage,${JSON.stringify(storage)});`},sessionId)
   await send("Page.navigate",{url:origin+"/index.html"},sessionId)
   // Ready when the built-in packs are loaded; the short wait lets the first redraws settle.
@@ -231,6 +231,31 @@ try{
     check("partial in search box",await a.ev(`document.querySelector("form input").value`),"hou")
     await a.fire(id,"final","house");await a.end(id)
     check("dictionary search box",await a.ev(`document.querySelector("form input").value`),"house")
+
+    // Speaking and listening exclude each other: the microphone would hear the voice.
+    console.log("Speaking and listening")
+    const names=()=>a.ev(`calls.map(c=>c[0])`)
+    await a.ev(`page="Translate";render();1`)
+    await a.clear()
+    await a.ev(`calls.length=0;1`)
+    await a.tap();id=await a.lastListen()
+    await a.fire(id,"partial","hola")
+    await a.ev(`document.querySelector("[data-tr-say]").click();1`)
+    check("translator: Listen stops the microphone first",await names(),["stopSpeaking","listen","stop","stopSpeaking","speak"])
+    check("translator: microphone shown off",await a.listening(),false)
+    await a.fire(id,"final","hola amigo");await a.end(id)
+    check("translator: words on their way still added",await a.box(),"hola amigo")
+    await a.ev(`calls.length=0;document.querySelector("[data-tr-say]").click();1`)
+    await a.tap();id=await a.lastListen()
+    check("translator: the microphone stops speaking first",(await names()).slice(-2),["stopSpeaking","listen"])
+    await a.tap();await a.end(id)
+    await a.ev(`page="Dictionary";render();calls.length=0;document.querySelector("#mic").click();1`);id=await a.lastListen()
+    await a.ev(`document.querySelector("article .speak[data-speak]").click();1`)
+    check("dictionary: Listen stops the microphone first",(await names()).slice(-3),["stop","stopSpeaking","speak"])
+    await a.end(id)
+    await a.ev(`calls.length=0;document.querySelector("article .speak[data-speak]").click();document.querySelector("#mic").click();1`);id=await a.lastListen()
+    check("dictionary: the microphone stops speaking first",(await names()).slice(-2),["stopSpeaking","listen"])
+    await a.ev(`document.querySelector("#mic").click();1`);await a.end(id)
     check("no page errors",a.errors,[])
   }
 
